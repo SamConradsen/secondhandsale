@@ -233,7 +233,7 @@
     .selected-card img { width: 58px; height: 80px; object-fit: cover; background: #000; display: block; }
     .selected-card input {
       width: 58px; height: 25px; font-size: 10px; padding: 2px; text-align: center;
-      border: 1px solid #d6d6d6; background: #fff; outline: none;
+      border: 0px solid #d6d6d6; background: #fff; outline: none;
     }
     .selected-remove {
       position: absolute; top: 1px; right: 3px; color: #ef4444; font-weight: 700; font-size: 12px;
@@ -615,55 +615,55 @@
     ];
 
     const DESKTOP_PLATFORMS = [
-      { value: "Vinted", menuId: "1yMRCzETqrMGeyfhGSoHvxUXTM8R0jIEy", userId: "1ikWvzRnQenFFk23cbwhjjk2Ck9Wb99oW" },
-      { value: "Tradera", menuId: "179AZg76kGE_kPm5eP_GFsK37maY7NNNk", userId: "1Gj5DXnGdCsBVJikCC_ondXbIGd9OsKYf" },
-      { value: "Tise", menuId: "1Yit3yyaY5SD4pbP-GR0j9lESU7nfDKgO", userId: "1YbucDjAID98DYOLUN6ZCKE2A4_SmFaL4" },
-      { value: "Bought", menuId: "11UZVm7HE2bP29VC07ZDc1KlsNGsPYoq1", userId: "1OQ0QVZiGsgPiZc16U6G5Ob0yr65rafcv" },
+      { value: "Marketplace", menuId: "155QvvSINFRyhf-y_WeI22NTkbmNg3K7K", userId: "1fVh1az3fP-FLsqShmjnAPcB2hGy2rJv7" },
       { value: "DBA", menuId: "1g2xJ9loVRIowfp-LJIm6thFIDkcuJ3N5", userId: "1zsVQEoD73E2jfHb1x9VYP-zuiUGXozYm" },
-      { value: "Marketplace", menuId: "155QvvSINFRyhf-y_WeI22NTkbmNg3K7K", userId: "1fVh1az3fP-FLsqShmjnAPcB2hGy2rJv7" }
+      { value: "Bought", menuId: "11UZVm7HE2bP29VC07ZDc1KlsNGsPYoq1", userId: "1OQ0QVZiGsgPiZc16U6G5Ob0yr65rafcv" },
+      { value: "Tise", menuId: "1Yit3yyaY5SD4pbP-GR0j9lESU7nfDKgO", userId: "1YbucDjAID98DYOLUN6ZCKE2A4_SmFaL4" },
+      { value: "Tradera", menuId: "179AZg76kGE_kPm5eP_GFsK37maY7NNNk", userId: "1Gj5DXnGdCsBVJikCC_ondXbIGd9OsKYf" },
+      { value: "Vinted", menuId: "1yMRCzETqrMGeyfhGSoHvxUXTM8R0jIEy", userId: "1ikWvzRnQenFFk23cbwhjjk2Ck9Wb99oW" }
     ];
 
     const DESKTOP_DESTINATIONS = [
-      { value: "Danmark", menuId: "1sdOiV8gCPK18SN8q_TGGArYobnhayR-j" },
-      { value: "Sverige", menuId: "1iH2Wy3ENGdu7wz4Ppvmx5q1ATL4S1i3J" },
-      { value: "Polen", menuId: "1Kzweq2bvkXXYbuty0cD-Aewx2TYWBvAO" },
+      { value: "Tyskland", menuId: "1bAPJL0GMsFIqeWwj4o7DJDi-QSV8hOa4" },
       { value: "Finland", menuId: "1Cn-8fBhDZTSOmzzgM9mEGcVKuyRqcvCR" },
-      { value: "Tyskland", menuId: "1bAPJL0GMsFIqeWwj4o7DJDi-QSV8hOa4" }
+      { value: "Polen", menuId: "1Kzweq2bvkXXYbuty0cD-Aewx2TYWBvAO" },
+      { value: "Sverige", menuId: "1iH2Wy3ENGdu7wz4Ppvmx5q1ATL4S1i3J" },
+      { value: "Danmark", menuId: "1sdOiV8gCPK18SN8q_TGGArYobnhayR-j" }
     ];
 
     const DESKTOP_COURIERS = [
-      { value: "PostNord", menuId: "1VXdNGkcU4O1-35dBTxEr-s57KlS5Lb4O" },
-      { value: "DAO", menuId: "1nk6oIjDr7K4Hv5kDzhg7TDWaLrPSs1p1" },
-      { value: "GLS", menuId: "1vyTm4xvesDTRJw2SXROz8B6s0TasB77t" },
-      { value: "Bring", menuId: "1ScvNfUBJFLTGjz5ksazTKP3CDPIhaw9n" },
+      { value: "Pickup", menuId: "1BDhuHItNXEjFst-P62cg5uGxZgBKCRFB" },
       { value: "Instabox", menuId: "1vvn3N48gCbpv0diwGPp_ULT_Zz3FJ-Vx" },
-      { value: "Pickup", menuId: "1BDhuHItNXEjFst-P62cg5uGxZgBKCRFB" }
+      { value: "Bring", menuId: "1ScvNfUBJFLTGjz5ksazTKP3CDPIhaw9n" },
+      { value: "GLS", menuId: "1vyTm4xvesDTRJw2SXROz8B6s0TasB77t" },
+      { value: "DAO", menuId: "1nk6oIjDr7K4Hv5kDzhg7TDWaLrPSs1p1" },
+      { value: "PostNord", menuId: "1VXdNGkcU4O1-35dBTxEr-s57KlS5Lb4O" }
     ];
 
     const MOBILE_PLATFORMS = [
-      { value: "Vinted", menuId: "16rTbqr2ELca11UzFCRNGiujEGg4uZHC6", userId: "1ikWvzRnQenFFk23cbwhjjk2Ck9Wb99oW" },
-      { value: "Tradera", menuId: "1nVFt5rgKsAAbwihsyrENgZ2z4oHprRZP", userId: "1Gj5DXnGdCsBVJikCC_ondXbIGd9OsKYf" },
-      { value: "Tise", menuId: "14gD1-NA_-YiOaXdfewmNt5FPM8qe4WLn", userId: "1YbucDjAID98DYOLUN6ZCKE2A4_SmFaL4" },
-      { value: "Bought", menuId: "1IC5WLxWBd8ndsyXCzExPs8Lnpcy86wI7", userId: "1OQ0QVZiGsgPiZc16U6G5Ob0yr65rafcv" },
+      { value: "Marketplace", menuId: "1S9flLI_RX34-l2vkQSPGIGO7WxgCttNT", userId: "1fVh1az3fP-FLsqShmjnAPcB2hGy2rJv7" },
       { value: "DBA", menuId: "1QsEh-YPKLKq-hO7mxvw8IMdigiiMI7Ev", userId: "1zsVQEoD73E2jfHb1x9VYP-zuiUGXozYm" },
-      { value: "Marketplace", menuId: "1S9flLI_RX34-l2vkQSPGIGO7WxgCttNT", userId: "1fVh1az3fP-FLsqShmjnAPcB2hGy2rJv7" }
+      { value: "Bought", menuId: "1IC5WLxWBd8ndsyXCzExPs8Lnpcy86wI7", userId: "1OQ0QVZiGsgPiZc16U6G5Ob0yr65rafcv" },
+      { value: "Tise", menuId: "14gD1-NA_-YiOaXdfewmNt5FPM8qe4WLn", userId: "1YbucDjAID98DYOLUN6ZCKE2A4_SmFaL4" },
+      { value: "Tradera", menuId: "1nVFt5rgKsAAbwihsyrENgZ2z4oHprRZP", userId: "1Gj5DXnGdCsBVJikCC_ondXbIGd9OsKYf" },
+      { value: "Vinted", menuId: "16rTbqr2ELca11UzFCRNGiujEGg4uZHC6", userId: "1ikWvzRnQenFFk23cbwhjjk2Ck9Wb99oW" },
     ];
 
     const MOBILE_DESTINATIONS = [
-      { value: "Danmark", menuId: "1sdOiV8gCPK18SN8q_TGGArYobnhayR-j" },
-      { value: "Sverige", menuId: "1iH2Wy3ENGdu7wz4Ppvmx5q1ATL4S1i3J" },
-      { value: "Polen", menuId: "1Kzweq2bvkXXYbuty0cD-Aewx2TYWBvAO" },
+      { value: "Tyskland", menuId: "1bAPJL0GMsFIqeWwj4o7DJDi-QSV8hOa4" },
       { value: "Finland", menuId: "1Cn-8fBhDZTSOmzzgM9mEGcVKuyRqcvCR" },
-      { value: "Tyskland", menuId: "1bAPJL0GMsFIqeWwj4o7DJDi-QSV8hOa4" }
+      { value: "Polen", menuId: "1Kzweq2bvkXXYbuty0cD-Aewx2TYWBvAO" },
+      { value: "Sverige", menuId: "1iH2Wy3ENGdu7wz4Ppvmx5q1ATL4S1i3J" },
+      { value: "Danmark", menuId: "1sdOiV8gCPK18SN8q_TGGArYobnhayR-j" }
     ];
 
     const MOBILE_COURIERS = [
-      { value: "PostNord", menuId: "1VXdNGkcU4O1-35dBTxEr-s57KlS5Lb4O" },
-      { value: "DAO", menuId: "1nk6oIjDr7K4Hv5kDzhg7TDWaLrPSs1p1" },
-      { value: "GLS", menuId: "1vyTm4xvesDTRJw2SXROz8B6s0TasB77t" },
-      { value: "Bring", menuId: "1ScvNfUBJFLTGjz5ksazTKP3CDPIhaw9n" },
+      { value: "Pickup", menuId: "1BDhuHItNXEjFst-P62cg5uGxZgBKCRFB" },
       { value: "Instabox", menuId: "1vvn3N48gCbpv0diwGPp_ULT_Zz3FJ-Vx" },
-      { value: "Pickup", menuId: "1BDhuHItNXEjFst-P62cg5uGxZgBKCRFB" }
+      { value: "Bring", menuId: "1ScvNfUBJFLTGjz5ksazTKP3CDPIhaw9n" },
+      { value: "GLS", menuId: "1vyTm4xvesDTRJw2SXROz8B6s0TasB77t" },
+      { value: "DAO", menuId: "1nk6oIjDr7K4Hv5kDzhg7TDWaLrPSs1p1" },
+      { value: "PostNord", menuId: "1VXdNGkcU4O1-35dBTxEr-s57KlS5Lb4O" },
     ];
 
     function getModalOptions(key) {
