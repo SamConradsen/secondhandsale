@@ -205,22 +205,27 @@
     }
     .order-overlay-label.is-bundle { left: 0; width: 100%; }
 
-    /* Status-ikon nederst til venstre på billedet (1 px margin til venstre og bund/Platform-label, over bundle-label) */
     .card-status-badge {
       position: absolute;
-      bottom: 1px;
-      left: 1px;
+      bottom: 2px;
+      left: 2px;
       z-index: 20;
       pointer-events: none;
       display: flex;
       align-items: flex-end;
     }
     .card-status-badge img {
-      height: 22px;
-      width: auto;
+      width: 65px;
+      height: 39px;
       object-fit: contain;
       display: block;
       filter: drop-shadow(0 1px 2px rgba(0,0,0,0.65));
+    }
+    @media (max-width: 768px) {
+      .card-status-badge img {
+        width: 49px;
+        height: 27px;
+      }
     }
 
     .platform-banner { width: 100%; background: #fff; display: block; line-height: 0; border-bottom: 1px solid #eee; min-height: 22px; }
@@ -273,91 +278,633 @@
     }
 
     /* ============================================================
-       DESKTOP MODAL (> 768px) — BEVARET 100% UÆNDRET
+       DESKTOP MODAL (> 768px) — FAST 547 x 657 px & 23 px PADDING
        ============================================================ */
     @media (min-width: 769px) {
       .mobile-only-modal-card { display: none !important; }
+
+      .desk-modal-stage {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 687px;
+        height: 657px;
+        flex-shrink: 0;
+      }
+
+      .desk-bundle-arrow {
+        position: absolute;
+        top: 230px;
+        width: 50px;
+        height: 47px;
+        background: transparent;
+        border: none;
+        padding: 0;
+        margin: 0;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 20;
+      }
+      .desk-bundle-arrow img {
+        width: 50px;
+        height: 47px;
+        object-fit: contain;
+        display: block;
+        margin: 0;
+        padding: 0;
+        filter: drop-shadow(0 2px 4px rgba(0,0,0,0.75));
+      }
+      .desk-bundle-arrow.prev { left: 8px; }
+      .desk-bundle-arrow.next { right: 8px; }
+      .desk-bundle-arrow.hidden { display: none; }
+      .desk-bundle-arrow.disabled { opacity: 0.3; pointer-events: none; }
+
       .purchase-modal-card {
-        background: #fff; color: #222; width: min(720px, 98vw); max-height: 94vh;
-        overflow-y: auto; padding: 16px 20px; box-shadow: 0 12px 35px rgba(0,0,0,0.8);
-        display: flex; flex-direction: column; gap: 12px;
+        width: 547px;
+        height: 657px;
+        padding: 23px;
+        background: #ffffff;
+        color: #111111;
+        box-shadow: 0 12px 35px rgba(0,0,0,0.85);
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        overflow: visible;
+        flex-shrink: 0;
       }
-      .purchase-modal-header {
-        display: flex; justify-content: space-between; align-items: center; width: 100%; border-bottom: 1px solid #ddd; padding-bottom: 8px;
+
+      .desk-modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 501px;
+        height: 23px;
+        flex-shrink: 0;
       }
-      .purchase-modal-header h2 { font-size: 16px; font-weight: 700; color: #111; }
-      .add-more-btn { background: #0062FF; color: #fff; border: none; padding: 5px 10px; font-size: 11px; font-weight: 600; cursor: pointer; }
-      .add-more-btn:hover { background: #004ecc; }
-      .purchase-grid-section {
-        display: grid; grid-template-columns: var(--left-col-ratio) var(--right-col-ratio);
-        column-gap: 32px; row-gap: 10px; width: 100%; align-items: start;
+      .desk-modal-title-group {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        min-width: 0;
       }
-      .item-image-square {
-        position: relative; width: 100%; aspect-ratio: 1 / 1; background: #f8f9fa;
-        border: 1px solid #ccc; display: flex; align-items: center; justify-content: center; overflow: hidden;
+      .desk-modal-title {
+        font-family: var(--avant-font);
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 23px;
+        height: 23px;
+        color: #111111;
+        white-space: nowrap;
       }
-      .item-image-square img.preview-img { width: 100%; height: 100%; object-fit: cover; display: block; }
-      .img-edit-btn { position: absolute; top: 4px; left: 4px; background: rgba(0,0,0,0.75); color: #fff; border: none; font-size: 9px; padding: 2px 6px; cursor: pointer; z-index: 10; }
-      .item-counter-pill { position: absolute; top: 4px; right: 4px; background: rgba(0,0,0,0.75); color: #fff; font-size: 9px; font-weight: 700; padding: 2px 6px; z-index: 10; }
-      .item-delete-pill { position: absolute; bottom: 4px; right: 4px; background: #dc2626; color: #fff; border: none; font-size: 9px; padding: 2px 6px; cursor: pointer; z-index: 10; }
-      .img-nav-arrow {
-        position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.9);
-        border: 1px solid #ccc; color: #111; width: 24px; height: 32px; font-size: 13px; font-weight: bold; cursor: pointer;
-        display: flex; align-items: center; justify-content: center; z-index: 10;
+      .desk-bundle-counter {
+        font-size: 10.5px;
+        font-weight: 600;
+        color: #333333;
+        white-space: nowrap;
       }
-      .img-nav-prev { left: 0; }
-      .img-nav-next { right: 0; }
-      .img-nav-arrow.hidden { display: none; }
-      .item-details-stack { display: flex; flex-direction: column; gap: 8px; width: 100%; }
-      .three-col-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; }
-      .form-group { display: flex; flex-direction: column; gap: 3px; width: 100%; }
-      .form-group label { font-size: 11px; font-weight: 600; color: #333; }
-      .form-group input { height: var(--field-height); padding: 4px 8px; border: 1px solid #ccc; font-size: 12px; background: #fff; color: #111; width: 100%; }
-      .form-group input:focus { outline: none; border-color: #0062FF; }
-      .date-input-wrap { position: relative; display: flex; align-items: center; width: 100%; }
-      .date-input-wrap input { padding-right: 28px; }
-      .calendar-icon-btn {
-        position: absolute; right: 4px; top: 50%; transform: translateY(-50%); background: transparent; border: none;
-        cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; width: 20px; height: 20px; z-index: 5;
+      .desk-add-more-btn {
+        width: 110px;
+        height: 23px;
+        background: #146ef5;
+        color: #ffffff;
+        border: none;
+        font-size: 10.5px;
+        font-weight: 600;
+        line-height: 23px;
+        padding: 0;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
       }
-      .calendar-icon-btn img { width: 14px; height: 14px; object-fit: contain; }
-      .menu-dd { position: relative; display: block; width: 100%; }
-      .menu-dd-btn {
-        position: relative; height: var(--field-height); width: 100%; display: flex; align-items: center; cursor: pointer; border: 1px solid #ccc; background: #fff; padding: 0; overflow: hidden;
+      .desk-add-more-btn:hover { background: #0f5ad0; }
+
+      .desk-form-body {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 501px;
+        height: 578px;
+        margin-top: 10px;
+        flex-shrink: 0;
       }
-      .menu-dd-btn img.menu-img { height: var(--field-height); width: 100%; object-fit: fill; display: block; }
-      .menu-dd-btn img.menu-toggle-icon {
-        position: absolute; right: 6px; top: 50%; transform: translateY(-50%); height: 14px; width: 14px; object-fit: contain; pointer-events: none; z-index: 10;
+
+      .desk-top-split {
+        display: flex;
+        width: 501px;
+        height: 163px;
+        align-items: stretch;
+        flex-shrink: 0;
       }
-      .menu-dd-list {
-        display: none; position: absolute; top: 100%; left: 0; width: 100%; background: #fff; border: 1px solid #999; border-top: none; max-height: 180px; overflow-y: auto; z-index: 1000; box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+      .desk-img-box {
+        position: relative;
+        width: 163px;
+        height: 163px;
+        margin-right: 13px;
+        background: #f5f5f7;
+        border: 1px solid #C5C5C5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        flex-shrink: 0;
       }
-      .menu-dd-list.open { display: block; }
-      .menu-dd-opt { height: var(--field-height); width: 100%; display: flex; align-items: center; cursor: pointer; border-bottom: 1px solid #eee; background: #fff; padding: 0; overflow: hidden; }
-      .menu-dd-opt:hover { filter: brightness(0.92); }
-      .menu-dd-opt img.menu-img { height: var(--field-height); width: 100%; object-fit: fill; display: block; }
-      .purchase-modal-footer {
-        display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: 4px; border-top: 1px solid #ddd; padding-top: 10px;
+      .desk-img-box.empty-upload {
+        cursor: pointer;
       }
-      .footer-btn { height: 30px; padding: 0 14px; font-size: 11.5px; font-weight: 600; border: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
-      .btn-cancel { background: #e2e8f0; color: #111; }
-      .btn-cancel:hover { background: #cbd5e1; }
-      .btn-save { background: #28a745; color: #fff; }
-      .btn-save:hover { background: #218838; }
-      .btn-save:disabled { opacity: 0.6; cursor: not-allowed; }
+      .desk-img-box img.preview-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .desk-img-edit-btn {
+        position: absolute;
+        top: 0;
+        left: 0;
+        margin: 0;
+        background: rgba(17,17,17,0.75);
+        color: #fff;
+        border: none;
+        font-size: 9px;
+        font-weight: 600;
+        padding: 2px 5px;
+        cursor: pointer;
+        z-index: 5;
+      }
+      .desk-img-del-btn {
+        position: absolute;
+        top: 0;
+        right: 0;
+        margin: 0;
+        padding: 0;
+        width: 11px;
+        height: 11px;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        z-index: 6;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .desk-img-del-btn img {
+        width: 11px;
+        height: 11px;
+        margin: 0;
+        padding: 0;
+        object-fit: contain;
+        display: block;
+      }
+
+      .desk-center-icon-32 {
+        width: 32px;
+        height: 32px;
+        margin-right: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .desk-center-icon-32 img {
+        width: 32px;
+        height: 32px;
+        object-fit: contain;
+        display: block;
+      }
+
+      .desk-top-right {
+        width: 287px;
+        height: 163px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        flex-shrink: 0;
+      }
+      .desk-two-cols-top {
+        display: flex;
+        width: 287px;
+        align-items: flex-start;
+        justify-content: space-between;
+      }
+      .desk-col-left-121 {
+        width: 121px;
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+      }
+      .desk-col-right-141 {
+        width: 141px;
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+      }
+
+      .desk-label {
+        display: block;
+        width: 100%;
+        height: 12px;
+        line-height: 12px;
+        font-size: 11px;
+        font-weight: 600;
+        color: #222222;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .desk-gap-4 {
+        height: 4px;
+        width: 100%;
+        flex-shrink: 0;
+      }
+      .desk-gap-12 {
+        height: 12px;
+        width: 100%;
+        flex-shrink: 0;
+      }
+
+      .desk-input {
+        height: 37px;
+        padding: 0 8px;
+        border: 1px solid #cccccc;
+        background: #ffffff;
+        color: #111111;
+        font-size: 11.5px;
+        font-family: inherit;
+        outline: none;
+        display: block;
+      }
+      .desk-input:focus { border-color: #146ef5; }
+      .desk-input-total {
+        height: 37px;
+        padding: 0 8px;
+        border: 1px solid #737373;
+        background: #e5e7eb;
+        color: #111111;
+        font-size: 11.5px;
+        font-weight: 700;
+        font-family: inherit;
+        outline: none;
+        display: block;
+        pointer-events: none;
+        user-select: none;
+      }
+
+      .desk-date-wrap {
+        position: relative;
+        width: 121px;
+        height: 37px;
+      }
+      .desk-date-wrap input {
+        width: 121px;
+        height: 37px;
+        padding: 0 6px 0 31px;
+        font-size: 11px;
+      }
+      .desk-cal-btn {
+        position: absolute;
+        left: 5px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 23px;
+        height: 23px;
+        background: transparent;
+        border: none;
+        padding: 0;
+        margin: 0;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 5;
+      }
+      .desk-cal-btn img {
+        width: 23px;
+        height: 23px;
+        object-fit: contain;
+        display: block;
+      }
+
+      .desk-status-col {
+        width: 287px;
+        flex-shrink: 0;
+      }
+      .desk-status-dd {
+        position: relative;
+        width: 287px;
+        height: 39px;
+      }
+      .desk-status-dd-btn {
+        position: relative;
+        width: 287px;
+        height: 39px;
+        border: 1px solid #888888;
+        background: transparent;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        overflow: hidden;
+      }
+      .desk-status-dd-btn img.desk-st-img {
+        width: 100%;
+        height: 100%;
+        object-fit: fill;
+        display: block;
+      }
+      .desk-status-dd-btn img.desk-st-toggle {
+        position: absolute;
+        right: 6px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 16px;
+        height: 16px;
+        object-fit: contain;
+        pointer-events: none;
+        z-index: 5;
+      }
+      .desk-status-dd-list {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        margin-top: 2px;
+        width: 287px;
+        background: #ffffff;
+        border: 1px solid #888888;
+        z-index: 99999;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        flex-direction: column;
+      }
+      .desk-status-dd-list.open { display: flex; }
+      .desk-status-dd-opt {
+        width: 287px;
+        height: 39px;
+        border-bottom: 1px solid #e5e5e5;
+        background: #ffffff;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        overflow: hidden;
+      }
+      .desk-status-dd-opt:last-child { border-bottom: none; }
+      .desk-status-dd-opt:hover { background: #f3f4f6; }
+      .desk-status-dd-opt img.desk-st-opt-img {
+        width: 100%;
+        height: 100%;
+        object-fit: fill;
+        display: block;
+      }
+
+      .desk-mid-split {
+        display: flex;
+        width: 501px;
+        align-items: flex-start;
+        flex-shrink: 0;
+      }
+      .desk-mid-left-163 {
+        width: 163px;
+        margin-right: 51px;
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+      }
+      .desk-mid-right-287 {
+        width: 287px;
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+      }
+      .desk-brand-size-row {
+        display: flex;
+        width: 287px;
+        align-items: flex-start;
+        justify-content: space-between;
+      }
+      .desk-brand-col {
+        width: 187px;
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+      }
+      .desk-size-col {
+        width: 82px;
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+      }
+
+      .desk-note-block {
+        width: 501px;
+        flex-shrink: 0;
+      }
+      .desk-note-block input {
+        width: 501px;
+      }
+
+      .desk-bottom-rows {
+        display: flex;
+        flex-direction: column;
+        width: 501px;
+        gap: 10px;
+        flex-shrink: 0;
+      }
+      .desk-bottom-row {
+        display: flex;
+        align-items: flex-end;
+        width: 501px;
+        height: 55px;
+      }
+      .desk-bot-menu-col {
+        width: 163px;
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+      }
+      .desk-bot-icon-slot {
+        width: 32px;
+        height: 32px;
+        margin-left: 13px;
+        margin-right: 6px;
+        margin-bottom: 3.5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .desk-bot-icon-slot img {
+        width: 32px;
+        height: 32px;
+        object-fit: contain;
+        display: block;
+      }
+      .desk-bot-input-col {
+        width: 287px;
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+      }
+      .desk-bot-input-col input {
+        width: 287px;
+        height: 39px;
+      }
+
+      .desk-menu-dd {
+        position: relative;
+        width: 163px;
+        height: 39px;
+      }
+      .desk-menu-dd-btn {
+        position: relative;
+        width: 163px;
+        height: 39px;
+        border: 1px solid #cccccc;
+        background: #ffffff;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        padding: 0;
+        overflow: hidden;
+      }
+      .desk-menu-dd-btn img.desk-dd-img {
+        width: 161px;
+        height: 37px;
+        object-fit: fill;
+        display: block;
+      }
+      .desk-menu-dd-btn .desk-dd-empty {
+        padding: 0 24px 0 8px;
+        font-size: 11px;
+        color: #777777;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .desk-menu-dd-btn img.desk-dd-toggle {
+        position: absolute;
+        right: 4px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 18px;
+        height: 16px;
+        object-fit: contain;
+        pointer-events: none;
+        z-index: 5;
+      }
+      .desk-menu-dd-list {
+        display: none;
+        position: absolute;
+        bottom: 100%;
+        left: 0;
+        margin-bottom: 2px;
+        width: 163px;
+        background: #ffffff;
+        border: 1px solid #999999;
+        border-bottom: none;
+        max-height: none;
+        overflow-y: visible;
+        z-index: 999999;
+        box-shadow: 0 -6px 16px rgba(0,0,0,0.25);
+        flex-direction: column-reverse;
+      }
+      .desk-menu-dd-list.open { display: flex; }
+      .desk-menu-dd-opt {
+        width: 163px;
+        height: 39px;
+        border-top: 1px solid #eeeeee;
+        background: #ffffff;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        overflow: hidden;
+      }
+      .desk-menu-dd-opt:last-child { border-top: none; }
+      .desk-menu-dd-opt:hover { filter: brightness(0.94); }
+      .desk-menu-dd-opt.empty-opt {
+        padding: 0 8px;
+        font-size: 11px;
+        color: #666666;
+        justify-content: flex-start;
+      }
+      .desk-menu-dd-opt img.desk-dd-img {
+        width: 161px;
+        height: 37px;
+        object-fit: fill;
+        display: block;
+      }
+
+      .desk-modal-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 501px;
+        height: 26px;
+        margin-top: 14px;
+        flex-shrink: 0;
+      }
+      .desk-btn-cancel {
+        width: 90px;
+        height: 26px;
+        background: #e5e7eb;
+        color: #111111;
+        border: none;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .desk-footer-help {
+        font-size: 10.5px;
+        color: #444444;
+        text-align: center;
+        padding: 0 8px;
+        white-space: nowrap;
+      }
+      .desk-btn-save {
+        width: 90px;
+        height: 26px;
+        background: #146ef5;
+        color: #ffffff;
+        border: none;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .desk-btn-save:hover { background: #0f5ad0; }
+      .desk-btn-save:disabled { opacity: 0.6; cursor: not-allowed; }
     }
 
     /* ============================================================
-       MOBILE MODAL (<= 768px) — 1:1 MOCKUP SPEC [382 x 745 px]
+       MOBILE MODAL (<= 768px) — KOMPAKT UDEN TOMRUM
        ============================================================ */
     @media (max-width: 768px) {
-      .purchase-modal-card { display: none !important; }
-      #purchaseModal { padding: 0; overflow-y: auto; }
+      .desk-modal-stage { display: none !important; }
+      #purchaseModal {
+        padding: 10px 0;
+        overflow-y: auto;
+        align-items: flex-start;
+      }
 
       .mobile-only-modal-card {
         position: relative;
-        width: 382px;
-        height: 745px;
+        width: 400px;
+        max-width: 100vw;
         padding: 20px;
         background: #ffffff;
         color: #111111;
@@ -368,12 +915,17 @@
         overflow: visible;
       }
 
-      /* Bundle navigation arrows i de 20px venstre/højre padding */
+      #mobPurchaseForm {
+        display: flex;
+        flex-direction: column;
+        width: 360px;
+      }
+
       .mob-bundle-arrow {
         position: absolute;
-        top: 230px;
-        width: 20px;
-        height: 64px;
+        top: 170px;
+        width: 22px;
+        height: 20px;
         background: transparent;
         border: none;
         padding: 0;
@@ -381,74 +933,143 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        z-index: 20;
+        z-index: 25;
       }
       .mob-bundle-arrow img {
-        width: 14px;
-        height: auto;
+        width: 22px;
+        height: 20px;
         object-fit: contain;
         display: block;
       }
-      .mob-bundle-arrow.left { left: 0; }
-      .mob-bundle-arrow.right { right: 0; }
+      .mob-bundle-arrow.left { left: 2px; }
+      .mob-bundle-arrow.right { right: 2px; }
       .mob-bundle-arrow.hidden { display: none; }
       .mob-bundle-arrow.disabled { opacity: 0.35; pointer-events: none; }
 
-      /* Header: 342 x 25 px */
       .mob-modal-header {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        width: 342px;
-        height: 25px;
-        margin-bottom: 15px;
+        width: 360px;
+        height: 20px;
+        margin-bottom: 12px;
         flex-shrink: 0;
+      }
+      .mob-modal-title-group {
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
+        min-width: 0;
       }
       .mob-modal-title {
         font-family: var(--avant-font);
         font-size: 20px;
         font-weight: 700;
-        color: #111;
-        line-height: 25px;
-        height: 25px;
+        color: #111111;
+        line-height: 20px;
+        height: 20px;
         display: flex;
         align-items: center;
+        white-space: nowrap;
+      }
+      .mob-bundle-counter {
+        font-size: 9.5px;
+        font-weight: 600;
+        color: #333333;
+        white-space: nowrap;
       }
       .mob-add-more-btn {
-        height: 25px;
-        padding: 0 9px;
+        width: 110px;
+        height: 20px;
+        padding: 0 6px;
         background: #146ef5;
-        color: #fff;
+        color: #ffffff;
         border: none;
-        font-family: var(--avant-font);
-        font-size: 10.5px;
+        font-size: 10px;
         font-weight: 600;
+        line-height: 20px;
         cursor: pointer;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         white-space: nowrap;
+        flex-shrink: 0;
       }
 
-      /* Top blok: Billede (180x233) + 32px gap + Højre stack (130px) = 342px */
-      .mob-top-row {
+      .mob-label {
+        display: block;
+        width: 100%;
+        height: 12px;
+        line-height: 12px;
+        font-size: 10.5px;
+        font-weight: 600;
+        color: #222222;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .mob-gap-4 {
+        height: 4px;
+        width: 100%;
+        flex-shrink: 0;
+      }
+      .mob-gap-10 {
+        height: 10px;
+        width: 100%;
+        flex-shrink: 0;
+      }
+
+      .mob-input {
+        height: 28px;
+        line-height: 26px;
+        padding: 0 6px;
+        border: 1px solid #cccccc;
+        background: #ffffff;
+        color: #111111;
+        font-size: 11px;
+        font-family: inherit;
+        outline: none;
+        display: block;
+      }
+      .mob-input:focus {
+        border-color: #146ef5;
+      }
+      .mob-input-locked {
+        height: 28px;
+        line-height: 26px;
+        padding: 0 6px;
+        background: #e5e7eb;
+        border: 1px solid #737373;
+        font-size: 11px;
+        font-weight: 700;
+        font-family: inherit;
+        color: #111111;
+        display: block;
+        pointer-events: none;
+        user-select: none;
+      }
+
+      .mob-top-split {
         display: flex;
-        width: 342px;
-        height: 233px;
-        align-items: flex-start;
+        width: 360px;
+        height: 133px;
+        align-items: stretch;
         flex-shrink: 0;
       }
       .mob-img-box {
         position: relative;
-        width: 180px;
-        height: 233px;
-        background: #f4f4f5;
-        border: 1px solid #cccccc;
+        width: 133px;
+        height: 133px;
+        background: #f5f5f7;
+        border: 1px solid #C5C5C5;
         display: flex;
         align-items: center;
         justify-content: center;
         overflow: hidden;
         flex-shrink: 0;
+      }
+      .mob-img-box.empty-upload {
+        cursor: pointer;
       }
       .mob-img-box img.mob-preview-img {
         width: 100%;
@@ -458,320 +1079,336 @@
       }
       .mob-img-edit-btn {
         position: absolute;
-        top: 6px;
-        left: 6px;
-        background: #444;
+        top: 0;
+        left: 0;
+        margin: 0;
+        background: rgba(17,17,17,0.75);
         color: #fff;
         border: none;
         font-size: 9px;
         font-weight: 600;
-        padding: 2px 6px;
-        cursor: pointer;
-        z-index: 5;
-      }
-      .mob-img-counter {
-        position: absolute;
-        top: 6px;
-        right: 6px;
-        background: rgba(0,0,0,0.75);
-        color: #fff;
-        font-size: 9px;
-        font-weight: 700;
         padding: 2px 5px;
+        cursor: pointer;
         z-index: 5;
       }
       .mob-img-del-btn {
         position: absolute;
-        bottom: 6px;
-        right: 6px;
-        background: #dc2626;
-        color: #fff;
+        top: 0;
+        right: 0;
+        margin: 0;
+        padding: 0;
+        width: 11px;
+        height: 11px;
+        background: transparent;
         border: none;
-        font-size: 9px;
-        padding: 2px 5px;
         cursor: pointer;
-        z-index: 5;
-      }
-
-      .mob-right-fields {
-        width: 130px;
-        margin-left: 32px;
+        z-index: 6;
         display: flex;
-        flex-direction: column;
-        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
       }
-
-      /* Standard label (10px højde fra baseline og op) + 5px margin ned — AvantGarde Bk BT Demi */
-      .mob-label {
+      .mob-img-del-btn img {
+        width: 11px;
+        height: 11px;
+        margin: 0;
+        padding: 0;
+        object-fit: contain;
         display: block;
-        font-family: var(--avant-font);
-        font-size: 11px;
-        font-weight: 600;
-        color: #222;
-        line-height: 10px;
-        height: 10px;
-        margin-bottom: 5px;
-        white-space: nowrap;
       }
 
-      .mob-input {
-        height: 32px;
-        padding: 0 7px;
-        border: 1px solid #cccccc;
-        background: #ffffff;
-        color: #111111;
-        font-size: 11.5px;
-        font-family: inherit;
-        outline: none;
-      }
-      .mob-input:focus {
-        border-color: #146ef5;
-      }
-      .mob-input-locked {
-        background: #ebebed;
-        border: 1px solid #9a9aa0;
-        font-weight: 700;
-        color: #111;
-      }
-
-      /* Midtersektion under billede: venstre kolonne (180px) + 32px margin + Bemærkning (130px) */
-      .mob-mid-row {
+      .mob-mid-gap-40 {
+        width: 40px;
+        height: 133px;
+        padding-left: 10px;
+        padding-right: 5px;
         display: flex;
-        width: 342px;
-        margin-top: 15px;
-        align-items: flex-start;
+        flex-direction: column;
+        justify-content: flex-end;
         flex-shrink: 0;
       }
-      .mob-mid-left {
-        width: 180px;
+      .mob-icon-25 {
+        width: 25px;
+        height: 25px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .mob-icon-25 img {
+        width: 25px;
+        height: 25px;
+        object-fit: contain;
+        display: block;
+      }
+
+      .mob-top-right-187 {
+        width: 187px;
+        height: 133px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        flex-shrink: 0;
+      }
+      .mob-two-cols-187 {
+        display: flex;
+        width: 187px;
+        align-items: flex-start;
+        justify-content: space-between;
+      }
+      .mob-col-85 {
+        width: 85px;
         display: flex;
         flex-direction: column;
         flex-shrink: 0;
       }
-      .mob-date-status-row {
+      .mob-col-87 {
+        width: 87px;
         display: flex;
-        align-items: flex-start;
-        margin-top: 20px;
-        width: 180px;
-      }
-      .mob-date-col {
-        width: 110px;
+        flex-direction: column;
         flex-shrink: 0;
       }
       .mob-date-wrap {
         position: relative;
-        width: 110px;
-        height: 32px;
+        width: 85px;
+        height: 28px;
       }
       .mob-date-wrap input {
-        width: 110px;
-        height: 32px;
-        padding: 0 26px 0 6px;
-        font-size: 11px;
+        width: 85px;
+        height: 28px;
+        padding: 0 4px 0 25px;
+        font-size: 9.5px;
       }
       .mob-cal-btn {
         position: absolute;
-        right: 5px;
-        top: 7px;
-        width: 18px;
-        height: 18px;
+        left: 3px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 20px;
+        height: 20px;
         background: transparent;
         border: none;
         padding: 0;
+        margin: 0;
         cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: center;
+        z-index: 5;
       }
       .mob-cal-btn img {
-        width: 18px;
-        height: 18px;
+        width: 20px;
+        height: 20px;
         object-fit: contain;
         display: block;
       }
 
-      .mob-status-col {
-        width: 60px;
-        margin-left: 9.5px;
-        flex-shrink: 0;
+      .mob-status-dd {
+        position: relative;
+        width: 187px;
+        height: 28px;
       }
-      .mob-status-btn {
-        width: 60px;
-        height: 32px;
-        border: 1px solid #cccccc;
+      .mob-status-dd-btn {
+        position: relative;
+        width: 187px;
+        height: 28px;
+        border: 1px solid #888888;
         background: #ffffff;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         padding: 0;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
         overflow: hidden;
       }
-      .mob-status-btn img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        display: block;
-      }
-
-      .mob-mid-right {
-        width: 130px;
-        margin-left: 32px;
-        display: flex;
-        flex-direction: column;
-        flex-shrink: 0;
-      }
-      .mob-textarea {
-        width: 130px;
-        height: 99px;
-        padding: 6px 7px;
-        border: 1px solid #cccccc;
-        background: #ffffff;
-        color: #111111;
-        font-size: 11.5px;
-        font-family: inherit;
-        resize: none;
-        outline: none;
-      }
-      .mob-textarea:focus {
-        border-color: #146ef5;
-      }
-
-      /* Stiplet trappelignende skillelinje */
-      .mob-dashed-top {
-        position: absolute;
-        left: 20px;
-        top: 365px;
-        width: 196px;
-        height: 0;
-        border-top: 1px dashed #333333;
-        pointer-events: none;
-        z-index: 4;
-      }
-      .mob-dashed-vert {
-        position: absolute;
-        left: 216px;
-        top: 365px;
-        width: 0;
-        height: 67px;
-        border-left: 1px dashed #333333;
-        pointer-events: none;
-        z-index: 4;
-      }
-      .mob-dashed-bot {
-        position: absolute;
-        left: 216px;
-        top: 432px;
-        width: 146px;
-        height: 0;
-        border-top: 1px dashed #333333;
-        pointer-events: none;
-        z-index: 4;
-      }
-
-      /* Økonomi-række: Gebyr (95) + 12px + Fragtpris (95) + 30px (med '=' tegn) + Ordre total (110) = 342px */
-      .mob-money-row {
-        display: flex;
-        align-items: flex-end;
-        width: 342px;
-        margin-top: 20px;
-        flex-shrink: 0;
-      }
-      .mob-equals-sep {
-        width: 30px;
-        height: 32px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 16px;
-        font-weight: 800;
-        color: #111;
-        flex-shrink: 0;
-      }
-
-      /* Nederste 2 kolonner med 30px midter-margin: 140px + 30px + 172px = 342px */
-      .mob-bottom-cols {
-        display: flex;
-        width: 342px;
-        margin-top: 15px;
-        align-items: flex-start;
-        flex-shrink: 0;
-      }
-      .mob-col-left {
-        width: 140px;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        flex-shrink: 0;
-      }
-      .mob-col-mid {
-        width: 30px;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        flex-shrink: 0;
-      }
-      .mob-mid-icon-slot {
-        width: 30px;
-        height: 32px;
-        margin-top: 15px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-      .mob-mid-icon-slot img {
-        width: 17px;
-        height: 17px;
-        object-fit: contain;
-        display: block;
-      }
-      .mob-col-right {
-        width: 172px;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        flex-shrink: 0;
-      }
-
-      /* Opadgående Drop-ups (140 x 32 px) uden max-height / scroll */
-      .mob-dd {
-        position: relative;
-        width: 140px;
-        height: 32px;
-      }
-      .mob-dd-btn {
-        position: relative;
-        width: 140px;
-        height: 32px;
-        border: 1px solid #cccccc;
-        background: #ffffff;
-        cursor: pointer;
-        overflow: hidden;
-        display: flex;
-        align-items: center;
-      }
-      .mob-dd-btn img.mob-dd-img {
-        width: 100%;
-        height: 100%;
+      .mob-status-dd-btn img.mob-st-img {
+        width: 185px;
+        height: 26px;
         object-fit: fill;
         display: block;
       }
-      .mob-dd-btn img.mob-dd-toggle {
+      .mob-status-dd-btn img.mob-st-toggle {
         position: absolute;
-        right: 3px;
-        top: 7px;
-        width: 21px;
-        height: 18px;
+        right: 5px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 17px;
+        height: 13px;
         object-fit: contain;
         pointer-events: none;
         z-index: 5;
       }
-      .mob-dd-list {
+      .mob-status-dd-list {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        margin-top: 2px;
+        width: 187px;
+        background: #ffffff;
+        border: 1px solid #888888;
+        z-index: 99999;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        flex-direction: column;
+      }
+      .mob-status-dd-list.open { display: flex; }
+      .mob-status-dd-opt {
+        width: 187px;
+        height: 28px;
+        border-bottom: 1px solid #e5e5e5;
+        background: #ffffff;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        overflow: hidden;
+      }
+      .mob-status-dd-opt:last-child { border-bottom: none; }
+      .mob-status-dd-opt:hover { background: #f3f4f6; }
+      .mob-status-dd-opt img.mob-st-opt-img {
+        width: 185px;
+        height: 26px;
+        object-fit: fill;
+        display: block;
+      }
+
+      .mob-mid-split {
+        display: flex;
+        width: 360px;
+        align-items: flex-start;
+        flex-shrink: 0;
+        margin-top: 10px;
+      }
+      .mob-mid-left-133 {
+        width: 133px;
+        margin-right: 40px;
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+      }
+      .mob-mid-right-187 {
+        width: 187px;
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+      }
+      .mob-brand-size-row {
+        display: flex;
+        width: 187px;
+        align-items: flex-start;
+        justify-content: space-between;
+      }
+      .mob-brand-col {
+        width: 102px;
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+      }
+      .mob-size-col {
+        width: 75px;
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+      }
+
+      .mob-note-block {
+        width: 360px;
+        margin-top: 10px;
+        flex-shrink: 0;
+      }
+      .mob-note-block input {
+        width: 360px;
+      }
+
+      .mob-bottom-rows {
+        display: flex;
+        flex-direction: column;
+        width: 360px;
+        gap: 10px;
+        margin-top: 10px;
+        flex-shrink: 0;
+      }
+      .mob-bottom-row {
+        display: flex;
+        align-items: flex-end;
+        width: 360px;
+        height: 44px;
+      }
+      .mob-bot-menu-col {
+        width: 133px;
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+      }
+      .mob-bot-icon-slot {
+        width: 40px;
+        height: 28px;
+        padding-left: 10px;
+        padding-right: 5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .mob-bot-icon-slot img {
+        width: 25px;
+        height: 25px;
+        object-fit: contain;
+        display: block;
+      }
+      .mob-bot-input-col {
+        width: 187px;
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+      }
+      .mob-bot-input-col input {
+        width: 187px;
+        height: 28px;
+      }
+
+      .mob-menu-dd {
+        position: relative;
+        width: 133px;
+        height: 28px;
+      }
+      .mob-menu-dd-btn {
+        position: relative;
+        width: 133px;
+        height: 28px;
+        border: 1px solid #cccccc;
+        background: #ffffff;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        overflow: hidden;
+      }
+      .mob-menu-dd-btn img.mob-dd-img {
+        width: 131px;
+        height: 26px;
+        object-fit: fill;
+        display: block;
+      }
+      .mob-menu-dd-btn img.mob-dd-toggle {
+        position: absolute;
+        right: 4px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 17px;
+        height: 13px;
+        object-fit: contain;
+        pointer-events: none;
+        z-index: 5;
+      }
+      .mob-menu-dd-list {
         display: none;
         position: absolute;
         bottom: 100%;
         left: 0;
-        width: 140px;
+        margin-bottom: 2px;
+        width: 133px;
         background: #ffffff;
         border: 1px solid #999999;
         border-bottom: none;
@@ -781,50 +1418,51 @@
         box-shadow: 0 -6px 16px rgba(0,0,0,0.28);
         flex-direction: column-reverse;
       }
-      .mob-dd-list.open {
+      .mob-menu-dd-list.open {
         display: flex;
       }
-      .mob-dd-opt {
-        width: 100%;
-        height: 32px;
-        border-top: 1px solid #eee;
+      .mob-menu-dd-opt {
+        width: 133px;
+        height: 28px;
+        border-top: 1px solid #eeeeee;
         background: #ffffff;
         cursor: pointer;
-        overflow: hidden;
         display: flex;
         align-items: center;
+        justify-content: center;
+        padding: 0;
+        overflow: hidden;
       }
-      .mob-dd-opt:last-child {
+      .mob-menu-dd-opt:last-child {
         border-top: none;
       }
-      .mob-dd-opt:hover {
+      .mob-menu-dd-opt:hover {
         filter: brightness(0.93);
       }
-      .mob-dd-opt img.mob-dd-img {
-        width: 100%;
-        height: 100%;
+      .mob-menu-dd-opt img.mob-dd-img {
+        width: 131px;
+        height: 26px;
         object-fit: fill;
         display: block;
       }
 
-      /* Bundknapper og info-tekst: 25px margin over, 25px højde */
       .mob-footer-row {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        width: 342px;
-        height: 25px;
-        margin-top: 25px;
+        width: 360px;
+        height: 24px;
+        margin-top: 16px;
         flex-shrink: 0;
       }
       .mob-btn-cancel {
-        height: 25px;
-        padding: 0 12px;
+        width: 80px;
+        height: 24px;
+        padding: 0 8px;
         background: #e5e7eb;
-        color: #111;
+        color: #111111;
         border: none;
-        font-family: var(--avant-font);
-        font-size: 11px;
+        font-size: 10.5px;
         font-weight: 600;
         cursor: pointer;
         display: inline-flex;
@@ -833,26 +1471,30 @@
         flex-shrink: 0;
       }
       .mob-footer-note {
-        font-size: 7.5px;
-        line-height: 1.25;
-        color: #666;
+        font-size: 9px;
+        line-height: 1.2;
+        color: #444444;
         text-align: center;
         padding: 0 4px;
+        white-space: nowrap;
       }
       .mob-btn-save {
-        height: 25px;
-        padding: 0 12px;
-        background: #28a745;
-        color: #fff;
+        width: 80px;
+        height: 24px;
+        padding: 0 8px;
+        background: #146ef5;
+        color: #ffffff;
         border: none;
-        font-family: var(--avant-font);
-        font-size: 11px;
+        font-size: 10.5px;
         font-weight: 600;
         cursor: pointer;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
+      }
+      .mob-btn-save:hover {
+        background: #0f5ad0;
       }
       .mob-btn-save:disabled {
         opacity: 0.6;
@@ -912,291 +1554,361 @@
 
   <!-- MODAL: TILFØJ / REDIGER KØB -->
   <div class="modal" id="purchaseModal" onclick="if(event.target === this) closePurchaseModal()">
-    
-    <!-- 1. DESKTOP MODAL (> 768px) — UÆNDRET -->
-    <div class="purchase-modal-card">
-      <div class="purchase-modal-header">
-        <h2 id="purchaseModalHeading">Tilføj køb</h2>
-        <button type="button" class="add-more-btn" onclick="addAnotherItemToOrder()">+ Tilføj mere til ordren</button>
+
+    <!-- 1. DESKTOP MODAL (> 768px) -->
+    <div class="desk-modal-stage">
+      <button type="button" class="desk-bundle-arrow prev hidden" id="deskPrevItemArrow" onclick="switchOrderItem(-1)" title="Forrige vare i bundle">
+        <img src="https://lh3.googleusercontent.com/d/15LEHxw9ZpdARybnzkeSN7J7yYOmaeiGZ" alt="Forrige">
+      </button>
+
+      <div class="purchase-modal-card">
+        <div class="desk-modal-header">
+          <div class="desk-modal-title-group">
+            <div class="desk-modal-title" id="purchaseModalHeading">Tilføj køb</div>
+            <span class="desk-bundle-counter" id="deskBundleCounter" style="display:none;"></span>
+          </div>
+          <button type="button" class="desk-add-more-btn" onclick="addAnotherItemToOrder()">+ Tilføj flere varer</button>
+        </div>
+
+        <form id="purchaseForm" class="desk-form-body" onsubmit="handlePurchaseSubmit(event)">
+
+          <div class="desk-top-split">
+            <div class="desk-img-box empty-upload" id="deskImgBox" onclick="handleDeskImgBoxClick()">
+              <button type="button" class="desk-img-edit-btn" id="deskImgEditBtn" style="display:none;" onclick="event.stopPropagation(); document.getElementById('itemImageInput').click();">Edit</button>
+              <button type="button" class="desk-img-del-btn" id="deskClearOrDeleteImgBtn" style="display:none;" onclick="event.stopPropagation(); handleDeskImageRemove();" title="Fjern billede / slet vare">
+                <img src="https://lh3.googleusercontent.com/d/1obUUbJ2htF84cmO3FrG8yuEiRuI0pmYF" alt="Slet">
+              </button>
+              <span id="itemNoImgText" style="font-size:11px; color:#888;">Intet billede</span>
+              <img id="itemPreviewImg" class="preview-img" src="" style="display:none;" alt="Varebillede">
+              <input type="file" id="itemImageInput" accept="image/*" style="display:none;" onchange="handleItemImageSelected(this)">
+            </div>
+
+            <div class="desk-center-icon-32" style="align-self:flex-end; margin-bottom:3.5px;">
+              <img id="deskStatusBadgeIcon" src="https://lh3.googleusercontent.com/d/1o0MRC6Rf1zqHAmNrF4sEoiPQtCo3-tUX" alt="Status">
+            </div>
+
+            <div class="desk-top-right">
+              <div class="desk-two-cols-top">
+                <div class="desk-col-left-121">
+                  <label class="desk-label">Købsdato:</label>
+                  <div class="desk-gap-4"></div>
+                  <div class="desk-date-wrap">
+                    <button type="button" class="desk-cal-btn" onclick="openDatePicker('inOrderDate')">
+                      <img src="https://lh3.googleusercontent.com/d/1yar4jrzMUsZwxxqwOqe4C2E59DvV7sv7" alt="Kalender">
+                    </button>
+                    <input type="text" class="desk-input" id="inOrderDate" placeholder="DD/MM/ÅÅÅÅ" oninput="syncDateFromDesktop(this.value)" onblur="normalizeDateInput(this); syncDateFromDesktop(this.value);" required>
+                    <input type="date" id="inOrderDateHiddenPicker" class="hidden-date-picker" onchange="onDatePicked('inOrderDate', this); syncDateFromDesktop(document.getElementById('inOrderDate').value);">
+                  </div>
+                </div>
+
+                <div class="desk-col-right-141">
+                  <label class="desk-label">Ordretotal:</label>
+                  <div class="desk-gap-4"></div>
+                  <input type="text" class="desk-input-total" id="inOrderTotal" style="width:141px;" readonly tabindex="-1" value="= 0,00 kr.">
+                </div>
+              </div>
+
+              <div class="desk-two-cols-top">
+                <div class="desk-col-left-121">
+                  <label class="desk-label">Ordregebyr:</label>
+                  <div class="desk-gap-4"></div>
+                  <input type="text" class="desk-input" id="inFeePrice" style="width:121px;" placeholder="0,00 kr." oninput="syncFeeFromDesktop(this.value)" onblur="formatSharedPriceInput(this); syncFeeFromDesktop(this.value);">
+                </div>
+
+                <div class="desk-col-right-141">
+                  <label class="desk-label">Fragtpris:</label>
+                  <div class="desk-gap-4"></div>
+                  <input type="text" class="desk-input" id="inShippingPrice" style="width:141px;" placeholder="0,00 kr." oninput="syncShippingFromDesktop(this.value)" onblur="formatSharedPriceInput(this); syncShippingFromDesktop(this.value);">
+                </div>
+              </div>
+
+              <div class="desk-status-col">
+                <label class="desk-label">Ordrestatus:</label>
+                <div class="desk-gap-4"></div>
+                <div class="desk-status-dd" id="dd_desk_status"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="desk-mid-split">
+            <div class="desk-mid-left-163">
+              <label class="desk-label">Varens købspris:</label>
+              <div class="desk-gap-4"></div>
+              <input type="text" class="desk-input" id="inItemPrice" style="width:163px;" placeholder="0,00 kr." oninput="syncCurrentItemField('item_price', this.value); recalculateOrderTotal();" onblur="formatPriceInput(this, 'item_price')">
+
+              <div class="desk-gap-12"></div>
+
+              <label class="desk-label">Varens totalpris:</label>
+              <div class="desk-gap-4"></div>
+              <input type="text" class="desk-input-total" id="inItemTotalDisplay" style="width:163px;" readonly tabindex="-1" value="= 0,00 kr.">
+            </div>
+
+            <div class="desk-mid-right-287">
+              <div class="desk-brand-size-row">
+                <div class="desk-brand-col">
+                  <label class="desk-label">Mærke:</label>
+                  <div class="desk-gap-4"></div>
+                  <input type="text" class="desk-input" id="inItemBrand" style="width:187px;" placeholder="Mærke" oninput="handleBrandInput(this.value)">
+                </div>
+                <div class="desk-size-col">
+                  <label class="desk-label">Størrelse:</label>
+                  <div class="desk-gap-4"></div>
+                  <input type="text" class="desk-input" id="inItemSize" style="width:82px;" placeholder="Str." oninput="syncCurrentItemField('size', this.value)">
+                </div>
+              </div>
+
+              <div class="desk-gap-12"></div>
+
+              <label class="desk-label">Varens titel:</label>
+              <div class="desk-gap-4"></div>
+              <input type="text" class="desk-input" id="inItemTitle" style="width:287px;" placeholder="Varens titel" oninput="syncCurrentItemField('titel', this.value)" required>
+            </div>
+          </div>
+
+          <div class="desk-note-block">
+            <label class="desk-label">Bemærkning:</label>
+            <div class="desk-gap-4"></div>
+            <input type="text" class="desk-input" id="inItemNote" placeholder="Evt. bemærkning" oninput="syncCurrentItemField('note', this.value)">
+          </div>
+
+          <div class="desk-bottom-rows">
+            <div class="desk-bottom-row">
+              <div class="desk-bot-menu-col">
+                <label class="desk-label">Platform:</label>
+                <div class="desk-gap-4"></div>
+                <div class="desk-menu-dd" id="dd_pur_platform"></div>
+              </div>
+              <div class="desk-bot-icon-slot">
+                <img id="deskPlatformUserIcon" src="https://lh3.googleusercontent.com/d/1avfAaDB3K9bJfhUVZG8S_1-TQ5lvgiFm" alt="">
+              </div>
+              <div class="desk-bot-input-col">
+                <label class="desk-label">Brugernavn:</label>
+                <div class="desk-gap-4"></div>
+                <input type="text" class="desk-input" id="inSellerUsername" placeholder="Sælgers brugernavn" oninput="syncSellerUsernameFromDesktop(this.value)">
+              </div>
+            </div>
+
+            <div class="desk-bottom-row">
+              <div class="desk-bot-menu-col">
+                <label class="desk-label">Afsenderland:</label>
+                <div class="desk-gap-4"></div>
+                <div class="desk-menu-dd" id="dd_pur_origin"></div>
+              </div>
+              <div class="desk-bot-icon-slot">
+                <img src="https://lh3.googleusercontent.com/d/1juHckfh_dJ3w-C39DNaEoNCneJFLmP6o" alt="">
+              </div>
+              <div class="desk-bot-input-col">
+                <label class="desk-label">Navn:</label>
+                <div class="desk-gap-4"></div>
+                <input type="text" class="desk-input" id="inSellerName" placeholder="Sælgers navn" oninput="syncSellerNameFromDesktop(this.value)">
+              </div>
+            </div>
+
+            <div class="desk-bottom-row">
+              <div class="desk-bot-menu-col">
+                <label class="desk-label">Fragtfirma:</label>
+                <div class="desk-gap-4"></div>
+                <div class="desk-menu-dd" id="dd_pur_shipping"></div>
+              </div>
+              <div class="desk-bot-icon-slot">
+                <img src="https://lh3.googleusercontent.com/d/1oDZJSKX_AEV-KIVqaxZ08yZejpcb51Ww" alt="">
+              </div>
+              <div class="desk-bot-input-col">
+                <label class="desk-label">Pakkenummer:</label>
+                <div class="desk-gap-4"></div>
+                <input type="text" class="desk-input" id="inTracking" placeholder="Pakkenummer" oninput="syncTrackingFromDesktop(this.value)">
+              </div>
+            </div>
+          </div>
+
+          <div class="desk-modal-footer">
+            <button type="button" class="desk-btn-cancel" onclick="closePurchaseModal()">Annuller</button>
+            <div class="desk-footer-help">Varernes købspris angives individuelt.</div>
+            <button type="submit" id="purchaseSubmitBtn" class="desk-btn-save">Gem ordre</button>
+          </div>
+
+        </form>
       </div>
 
-      <form id="purchaseForm" onsubmit="handlePurchaseSubmit(event)" style="display:flex; flex-direction:column; gap:10px; width:100%;">
-        
-        <div class="purchase-grid-section">
-          <div class="item-image-square">
-            <button type="button" class="img-edit-btn" onclick="document.getElementById('itemImageInput').click()">Edit</button>
-            <span class="item-counter-pill" id="itemCounterBadge" style="display:none;">1 / 1</span>
-            <button type="button" class="item-delete-pill" id="removeCurrentItemBtn" style="display:none;" onclick="removeCurrentItemFromOrder()">Slet</button>
-            
-            <button type="button" class="img-nav-arrow img-nav-prev hidden" id="prevItemArrow" onclick="switchOrderItem(-1)">&lt;</button>
-            
-            <span id="itemNoImgText" style="font-size:11px; color:#888;">Intet billede</span>
-            <img id="itemPreviewImg" class="preview-img" src="" style="display:none;" alt="Varebillede">
-            <input type="file" id="itemImageInput" accept="image/*" style="display:none;" onchange="handleItemImageSelected(this)">
-            
-            <button type="button" class="img-nav-arrow img-nav-next hidden" id="nextItemArrow" onclick="switchOrderItem(1)">&gt;</button>
-          </div>
-
-          <div class="item-details-stack">
-            <div class="form-group">
-              <label>Varens titel</label>
-              <input type="text" id="inItemTitle" placeholder="Varens titel" oninput="syncCurrentItemField('titel', this.value)" required>
-            </div>
-
-            <div class="three-col-row">
-              <div class="form-group">
-                <label>Varens pris:</label>
-                <input type="text" id="inItemPrice" placeholder="0,00 kr." oninput="syncCurrentItemField('item_price', this.value); recalculateOrderTotal();" onblur="formatPriceInput(this, 'item_price')">
-              </div>
-              <div class="form-group">
-                <label>Mærke:</label>
-                <input type="text" id="inItemBrand" placeholder="Mærke" oninput="handleBrandInput(this.value)">
-              </div>
-              <div class="form-group">
-                <label>Størrelse:</label>
-                <input type="text" id="inItemSize" placeholder="Str." oninput="syncCurrentItemField('size', this.value)">
-              </div>
-            </div>
-
-            <div class="three-col-row" style="grid-template-columns: 1fr 2fr;">
-              <div class="form-group">
-                <label>Varens total:</label>
-                <input type="text" id="inItemTotalDisplay" readonly style="background:#f1f5f9; font-weight:700;" value="= 0,00 kr.">
-              </div>
-              <div class="form-group">
-                <label>Bemærkning:</label>
-                <input type="text" id="inItemNote" placeholder="Evt. bemærkning" oninput="syncCurrentItemField('note', this.value)">
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <hr style="border:0; border-top:1px dashed #ccc; margin:4px 0;">
-
-        <div class="purchase-grid-section">
-          <div style="display:flex; flex-direction:column; gap:8px; width:100%;">
-            <div class="form-group">
-              <label>Købsdato:</label>
-              <div class="date-input-wrap">
-                <input type="text" id="inOrderDate" placeholder="DD/MM/ÅÅÅÅ" onblur="normalizeDateInput(this)" required>
-                <button type="button" class="calendar-icon-btn" onclick="openDatePicker('inOrderDate')">
-                  <img src="https://lh3.googleusercontent.com/d/1yqZLSEHqQy4xJCpfjSLR5ba2yF6g36Fr" alt="Kalender">
-                </button>
-                <input type="date" id="inOrderDateHiddenPicker" class="hidden-date-picker" onchange="onDatePicked('inOrderDate', this)">
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label>Platform:</label>
-              <div class="menu-dd" id="dd_pur_platform"></div>
-            </div>
-
-            <div class="form-group">
-              <label>Oprindelsesland:</label>
-              <div class="menu-dd" id="dd_pur_origin"></div>
-            </div>
-
-            <div class="form-group">
-              <label>Fragtfirma:</label>
-              <div class="menu-dd" id="dd_pur_shipping"></div>
-            </div>
-          </div>
-
-          <div style="display:flex; flex-direction:column; gap:8px; width:100%;">
-            <div class="three-col-row">
-              <div class="form-group">
-                <label>Fragtpris:</label>
-                <input type="text" id="inShippingPrice" placeholder="0,00 kr." oninput="recalculateOrderTotal()" onblur="formatSharedPriceInput(this)">
-              </div>
-              <div class="form-group">
-                <label>Gebyr:</label>
-                <input type="text" id="inFeePrice" placeholder="0,00 kr." oninput="recalculateOrderTotal()" onblur="formatSharedPriceInput(this)">
-              </div>
-              <div class="form-group">
-                <label>Ordre total:</label>
-                <input type="text" id="inOrderTotal" readonly style="background:#f1f5f9; font-weight:700;" value="= 0,00 kr.">
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label>Sælgers brugernavn:</label>
-              <input type="text" id="inSellerUsername" placeholder="Brugernavn">
-            </div>
-
-            <div class="form-group">
-              <label>Sælgers navn:</label>
-              <input type="text" id="inSellerName" placeholder="Fulde navn">
-            </div>
-
-            <div class="form-group">
-              <label>Pakkenummer:</label>
-              <input type="text" id="inTracking" placeholder="Pakkenummer">
-            </div>
-          </div>
-        </div>
-
-        <div class="purchase-modal-footer">
-          <button type="button" class="footer-btn btn-cancel" onclick="closePurchaseModal()">Annuller</button>
-          <button type="submit" id="purchaseSubmitBtn" class="footer-btn btn-save">Gem ordre</button>
-        </div>
-
-      </form>
+      <button type="button" class="desk-bundle-arrow next hidden" id="deskNextItemArrow" onclick="switchOrderItem(1)" title="Næste vare i bundle">
+        <img src="https://lh3.googleusercontent.com/d/18hOfeR-avuCbDGa1Q5HhJLEXr5YnpS7G" alt="Næste">
+      </button>
     </div>
 
-    <!-- 2. MOBILE MODAL (<= 768px) — [382 x 745 px] -->
+    <!-- 2. MOBILE MODAL (<= 768px) -->
     <div class="mobile-only-modal-card">
-      <div class="mob-dashed-top"></div>
-      <div class="mob-dashed-vert"></div>
-      <div class="mob-dashed-bot"></div>
-
-      <!-- Venstre og højre bundle-pile i 20px padding -->
-      <button type="button" class="mob-bundle-arrow left hidden" id="mobPrevItemArrow" onclick="switchOrderItem(-1)">
-        <img src="https://lh3.googleusercontent.com/d/1g0L6S-EhhC3KzcpRvwrHKROUYjbvg1b9" alt="Forrige">
+      <button type="button" class="mob-bundle-arrow left hidden" id="mobPrevItemArrow" onclick="switchOrderItem(-1)" title="Forrige vare i bundle">
+        <img src="https://lh3.googleusercontent.com/d/1O9ikSH-2ngwQXuxHiwDf_09Ly3DhDGeE" alt="Forrige">
       </button>
-      <button type="button" class="mob-bundle-arrow right hidden" id="mobNextItemArrow" onclick="switchOrderItem(1)">
-        <img src="https://lh3.googleusercontent.com/d/1-ssmwPcHZ29szvKwalFd6BrGRlpHUyK1" alt="Næste">
+      <button type="button" class="mob-bundle-arrow right hidden" id="mobNextItemArrow" onclick="switchOrderItem(1)" title="Næste vare i bundle">
+        <img src="https://lh3.googleusercontent.com/d/1Vv9HezQVFlPncU6mCkdUaCYWQbGp8ldL" alt="Næste">
       </button>
 
-      <!-- Header: Titel (venstre) + "+ Tilføj mere til ordre" (højre), højde 25px -->
       <div class="mob-modal-header">
-        <div class="mob-modal-title" id="mobPurchaseModalHeading">Tilføj vare</div>
-        <button type="button" class="mob-add-more-btn" onclick="addAnotherItemToOrder()">+ Tilføj mere til ordre</button>
+        <div class="mob-modal-title-group">
+          <div class="mob-modal-title" id="mobPurchaseModalHeading">Tilføj køb</div>
+          <span class="mob-bundle-counter" id="mobBundleCounter" style="display:none;"></span>
+        </div>
+        <button type="button" class="mob-add-more-btn" onclick="addAnotherItemToOrder()">+ Tilføj flere varer</button>
       </div>
 
-      <form id="mobPurchaseForm" onsubmit="handlePurchaseSubmit(event)" style="display:flex; flex-direction:column; width:342px;">
-        
-        <!-- Række 1: Billede (180x233) + 32px margin + Mærke, Størrelse, Varens pris, Varens total (130px) -->
-        <div class="mob-top-row">
-          <div class="mob-img-box">
-            <button type="button" class="mob-img-edit-btn" onclick="document.getElementById('mobItemImageInput').click()">Edit</button>
-            <span class="mob-img-counter" id="mobItemCounterBadge" style="display:none;">1 / 1</span>
-            <button type="button" class="mob-img-del-btn" id="mobRemoveCurrentItemBtn" style="display:none;" onclick="removeCurrentItemFromOrder()">Slet</button>
-            
-            <span id="mobItemNoImgText" style="font-size:11px; color:#888;">Intet billede</span>
+      <form id="mobPurchaseForm" onsubmit="handlePurchaseSubmit(event)">
+
+        <div class="mob-top-split">
+          <div class="mob-img-box empty-upload" id="mobImgBox" onclick="handleMobImgBoxClick()">
+            <button type="button" class="mob-img-edit-btn" id="mobImgEditBtn" style="display:none;" onclick="event.stopPropagation(); document.getElementById('mobItemImageInput').click();">Edit</button>
+            <button type="button" class="mob-img-del-btn" id="mobClearOrDeleteImgBtn" style="display:none;" onclick="event.stopPropagation(); handleMobImageRemove();" title="Fjern billede / slet vare">
+              <img src="https://lh3.googleusercontent.com/d/1obUUbJ2htF84cmO3FrG8yuEiRuI0pmYF" alt="Slet">
+            </button>
+
+            <span id="mobItemNoImgText" style="font-size:10.5px; color:#888;">Intet billede</span>
             <img id="mobItemPreviewImg" class="mob-preview-img" src="" style="display:none;" alt="Varebillede">
             <input type="file" id="mobItemImageInput" accept="image/*" style="display:none;" onchange="handleItemImageSelected(this)">
           </div>
 
-          <div class="mob-right-fields">
-            <label class="mob-label">Mærke:</label>
-            <input type="text" class="mob-input" id="mobInItemBrand" style="width:130px;" oninput="handleBrandInput(this.value)">
-
-            <label class="mob-label" style="margin-top:15px;">Størrelse:</label>
-            <input type="text" class="mob-input" id="mobInItemSize" style="width:130px;" oninput="syncCurrentItemField('size', this.value)">
-
-            <label class="mob-label" style="margin-top:15px;">Varens pris:</label>
-            <input type="text" class="mob-input" id="mobInItemPrice" style="width:130px;" oninput="syncCurrentItemField('item_price', this.value); recalculateOrderTotal();" onblur="formatPriceInput(this, 'item_price')">
-
-            <label class="mob-label" style="margin-top:15px;">Varens total:</label>
-            <input type="text" class="mob-input mob-input-locked" id="mobInItemTotalDisplay" style="width:130px;" readonly value="= 0,00 kr.">
+          <div class="mob-mid-gap-40">
+            <div class="mob-icon-25">
+              <img id="mobStatusBadgeIcon" src="https://lh3.googleusercontent.com/d/1DaTPMJCbJ_OOYVRg_9pJt8gONmM2J5R0" alt="Status">
+            </div>
           </div>
-        </div>
 
-        <!-- Række 2: Varens titel + Købsdato & Status (180px) + 32px margin + Bemærkning (130x99px) -->
-        <div class="mob-mid-row">
-          <div class="mob-mid-left">
-            <label class="mob-label">Varens titel:</label>
-            <input type="text" class="mob-input" id="mobInItemTitle" style="width:180px;" oninput="syncCurrentItemField('titel', this.value)" required>
-
-            <div class="mob-date-status-row">
-              <div class="mob-date-col">
+          <div class="mob-top-right-187">
+            <div class="mob-two-cols-187">
+              <div class="mob-col-85">
                 <label class="mob-label">Købsdato:</label>
+                <div class="mob-gap-4"></div>
                 <div class="mob-date-wrap">
-                  <input type="text" class="mob-input" id="mobInOrderDate" placeholder="DD/MM/ÅÅÅÅ" oninput="syncDateFromMobile(this.value)" onblur="normalizeDateInput(this); syncDateFromMobile(this.value);" required>
                   <button type="button" class="mob-cal-btn" onclick="openDatePicker('mobInOrderDate')">
-                    <img src="https://lh3.googleusercontent.com/d/1yqZLSEHqQy4xJCpfjSLR5ba2yF6g36Fr" alt="Kalender">
+                    <img src="https://lh3.googleusercontent.com/d/1HumfIdX71sSMRpp-jDpLM7q-LecWGu_0" alt="Kalender">
                   </button>
+                  <input type="text" class="mob-input" id="mobInOrderDate" placeholder="DD/MM/ÅÅÅÅ" oninput="syncDateFromMobile(this.value)" onblur="normalizeDateInput(this); syncDateFromMobile(this.value);" required>
                   <input type="date" id="mobInOrderDateHiddenPicker" class="hidden-date-picker" onchange="onDatePicked('mobInOrderDate', this); syncDateFromMobile(document.getElementById('mobInOrderDate').value);">
                 </div>
               </div>
 
-              <div class="mob-status-col">
-                <label class="mob-label">Status:</label>
-                <button type="button" class="mob-status-btn" id="mobStatusBtn" onclick="cyclePurchaseStatus()" title="Klik for at skifte status">
-                  <img id="mobStatusIconImg" src="https://lh3.googleusercontent.com/d/1UT6sWxq82KrDJiqmvEU4I5nC1-OLCMTL" alt="Paid">
-                </button>
+              <div class="mob-col-87">
+                <label class="mob-label">Ordretotal:</label>
+                <div class="mob-gap-4"></div>
+                <input type="text" class="mob-input-locked" id="mobInOrderTotal" style="width:87px;" readonly tabindex="-1" value="= 0,00 kr.">
               </div>
             </div>
-          </div>
 
-          <div class="mob-mid-right">
-            <label class="mob-label">Bemærkning:</label>
-            <textarea class="mob-textarea" id="mobInItemNote" oninput="syncCurrentItemField('note', this.value)"></textarea>
-          </div>
-        </div>
+            <div class="mob-two-cols-187">
+              <div class="mob-col-85">
+                <label class="mob-label">Ordregebyr:</label>
+                <div class="mob-gap-4"></div>
+                <input type="text" class="mob-input" id="mobInFeePrice" style="width:85px;" placeholder="0,00 kr." oninput="syncFeeFromMobile(this.value)" onblur="formatSharedPriceInput(this); syncFeeFromMobile(this.value);">
+              </div>
 
-        <!-- Række 3: Gebyr (95px) + 12px + Fragtpris (95px) + 30px ('=') + Ordre total (110px) -->
-        <div class="mob-money-row">
-          <div style="width:95px; flex-shrink:0;">
-            <label class="mob-label">Gebyr:</label>
-            <input type="text" class="mob-input" id="mobInFeePrice" style="width:95px;" placeholder="0,00 kr." oninput="syncFeeFromMobile(this.value)" onblur="formatSharedPriceInput(this); syncFeeFromMobile(this.value);">
-          </div>
+              <div class="mob-col-87">
+                <label class="mob-label">Fragtpris:</label>
+                <div class="mob-gap-4"></div>
+                <input type="text" class="mob-input" id="mobInShippingPrice" style="width:87px;" placeholder="0,00 kr." oninput="syncShippingFromMobile(this.value)" onblur="formatSharedPriceInput(this); syncShippingFromMobile(this.value);">
+              </div>
+            </div>
 
-          <div style="width:95px; margin-left:12px; flex-shrink:0;">
-            <label class="mob-label">Fragtpris:</label>
-            <input type="text" class="mob-input" id="mobInShippingPrice" style="width:95px;" placeholder="0,00 kr." oninput="syncShippingFromMobile(this.value)" onblur="formatSharedPriceInput(this); syncShippingFromMobile(this.value);">
-          </div>
-
-          <div class="mob-equals-sep">=</div>
-
-          <div style="width:110px; flex-shrink:0;">
-            <label class="mob-label">Ordre total:</label>
-            <input type="text" class="mob-input mob-input-locked" id="mobInOrderTotal" style="width:110px;" readonly value="0,00 kr.">
+            <div style="width:187px;">
+              <label class="mob-label">Ordrestatus:</label>
+              <div class="mob-gap-4"></div>
+              <div class="mob-status-dd" id="dd_mob_status"></div>
+            </div>
           </div>
         </div>
 
-        <!-- Række 4: Venstre menuer (140px) + Midter-ikoner (30px) + Højre felter (172px) -->
-        <div class="mob-bottom-cols">
-          <div class="mob-col-left">
-            <div>
+        <div class="mob-mid-split">
+          <div class="mob-mid-left-133">
+            <label class="mob-label">Varens købspris:</label>
+            <div class="mob-gap-4"></div>
+            <input type="text" class="mob-input" id="mobInItemPrice" style="width:133px;" placeholder="0,00 kr." oninput="syncCurrentItemField('item_price', this.value); recalculateOrderTotal();" onblur="formatPriceInput(this, 'item_price')">
+
+            <div class="mob-gap-10"></div>
+
+            <label class="mob-label">Varens totalpris:</label>
+            <div class="mob-gap-4"></div>
+            <input type="text" class="mob-input-locked" id="mobInItemTotalDisplay" style="width:133px;" readonly tabindex="-1" value="= 0,00 kr.">
+          </div>
+
+          <div class="mob-mid-right-187">
+            <div class="mob-brand-size-row">
+              <div class="mob-brand-col">
+                <label class="mob-label">Mærke:</label>
+                <div class="mob-gap-4"></div>
+                <input type="text" class="mob-input" id="mobInItemBrand" style="width:102px;" placeholder="Mærke" oninput="handleBrandInput(this.value)">
+              </div>
+              <div class="mob-size-col">
+                <label class="mob-label">Størrelse:</label>
+                <div class="mob-gap-4"></div>
+                <input type="text" class="mob-input" id="mobInItemSize" style="width:75px;" placeholder="Str." oninput="syncCurrentItemField('size', this.value)">
+              </div>
+            </div>
+
+            <div class="mob-gap-10"></div>
+
+            <label class="mob-label">Varens titel:</label>
+            <div class="mob-gap-4"></div>
+            <input type="text" class="mob-input" id="mobInItemTitle" style="width:187px;" placeholder="Varens titel" oninput="syncCurrentItemField('titel', this.value)" required>
+          </div>
+        </div>
+
+        <div class="mob-note-block">
+          <label class="mob-label">Bemærkning:</label>
+          <div class="mob-gap-4"></div>
+          <input type="text" class="mob-input" id="mobInItemNote" placeholder="Evt. bemærkning" oninput="syncCurrentItemField('note', this.value)">
+        </div>
+
+        <div class="mob-bottom-rows">
+          <div class="mob-bottom-row">
+            <div class="mob-bot-menu-col">
               <label class="mob-label">Platform:</label>
-              <div class="mob-dd" id="dd_mob_platform"></div>
+              <div class="mob-gap-4"></div>
+              <div class="mob-menu-dd" id="dd_mob_platform"></div>
             </div>
-            <div>
-              <label class="mob-label">Sendt fra:</label>
-              <div class="mob-dd" id="dd_mob_origin"></div>
+            <div class="mob-bot-icon-slot">
+              <img id="mobPlatformUserIcon" src="https://lh3.googleusercontent.com/d/1SmYSIbFplgO3Yj5hUbC8vg9KxCTrsOPA" alt="">
             </div>
-            <div>
-              <label class="mob-label">Fragtfirma:</label>
-              <div class="mob-dd" id="dd_mob_shipping"></div>
-            </div>
-          </div>
-
-          <div class="mob-col-mid">
-            <div class="mob-mid-icon-slot">
-              <img id="mobPlatformUserIcon" src="https://lh3.googleusercontent.com/d/1id0_OjVfu9d24iHVnBIWA1CN5QIuXLOS" alt="">
-            </div>
-            <div class="mob-mid-icon-slot">
-              <img src="https://lh3.googleusercontent.com/d/1ePb9pIuXyBzYmgPi__ZEzmQt_fIr4lbV" alt="">
-            </div>
-            <div class="mob-mid-icon-slot">
-              <img src="https://lh3.googleusercontent.com/d/1y6priDLYKMD9R1zGGu-hdgyyd6oPUILR" alt="">
-            </div>
-          </div>
-
-          <div class="mob-col-right">
-            <div>
+            <div class="mob-bot-input-col">
               <label class="mob-label">Brugernavn:</label>
-              <input type="text" class="mob-input" id="mobInSellerUsername" style="width:172px;" oninput="document.getElementById('inSellerUsername').value = this.value">
+              <div class="mob-gap-4"></div>
+              <input type="text" class="mob-input" id="mobInSellerUsername" placeholder="Sælgers brugernavn" oninput="syncSellerUsernameFromMobile(this.value)">
             </div>
-            <div>
+          </div>
+
+          <div class="mob-bottom-row">
+            <div class="mob-bot-menu-col">
+              <label class="mob-label">Afsenderland:</label>
+              <div class="mob-gap-4"></div>
+              <div class="mob-menu-dd" id="dd_mob_origin"></div>
+            </div>
+            <div class="mob-bot-icon-slot">
+              <img src="https://lh3.googleusercontent.com/d/1PygmVmt8wa53kdtQpzyiHwqSNSwC5Sp6" alt="">
+            </div>
+            <div class="mob-bot-input-col">
               <label class="mob-label">Navn:</label>
-              <input type="text" class="mob-input" id="mobInSellerName" style="width:172px;" oninput="document.getElementById('inSellerName').value = this.value">
+              <div class="mob-gap-4"></div>
+              <input type="text" class="mob-input" id="mobInSellerName" placeholder="Sælgers navn" oninput="syncSellerNameFromMobile(this.value)">
             </div>
-            <div>
+          </div>
+
+          <div class="mob-bottom-row">
+            <div class="mob-bot-menu-col">
+              <label class="mob-label">Fragtfirma:</label>
+              <div class="mob-gap-4"></div>
+              <div class="mob-menu-dd" id="dd_mob_shipping"></div>
+            </div>
+            <div class="mob-bot-icon-slot">
+              <img src="https://lh3.googleusercontent.com/d/1Ls6m7vkZBDyUR74sNf3HbnMu5zkrZb2M" alt="">
+            </div>
+            <div class="mob-bot-input-col">
               <label class="mob-label">Pakkenummer:</label>
-              <input type="text" class="mob-input" id="mobInTracking" style="width:172px;" oninput="document.getElementById('inTracking').value = this.value">
+              <div class="mob-gap-4"></div>
+              <input type="text" class="mob-input" id="mobInTracking" placeholder="Pakkenummer" oninput="syncTrackingFromMobile(this.value)">
             </div>
           </div>
         </div>
 
-        <!-- Bund: Annuller (venstre) + Info-tekst (center) + Gem ordre (højre) -->
         <div class="mob-footer-row">
           <button type="button" class="mob-btn-cancel" onclick="closePurchaseModal()">Annuller</button>
-          <div class="mob-footer-note">
-            Varerinformation udfyldes individuelt.<br>
-            Ordreinformation synkroniseres på tværs af varer
-          </div>
+          <div class="mob-footer-note">Varernes købspris angives individuelt.</div>
           <button type="submit" id="mobPurchaseSubmitBtn" class="mob-btn-save">Gem ordre</button>
         </div>
 
@@ -1210,53 +1922,89 @@
     const gImg = (id) => `https://lh3.googleusercontent.com/d/${id}`;
 
     const EDIT_BUTTON_ID = "1HsyRpwfH7LQ9HBMPOFITVhZ94F_E-5ty";
-    const ARROW_ICON_ID = "1F-rxnausU8JDKaz1JLxXWQ3VTemBt0up";
+    const ARROW_ICON_ID = "1Vv9HezQVFlPncU6mCkdUaCYWQbGp8ldL";
     const TRACKING_ICON_ID = "1AU1QER6wU2TNsHf02oQAvPSP0MX-w_0N";
-    const OPEN_MENU_ID = "14oc9MOOR91_fwKhldiuDkXlEYcw2gxMJ";
-    const CLOSE_MENU_ID = "1WQydM6EL2vf1aUXxjMMkQMo2ZMQA120S";
-    const DEFAULT_USER_ICON_ID = "1i_bDNOmNgnCr2QnGyfkKlgvNkmD4_otB";
 
-    // Mobil-specifikke menu-ikoner og billeder
-    const MOB_DEFAULT_MENU_ID = "1LF6Hvl-JxlVGvixydWhNv3nRmQYKQHx8";
-    const MOB_OPEN_MENU_ID = "19K1GQEwqqKZRrh9OHZy8l625T3_pph2T";
-    const MOB_CLOSE_MENU_ID = "10VBzHd5fFuRKF-GoK7f-446uQB5GQQks";
-    const MOB_DEFAULT_USER_ICON_ID = "1id0_OjVfu9d24iHVnBIWA1CN5QIuXLOS";
+    /* Desktop dropdown-pile */
+    const OPEN_MENU_ID = "1PVvmYtylhSH0z1gogWOsGRjDDPObPP2y";
+    const CLOSE_MENU_ID = "1yxQKgPj5Ow2SaqGxZs2CNf0GUxQ0Fmut";
+    const DEFAULT_USER_ICON_ID = "1avfAaDB3K9bJfhUVZG8S_1-TQ5lvgiFm";
 
+    /* Mobil ikoner & dropup-pile */
+    const MOB_DEFAULT_MENU_ID = "1P3NArZNuhVbNYalAzZmjPUg2wjMxBTss";
+    const MOB_OPEN_MENU_ID = "1VqLlcz7Ghfw9ifdpye_xQbisUCcDIVsH";
+    const MOB_CLOSE_MENU_ID = "1mikwdSqlofH2l6JKJn_NUBeDJrP71-s1";
+    const MOB_DEFAULT_USER_ICON_ID = "1SmYSIbFplgO3Yj5hUbC8vg9KxCTrsOPA";
+    const MOB_STATUS_ICON_ID = "1DaTPMJCbJ_OOYVRg_9pJt8gONmM2J5R0";
+    const MOB_CALENDAR_ICON_ID = "1HumfIdX71sSMRpp-jDpLM7q-LecWGu_0";
+    const MOB_NAME_ICON_ID = "1PygmVmt8wa53kdtQpzyiHwqSNSwC5Sp6";
+    const MOB_TRACKING_ICON_ID = "1Ls6m7vkZBDyUR74sNf3HbnMu5zkrZb2M";
+    const MOB_DELETE_ICON_ID = "1obUUbJ2htF84cmO3FrG8yuEiRuI0pmYF";
+    const MOB_ARROW_RIGHT_ID = "1Vv9HezQVFlPncU6mCkdUaCYWQbGp8ldL";
+    const MOB_ARROW_LEFT_ID = "1O9ikSH-2ngwQXuxHiwDf_09Ly3DhDGeE";
+
+    /* [65x39] ikoner til desktop item card status-badge */
     const PURCHASE_STATUS_OPTIONS = [
-      { value: "Paid", iconId: "1UT6sWxq82KrDJiqmvEU4I5nC1-OLCMTL" },
-      { value: "Shippinggenerated", iconId: "1ykJPAU1Emh700I4jBUMcQVzdrxJwoxjK" },
-      { value: "Shipped", iconId: "1EXsMS2l5uNzKoKVP8zUYElP0q067TFPH" },
-      { value: "Readyforpickup", iconId: "1dzKapjo8knaPpe51KJRd7db_mQLD_EE2" },
-      { value: "Received", iconId: "1bl6T6vkyKUdOH5ER4id1gRZCGMa4qIWE" },
-      { value: "Complete", iconId: "1mEnt8x-mD7qs-VuHHcLxmYsITZwmg7EV" }
+      { value: "Purchased", iconId: "1hCQKC6yd2z0ipMh8PBbuNd706xra7Gvy" },
+      { value: "Shipped", iconId: "1RYmDA6ocn5b8PHSyVJ-x4QrnStlCsWST" },
+      { value: "Readyforpickup", iconId: "1VzXK6OFHyWx1ZQXUi20YRAsY4PqGQ41I" },
+      { value: "Received", iconId: "1uvN3oM4dI5Ej-Jn-zE3A3d6vOfKlzuP2" },
+      { value: "Complete", iconId: "1_7eGWjSIAHADKlFhnlXt9mW4JPRPNKcg" }
+    ];
+
+    /* [49x27] ikoner til mobil item card status-badge */
+    const MOB_CARD_STATUS_OPTIONS = [
+      { value: "Purchased", iconId: "1EQHN6suplcipKVbYPOrydDZcwmb3zw3F" },
+      { value: "Shipped", iconId: "1GSr5tgGmY2NQ_TfTkQC5O_YmG5WSOBbH" },
+      { value: "Readyforpickup", iconId: "1Y6m0PsNoDGsPS5Ox8wV7MJwCW5vlvwGf" },
+      { value: "Received", iconId: "1jhD6w6XKdYV-RJIZZV-PZwBNldvvB4hh" },
+      { value: "Complete", iconId: "1Q5ixz7ZxhgieQde5esh8ltiGAiLRxV-f" }
+    ];
+
+    /* [285x37] menu-faner til Desktop Ordrestatus dropdown */
+    const DESK_STATUS_MENU_OPTIONS = [
+      { value: "Purchased", iconId: "1cWWgeGXeayTHq-PnOezVyBILLLgZnJq6" },
+      { value: "Shipped", iconId: "1LqQ3hoBDVqgCt53HoqinRqR-sKZ2WnKS" },
+      { value: "Readyforpickup", iconId: "10wI8YEPka0F_JPZUtmukZPljNo08M-EL" },
+      { value: "Received", iconId: "1m0bw3j9CU9oyYx4ameJJc34uWXC31wnr" },
+      { value: "Complete", iconId: "1WlG5Zja2wKr4knJ-z2R14KXAzoWyjgT4" }
+    ];
+
+    /* [185x26] menu-faner til Mobil Ordrestatus dropdown */
+    const MOB_STATUS_MENU_OPTIONS = [
+      { value: "Purchased", iconId: "19TZmsXl3vfaK9H-q6es3pALWxACUXOAA" },
+      { value: "Shipped", iconId: "1H2xkouZNKqJAN_6KWX7dRef5hVh1zhSx" },
+      { value: "Readyforpickup", iconId: "1bBuD1rUL6tYfFuFWnrK4ApxAgQ9EHvdd" },
+      { value: "Received", iconId: "1MqmxjRz7fPHEpvhi10R0EDOtCAQacKFp" },
+      { value: "Complete", iconId: "1XjhbiwIQN273-oA7dIu3k1n9l1m-GOZv" }
     ];
 
     const BUNDLE_COLORS = ["#4594F5", "#0062FF", "#0225A6", "#2A69FA", "#0046EB"];
 
     const PLATFORM_OPTIONS = [
-      { value: "Vinted", showFilterId: "1jQK96GDnU3604ffE0UsHb7go6pGN8kWa", menuId: "1yMRCzETqrMGeyfhGSoHvxUXTM8R0jIEy", mobMenuId: "1JzwyCQvA5uqnLMJ8pOuYnxROMCmoOgtH", bannerId: "14J0W6jbMBtf-hNYarRV22a6-or-YOOwY", userIcon: "1i_bDNOmNgnCr2QnGyfkKlgvNkmD4_otB", mobUserIcon: "1saRTBS8pnoqZAob3DAhriqycB2cl0Aw0" },
-      { value: "Tradera", showFilterId: "1zRUJZnYBCb-xVyl9QKPZzNMS1lq6Vb4J", menuId: "179AZg76kGE_kPm5eP_GFsK37maY7NNNk", mobMenuId: "1ArBO1DpH9LAjVEjzYBLLeeTB1oGJEAFm", bannerId: "15F4qoQKkC4hRoVs3suWwe2PHMcHE69JT", userIcon: "10uwozjVSczmLIqVorD-FW_II0dFXvDy7", mobUserIcon: "1LdiWjiijACM5z88CZk5ALZ2fzVX7hksK" },
-      { value: "Tise", showFilterId: "1REhU8lYUSiuKGdRb8p1Zk2aWKgQ1W3jx", menuId: "1Yit3yyaY5SD4pbP-GR0j9lESU7nfDKgO", mobMenuId: "1Mc8KjhdSme5DBXxv_66SSXfS__jT4z9J", bannerId: "15-2hBJOQUCHsoQZddFuuFVXNcul6DQxe", userIcon: "1gOp7i9YqCFkpc-UFt3fUEdVKkysiY2gR", mobUserIcon: "1OjzvF1SElDR24mZ_GpK-1F1QBgesmNyh" },
-      { value: "Bought", showFilterId: "1Sa4X7XQUcxypr3s1nE0vysYjYhWdLPMb", menuId: "11UZVm7HE2bP29VC07ZDc1KlsNGsPYoq1", mobMenuId: "1i76aosxQoSD3PzRvjRmM3_bV7DtOMRBU", bannerId: "19xWpajyCb8U6T3g_eecOzGyq-mLuJaGe", userIcon: "1Of7OB7zXgqulaAPlenuq7pYn7kJ0OSVF", mobUserIcon: "1id0_OjVfu9d24iHVnBIWA1CN5QIuXLOS" },
-      { value: "DBA", showFilterId: "1S8a0BUXl1IJbBtRxfipNt1SZl5GFLktW", menuId: "1g2xJ9loVRIowfp-LJIm6thFIDkcuJ3N5", mobMenuId: "1kk7PhvtFZSYxQw9ZhoxBoQkJL7woFNH_", bannerId: "1wPXLYQbJ4kbpszi-2PaWqFR1VQuMVW0A", userIcon: "1EwbmPge4W9vL3wU8rHVlvyoqfmHAAG_3", mobUserIcon: "135JMUV1kOk_RlI8-rzed47alwt5RRS2T" },
-      { value: "Marketplace", showFilterId: "1vh_jVBmLh6goVh7ayhLT5Gufpt7lE4Nn", menuId: "155QvvSINFRyhf-y_WeI22NTkbmNg3K7K", mobMenuId: "1aqkuF7S8jiuzOxC2xEk3MmKMLxabFiWv", bannerId: "1ucrUyA9e98MexzuPDRsz0-VsQGdNh9ku", userIcon: "1Y3TD9H7OExVjC-5VbKuRMD91inJ_0V16", mobUserIcon: "1tlQQWuhr2ZCOdH33ChYLoI2YSKFy5o3E" }
+      { value: "Vinted", showFilterId: "1jQK96GDnU3604ffE0UsHb7go6pGN8kWa", menuId: "1Gq9C1-0QK6PKMHLR2IXIWhzKVmkVAlpN", mobMenuId: "1WnRJ_SPCvGX-CNhEuWoXrrWZ4Mr0ZA08", bannerId: "1uWr3ruvUgakgxuzlPGkvsglAuKR4pKQK", userIcon: "1V8Vf3hTuROP33AiNInKxGXloBcBOb2Ik", mobUserIcon: "1f5Tq2bA1mHQMc6D5drUZNFF_uTFKS_pX" },
+      { value: "Tradera", showFilterId: "1zRUJZnYBCb-xVyl9QKPZzNMS1lq6Vb4J", menuId: "1BCott1p6Ev3K-G7APm6HG8v5y2a4MMaK", mobMenuId: "1mwEWyH0xTJg9jLrqEyI6lmEgNpSY2nK7", bannerId: "1FlvJbwb71j_j0Gw_1Dluz5vjItZ8Bi3u", userIcon: "17iLTZxDYdOQf4ViYEvqMfHmq4ulQqGaH", mobUserIcon: "1VfGIegOL1TUSXACmyUrAd9-ewKnbbydg" },
+      { value: "Tise", showFilterId: "1REhU8lYUSiuKGdRb8p1Zk2aWKgQ1W3jx", menuId: "1as5YmGl7IQWo4gjYCz4VR66KQg35wPWg", mobMenuId: "1j9zsSHdAx0nDResn99mI8rx5tNyBiPTo", bannerId: "1SS0BMNDB6PKKNT5HAfCaDx9yospgRymP", userIcon: "1NdgHn5MCkEPVluv7gXGbplvvv1WNN3CG", mobUserIcon: "1kZH_LQztYl6BmsNo65Sw-BY95N9Or0nz" },
+      { value: "Bought", showFilterId: "1Sa4X7XQUcxypr3s1nE0vysYjYhWdLPMb", menuId: "1xM8PMok8RmJCGbCDunRe6bUzC3KuUZxM", mobMenuId: "1QhGAG9X7oDsIjStYfNW8q7CDo_Kkq9K3", bannerId: "10dE1P9ZNdC86CXU0IwpALOLORRZIhX-2", userIcon: "1AhfNb3woibg6835czQDovB5wcC4faLep", mobUserIcon: "1fPXpkR8ZME3B6uumQgRLL8Rk9G0zSpiA" },
+      { value: "DBA", showFilterId: "1S8a0BUXl1IJbBtRxfipNt1SZl5GFLktW", menuId: "1XJGz6O539xTQWJ-n6mhoqqUtocf8VeKb", mobMenuId: "1Kiwei-9WFDSYaTNfEFjN_HKy1h4yLJgb", bannerId: "15YWQ6lp0wcslmk0zq5fU8JxI3ecGYLzi", userIcon: "1iNoyHHW0SEeWEx08GvpQB91TlLwLgxQ-", mobUserIcon: "1EXsEz5m_yRJPD3nxEcME3RMFocZui7Po" },
+      { value: "Marketplace", showFilterId: "1vh_jVBmLh6goVh7ayhLT5Gufpt7lE4Nn", menuId: "1rlHe6KnTksrJWk7i28EEoWlTJsDaQfGX", mobMenuId: "1N7nF9QYRrNTjZlwPlN9OPRPGpP0W7FJc", bannerId: "1664XvxIM4G95qd8s-ZgCQCkZ1rrDTx19", userIcon: "1zQ4wlM1FLdpsZyJmsFBBezDvqUZYPH84", mobUserIcon: "12CIX_WZYv-kFixJMDOMKy4bfrdDw-yJ6" }
     ];
 
     const ORIGIN_OPTIONS = [
-      { value: "Danmark", menuId: "1pmIGY2mb1wG-TY9Lpw0PEjySI9S4Ow9q", mobMenuId: "1q5fXxDU9aaCYIdNDdDTJwI3TtpZCM0oZ", iconId: "1F-jObOWtx7K93HgdYuLytJn82ToVUGGl" },
-      { value: "Sverige", menuId: "1qVR8UpSWfbCXzZchDy25X3EZnkAaaDc-", mobMenuId: "1bpOzqTipx7nzK9E22jj-roOzyqFSzg-7", iconId: "1bREkOS5VPwFEva6b4fSX1D1Bc3bnDSOm" },
-      { value: "Polen", menuId: "1jqPgTw5I12w_6VVjZ5gAeHG2igswsE06", mobMenuId: "1MwXwGJQ4j_WRCbKHKo7LAN3YjsW-3DYO", iconId: "1C9WEYr6zoCVMY4D3bUecULt169hH4G-w" },
-      { value: "Finland", menuId: "1lDoMLwuKd0UjVx2-b8dQOZ29tLlEfugu", mobMenuId: "1tUhqEZdvwqWEnmCB8EAkf8nWy013Qplb", iconId: "1xg1B_DphGHRuiok7Zmf9kie-uM-E121Z" },
-      { value: "Tyskland", menuId: "1WgCD0IY9g7Dl7kyXhpVoR-MXJImGIj0B", mobMenuId: "1XdiH8kp_vi4131MAZYwI-Zy-6_aRr8h5", iconId: "1SpDxgx6oP5nvG8X80YQpzhWYF5pXFcT6" }
+      { value: "Danmark", menuId: "1sFXUF47hm_KLh6Az8hT6fxalGI1eNdiX", mobMenuId: "1HerQs7-E1Gb7znP-jO2MXanobkWt9W2G", iconId: "1lkKnSenl195PSrN1fFXnPNrLNmocGzta" },
+      { value: "Sverige", menuId: "1ppDowfnewjyrPxYlMJwfugDE42O3w08h", mobMenuId: "1UYgmo7UosTn8YO_n0zGCbr-dnJ90xoXR", iconId: "1FEg_ak2D7ygZqljbc0JiIXgZb-s69bWv" },
+      { value: "Polen", menuId: "179dRxZr44_hYj1al0pihaBCHuuHfNro0", mobMenuId: "1FZJPDeWAbhQhOGXTXvXoiFlLOS-Zf5CJ", iconId: "1oefKYu3l66TgRgtYKwkxk8QWBn2DIGw9" },
+      { value: "Finland", menuId: "1BhfIhtSBjmaB5eMTtG63gzAs_1iMZopV", mobMenuId: "1VrriaotC5D15LQuNyE9Rjrwd9EyQT0YW", iconId: "1l4z-eBuyUMRAZfqLSb19UGjKCYWlRXSh" },
+      { value: "Tyskland", menuId: "1nGAIJaU35wGHUY9XF8kvo2QBr_iohEYS", mobMenuId: "1lEvGy6JxJc_YsxPXmur6M4fbtMBSnuyc", iconId: "1MkXXRB1YgUBiD-NNo09AV_m57kMliW5o" }
     ];
 
     const SHIPPING_OPTIONS = [
-      { value: "PostNord", menuId: "1w7_jiRBaYINhCGHvvjtPFZlXLDTdpvJu", mobMenuId: "1G8Fg77muBrR9R-eoVfg4eLhz1p2P8-B2", iconId: "1_G903Gnsuhquelii_dMycBJntgAVwvw3" },
-      { value: "DAO", menuId: "1y-NEC_5KOVNVQ347v37nB7mKGMLQnNF0", mobMenuId: "16kz8UbHNdZ0al1UKpTcOZvA6NFV8Du-_", iconId: "1LHCGtWmKpU13RuEOwI_PyiBFvU8t-BUQ" },
-      { value: "GLS", menuId: "1feqthGGiWeUmHolmP-m2SPLHLp8JptKw", mobMenuId: "1ovnnvMsBwMTjpaWPlAnfOayfL5Rfj_Zg", iconId: "17fG-O9nnf9gqkukpmXxBP_xpDf6OhxlX" },
-      { value: "Instabox", menuId: "1CwuuF7VU3KFFbkvkjI59Yz1YuJN3RPs2", mobMenuId: "1Q7VpdB6PFIS0aTah-iWH2G7mjxiBl0dt", iconId: "1zNLEBgsElDWYq6X0I-W0xaR26rAtv957" },
-      { value: "Bring", menuId: "1LUZasOO0nE1_3BGEJsWmGjNO9BMWqEKk", mobMenuId: "1i0afDj6puZZG-3A4GkAXjZu6evQqljQ5", iconId: "1US6ZbFCfMuGrSXqW2WVbjYzfrrGHZTma" },
-      { value: "Pickup", menuId: "1im8Drr_3LtMBgmC8WvY57wvAt93JSYyH", mobMenuId: "1RsMwW8cB5PrFouZ52PiA51cTVSvhGjQH", iconId: "1xg0vhDpWJMphKTMLMcf_oUSqqc1LUiN_" }
+      { value: "PostNord", menuId: "1o7aisqbUVQGcNKhdSe_mwc6r88ELm-TJ", mobMenuId: "1hYG4vYcBddbh-T5d7v_dcfT2hCse3V8p", iconId: "1G4YUxNXvlqVw_vfQe4EyiNl62QmosFzz" },
+      { value: "DAO", menuId: "1eRuh2wDw7qfjsGDxe6DpIwGbogsiIVvK", mobMenuId: "15jWTi-seuPdAJysOvPJz9GSPzkpGMnCq", iconId: "1JIEEn8bjB5kLJP4ZfJhCmLDSZ341AzSi" },
+      { value: "GLS", menuId: "1qKeip6n_D4SBTcjjFGam3B-ibOosaTBM", mobMenuId: "1O03aG7LmC6LxQukJpJbUDsPGviXbkzEj", iconId: "17fG-1CguBQdyEVW0hXv3_9w2G6nwK-pw6514H" },
+      { value: "Instabox", menuId: "1-XWhZdxpYW1n-o52g13WTwM_GrMPxmwv", mobMenuId: "1rUDTvkch2pGWCCWhN7x55ek6FWwUDTB4", iconId: "1z3YU5c6uv3Ynhc4_C5PjR4H20zTNq3J_" },
+      { value: "Bring", menuId: "1cEcQD_p8lvDLh-YpdEDCYHgxhlEY3Gie", mobMenuId: "1ay0_cSGdqS55a2vYafTx5zFhZtU3qPh0", iconId: "10SYM9Q_SS1oUwb9TXdcS8ppDqCO7_Swf" },
+      { value: "Pickup", menuId: "1Q4CF5vUQxosrncTK5i3nHAdUbuLWuERa", mobMenuId: "1BALkH63EsGne7BRKyiz-W7BJrAu2QS4h", iconId: "1Ser0nVUxztErRZ2IWUcOqeFLoGn4iUWW" }
     ];
 
     let allPurchasedItems = [];
@@ -1268,6 +2016,10 @@
     let currentItemIdx = 0;
     let modalDropdownState = { platform: "", origin: "", shipping: "" };
     let currentPurchaseStatusIdx = 0;
+
+    function isMobileView() {
+      return window.innerWidth <= 768;
+    }
 
     function togglePlatformDropdown(e) {
       e.stopPropagation();
@@ -1288,13 +2040,27 @@
         const mobPanel = document.getElementById('mobPlatformDropdownPanel');
         if (mobPanel) mobPanel.classList.remove('show');
       }
-      if (!e.target.closest('.menu-dd')) {
-        document.querySelectorAll('.menu-dd-list').forEach(l => l.classList.remove('open'));
-        document.querySelectorAll('.menu-toggle-icon').forEach(i => i.src = gImg(OPEN_MENU_ID));
+      if (!e.target.closest('.desk-menu-dd')) {
+        document.querySelectorAll('.desk-menu-dd-list').forEach(l => l.classList.remove('open'));
+        document.querySelectorAll('.desk-dd-toggle').forEach(i => i.src = gImg(OPEN_MENU_ID));
       }
-      if (!e.target.closest('.mob-dd')) {
-        document.querySelectorAll('.mob-dd-list').forEach(l => l.classList.remove('open'));
+      if (!e.target.closest('.desk-status-dd')) {
+        document.querySelectorAll('.desk-status-dd-list').forEach(l => l.classList.remove('open'));
+        document.querySelectorAll('.desk-st-toggle').forEach(i => i.src = gImg(OPEN_MENU_ID));
+      }
+      if (!e.target.closest('.mob-menu-dd')) {
+        document.querySelectorAll('.mob-menu-dd-list').forEach(l => l.classList.remove('open'));
         document.querySelectorAll('.mob-dd-toggle').forEach(i => i.src = gImg(MOB_OPEN_MENU_ID));
+      }
+      if (!e.target.closest('.mob-status-dd')) {
+        document.querySelectorAll('.mob-status-dd-list').forEach(l => l.classList.remove('open'));
+        document.querySelectorAll('.mob-st-toggle').forEach(i => i.src = gImg(MOB_OPEN_MENU_ID));
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (allPurchasedItems.length > 0) {
+        renderPurchasedGrid(allPurchasedItems);
       }
     });
 
@@ -1349,8 +2115,17 @@
       if (parts.length === 3) document.getElementById(inputId).value = `${parts[2]}/${parts[1]}/${parts[0]}`;
     }
 
+    function syncDateFromDesktop(val) {
+      document.getElementById('mobInOrderDate').value = val;
+    }
+
     function syncDateFromMobile(val) {
       document.getElementById('inOrderDate').value = val;
+    }
+
+    function syncFeeFromDesktop(val) {
+      document.getElementById('mobInFeePrice').value = val;
+      recalculateOrderTotal();
     }
 
     function syncFeeFromMobile(val) {
@@ -1358,9 +2133,38 @@
       recalculateOrderTotal();
     }
 
+    function syncShippingFromDesktop(val) {
+      document.getElementById('mobInShippingPrice').value = val;
+      recalculateOrderTotal();
+    }
+
     function syncShippingFromMobile(val) {
       document.getElementById('inShippingPrice').value = val;
       recalculateOrderTotal();
+    }
+
+    function syncSellerUsernameFromDesktop(val) {
+      document.getElementById('mobInSellerUsername').value = val;
+    }
+
+    function syncSellerUsernameFromMobile(val) {
+      document.getElementById('inSellerUsername').value = val;
+    }
+
+    function syncSellerNameFromDesktop(val) {
+      document.getElementById('mobInSellerName').value = val;
+    }
+
+    function syncSellerNameFromMobile(val) {
+      document.getElementById('inSellerName').value = val;
+    }
+
+    function syncTrackingFromDesktop(val) {
+      document.getElementById('mobInTracking').value = val;
+    }
+
+    function syncTrackingFromMobile(val) {
+      document.getElementById('inTracking').value = val;
     }
 
     function formatDanishDate(raw) {
@@ -1454,12 +2258,15 @@
         return;
       }
 
+      const mobile = isMobileView();
+
       container.innerHTML = visibleItems.map((item) => {
         const isBundle = orderCounts[item.id] > 1;
         const platObj = PLATFORM_OPTIONS.find(p => p.value.toLowerCase() === String(item.platform || '').trim().toLowerCase());
         const shipObj = SHIPPING_OPTIONS.find(c => c.value.toLowerCase() === String(item.shipping || '').trim().toLowerCase());
         const origObj = ORIGIN_OPTIONS.find(d => d.value.toLowerCase() === String(item.origin || '').trim().toLowerCase());
-        const statusObj = PURCHASE_STATUS_OPTIONS.find(s => s.value.toLowerCase() === String(item.status || '').trim().toLowerCase());
+        const statusList = mobile ? MOB_CARD_STATUS_OPTIONS : PURCHASE_STATUS_OPTIONS;
+        const statusObj = statusList.find(s => s.value.toLowerCase() === String(item.status || '').trim().toLowerCase()) || statusList[0];
         const userIconId = platObj ? platObj.userIcon : DEFAULT_USER_ICON_ID;
 
         let displayTotalStr = "";
@@ -1488,7 +2295,7 @@
                 <img src="${gImg(EDIT_BUTTON_ID)}" alt="Rediger">
               </button>
               ${item.image_id ? `<img class="main-item-img" src="${gImg(item.image_id)}" alt="">` : '<div style="color:#777; text-align:center; padding-top:100px;">Mangler</div>'}
-              ${statusObj ? `<div class="card-status-badge"><img src="${gImg(statusObj.iconId)}" alt="${statusObj.value}"></div>` : ''}
+              <div class="card-status-badge"><img src="${gImg(statusObj.iconId)}" alt="${statusObj.value}"></div>
               <div class="order-overlay-label ${isBundle ? 'is-bundle' : ''}" style="${isBundle ? `background:${bundleColorMap[item.id]};` : ''}">
                 KØB #${item.id}
               </div>
@@ -1543,18 +2350,94 @@
       }).join('');
     }
 
-    function cyclePurchaseStatus() {
-      currentPurchaseStatusIdx = (currentPurchaseStatusIdx + 1) % PURCHASE_STATUS_OPTIONS.length;
-      updateMobileStatusIcon();
+    function syncStatusDisplay() {
+      const cardSt = PURCHASE_STATUS_OPTIONS[currentPurchaseStatusIdx] || PURCHASE_STATUS_OPTIONS[0];
+      const deskMenuSt = DESK_STATUS_MENU_OPTIONS[currentPurchaseStatusIdx] || DESK_STATUS_MENU_OPTIONS[0];
+      const mobMenuSt = MOB_STATUS_MENU_OPTIONS[currentPurchaseStatusIdx] || MOB_STATUS_MENU_OPTIONS[0];
+
+      const deskBadge = document.getElementById('deskStatusBadgeIcon');
+      if (deskBadge) {
+        deskBadge.src = gImg("1o0MRC6Rf1zqHAmNrF4sEoiPQtCo3-tUX");
+        deskBadge.alt = cardSt.value;
+      }
+      const mobBadge = document.getElementById('mobStatusBadgeIcon');
+      if (mobBadge) {
+        mobBadge.src = gImg(MOB_STATUS_ICON_ID);
+        mobBadge.alt = cardSt.value;
+      }
+
+      renderDesktopStatusDropdown(deskMenuSt);
+      renderMobileStatusDropdown(mobMenuSt);
     }
 
-    function updateMobileStatusIcon() {
-      const st = PURCHASE_STATUS_OPTIONS[currentPurchaseStatusIdx] || PURCHASE_STATUS_OPTIONS[0];
-      const img = document.getElementById('mobStatusIconImg');
-      if (img) {
-        img.src = gImg(st.iconId);
-        img.alt = st.value;
-      }
+    function renderDesktopStatusDropdown(currentMenuSt) {
+      const container = document.getElementById('dd_desk_status');
+      if (!container) return;
+      const st = currentMenuSt || DESK_STATUS_MENU_OPTIONS[currentPurchaseStatusIdx] || DESK_STATUS_MENU_OPTIONS[0];
+
+      container.innerHTML = `
+        <div class="desk-status-dd-btn" onclick="toggleDesktopStatusDropdown(event)">
+          <img class="desk-st-img" src="${gImg(st.iconId)}" alt="${st.value}">
+          <img class="desk-st-toggle" src="${gImg(OPEN_MENU_ID)}" alt="">
+        </div>
+        <div class="desk-status-dd-list">
+          ${DESK_STATUS_MENU_OPTIONS.map((opt, idx) => `
+            <div class="desk-status-dd-opt" onclick="selectDesktopStatusDropdown(${idx})">
+              <img class="desk-st-opt-img" src="${gImg(opt.iconId)}" alt="${opt.value}">
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function toggleDesktopStatusDropdown(e) {
+      e.stopPropagation();
+      document.querySelectorAll('.desk-menu-dd-list').forEach(l => l.classList.remove('open'));
+      const list = document.querySelector('#dd_desk_status .desk-status-dd-list');
+      const icon = document.querySelector('#dd_desk_status .desk-st-toggle');
+      if (!list) return;
+      list.classList.toggle('open');
+      if (icon) icon.src = list.classList.contains('open') ? gImg(CLOSE_MENU_ID) : gImg(OPEN_MENU_ID);
+    }
+
+    function selectDesktopStatusDropdown(idx) {
+      currentPurchaseStatusIdx = idx;
+      syncStatusDisplay();
+    }
+
+    function renderMobileStatusDropdown(currentMenuSt) {
+      const container = document.getElementById('dd_mob_status');
+      if (!container) return;
+      const st = currentMenuSt || MOB_STATUS_MENU_OPTIONS[currentPurchaseStatusIdx] || MOB_STATUS_MENU_OPTIONS[0];
+
+      container.innerHTML = `
+        <div class="mob-status-dd-btn" onclick="toggleMobileStatusDropdown(event)">
+          <img class="mob-st-img" src="${gImg(st.iconId)}" alt="${st.value}">
+          <img class="mob-st-toggle" src="${gImg(MOB_OPEN_MENU_ID)}" alt="">
+        </div>
+        <div class="mob-status-dd-list">
+          ${MOB_STATUS_MENU_OPTIONS.map((opt, idx) => `
+            <div class="mob-status-dd-opt" onclick="selectMobileStatusDropdown(${idx})">
+              <img class="mob-st-opt-img" src="${gImg(opt.iconId)}" alt="${opt.value}">
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function toggleMobileStatusDropdown(e) {
+      e.stopPropagation();
+      document.querySelectorAll('.mob-menu-dd-list').forEach(l => l.classList.remove('open'));
+      const list = document.querySelector('#dd_mob_status .mob-status-dd-list');
+      const icon = document.querySelector('#dd_mob_status .mob-st-toggle');
+      if (!list) return;
+      list.classList.toggle('open');
+      if (icon) icon.src = list.classList.contains('open') ? gImg(MOB_CLOSE_MENU_ID) : gImg(MOB_OPEN_MENU_ID);
+    }
+
+    function selectMobileStatusDropdown(idx) {
+      currentPurchaseStatusIdx = idx;
+      syncStatusDisplay();
     }
 
     function handleBrandInput(val) {
@@ -1577,7 +2460,7 @@
       isEditingExistingOrder = false;
       editingOrderId = null;
       document.getElementById('purchaseModalHeading').innerText = "Tilføj køb";
-      document.getElementById('mobPurchaseModalHeading').innerText = "Tilføj vare";
+      document.getElementById('mobPurchaseModalHeading').innerText = "Tilføj køb";
 
       orderItemsList = [{
         rowIndex: null,
@@ -1593,7 +2476,7 @@
       }];
       currentItemIdx = 0;
       currentPurchaseStatusIdx = 0;
-      updateMobileStatusIcon();
+      syncStatusDisplay();
 
       let now = new Date();
       const todayStr = `${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()}`;
@@ -1611,9 +2494,9 @@
       document.getElementById('inTracking').value = "";
       document.getElementById('mobInTracking').value = "";
 
-      renderDropdown('dd_pur_platform', 'platform', PLATFORM_OPTIONS, '');
-      renderDropdown('dd_pur_origin', 'origin', ORIGIN_OPTIONS, '');
-      renderDropdown('dd_pur_shipping', 'shipping', SHIPPING_OPTIONS, '');
+      renderDesktopDropdown('dd_pur_platform', 'platform', PLATFORM_OPTIONS, '');
+      renderDesktopDropdown('dd_pur_origin', 'origin', ORIGIN_OPTIONS, '');
+      renderDesktopDropdown('dd_pur_shipping', 'shipping', SHIPPING_OPTIONS, '');
 
       renderMobileDropdown('dd_mob_platform', 'platform', PLATFORM_OPTIONS, '');
       renderMobileDropdown('dd_mob_origin', 'origin', ORIGIN_OPTIONS, '');
@@ -1652,7 +2535,7 @@
       const primary = matchingItems[0];
       const existingStatusIdx = PURCHASE_STATUS_OPTIONS.findIndex(s => s.value.toLowerCase() === String(primary.status || '').trim().toLowerCase());
       currentPurchaseStatusIdx = existingStatusIdx >= 0 ? existingStatusIdx : 0;
-      updateMobileStatusIcon();
+      syncStatusDisplay();
 
       const dateStr = formatDanishDate(primary.purchase_date);
       const shipPriceStr = formatDanishPrice(primary.shipping_price);
@@ -1671,9 +2554,9 @@
       document.getElementById('inTracking').value = primary.tracking || "";
       document.getElementById('mobInTracking').value = primary.tracking || "";
 
-      renderDropdown('dd_pur_platform', 'platform', PLATFORM_OPTIONS, primary.platform || '');
-      renderDropdown('dd_pur_origin', 'origin', ORIGIN_OPTIONS, primary.origin || '');
-      renderDropdown('dd_pur_shipping', 'shipping', SHIPPING_OPTIONS, primary.shipping || '');
+      renderDesktopDropdown('dd_pur_platform', 'platform', PLATFORM_OPTIONS, primary.platform || '');
+      renderDesktopDropdown('dd_pur_origin', 'origin', ORIGIN_OPTIONS, primary.origin || '');
+      renderDesktopDropdown('dd_pur_shipping', 'shipping', SHIPPING_OPTIONS, primary.shipping || '');
 
       renderMobileDropdown('dd_mob_platform', 'platform', PLATFORM_OPTIONS, primary.platform || '');
       renderMobileDropdown('dd_mob_origin', 'origin', ORIGIN_OPTIONS, primary.origin || '');
@@ -1716,6 +2599,44 @@
       recalculateOrderTotal();
     }
 
+    function handleDeskImgBoxClick() {
+      const item = orderItemsList[currentItemIdx];
+      if (!item || !item.previewUrl) {
+        document.getElementById('itemImageInput').click();
+      }
+    }
+
+    function handleMobImgBoxClick() {
+      const item = orderItemsList[currentItemIdx];
+      if (!item || !item.previewUrl) {
+        document.getElementById('mobItemImageInput').click();
+      }
+    }
+
+    function handleDeskImageRemove() {
+      if (orderItemsList.length > 1) {
+        removeCurrentItemFromOrder();
+      } else {
+        orderItemsList[currentItemIdx].imageBase64 = "";
+        orderItemsList[currentItemIdx].image_id = "";
+        orderItemsList[currentItemIdx].previewUrl = "";
+        document.getElementById('itemImageInput').value = "";
+        loadItemIntoFields();
+      }
+    }
+
+    function handleMobImageRemove() {
+      if (orderItemsList.length > 1) {
+        removeCurrentItemFromOrder();
+      } else {
+        orderItemsList[currentItemIdx].imageBase64 = "";
+        orderItemsList[currentItemIdx].image_id = "";
+        orderItemsList[currentItemIdx].previewUrl = "";
+        document.getElementById('mobItemImageInput').value = "";
+        loadItemIntoFields();
+      }
+    }
+
     function switchOrderItem(step) {
       const nextIdx = currentItemIdx + step;
       if (nextIdx >= 0 && nextIdx < orderItemsList.length) {
@@ -1739,66 +2660,83 @@
       document.getElementById('itemImageInput').value = "";
       document.getElementById('mobItemImageInput').value = "";
 
+      const hasImg = Boolean(item.previewUrl);
+
+      const deskBox = document.getElementById('deskImgBox');
+      const deskEditBtn = document.getElementById('deskImgEditBtn');
+      const deskDelBtn = document.getElementById('deskClearOrDeleteImgBtn');
       const imgEl = document.getElementById('itemPreviewImg');
       const txtEl = document.getElementById('itemNoImgText');
+
+      const mobBox = document.getElementById('mobImgBox');
+      const mobEditBtn = document.getElementById('mobImgEditBtn');
+      const mobDelBtn = document.getElementById('mobClearOrDeleteImgBtn');
       const mobImgEl = document.getElementById('mobItemPreviewImg');
       const mobTxtEl = document.getElementById('mobItemNoImgText');
 
-      if (item.previewUrl) {
+      if (hasImg) {
         imgEl.src = item.previewUrl;
         imgEl.style.display = 'block';
         txtEl.style.display = 'none';
+        deskEditBtn.style.display = 'block';
+        deskDelBtn.style.display = 'flex';
+        deskBox.classList.remove('empty-upload');
+
         mobImgEl.src = item.previewUrl;
         mobImgEl.style.display = 'block';
         mobTxtEl.style.display = 'none';
+        mobEditBtn.style.display = 'block';
+        mobDelBtn.style.display = 'flex';
+        mobBox.classList.remove('empty-upload');
       } else {
         imgEl.src = "";
         imgEl.style.display = 'none';
         txtEl.style.display = 'block';
+        deskEditBtn.style.display = 'none';
+        deskDelBtn.style.display = 'none';
+        deskBox.classList.add('empty-upload');
+
         mobImgEl.src = "";
         mobImgEl.style.display = 'none';
         mobTxtEl.style.display = 'block';
+        mobEditBtn.style.display = 'none';
+        mobDelBtn.style.display = 'none';
+        mobBox.classList.add('empty-upload');
       }
 
       const totalItems = orderItemsList.length;
-      const badge = document.getElementById('itemCounterBadge');
-      const delBtn = document.getElementById('removeCurrentItemBtn');
-      const prevArrow = document.getElementById('prevItemArrow');
-      const nextArrow = document.getElementById('nextItemArrow');
+      const deskCounter = document.getElementById('deskBundleCounter');
+      const deskPrevArrow = document.getElementById('deskPrevItemArrow');
+      const deskNextArrow = document.getElementById('deskNextItemArrow');
 
-      const mobBadge = document.getElementById('mobItemCounterBadge');
-      const mobDelBtn = document.getElementById('mobRemoveCurrentItemBtn');
+      const mobCounter = document.getElementById('mobBundleCounter');
       const mobPrevArrow = document.getElementById('mobPrevItemArrow');
       const mobNextArrow = document.getElementById('mobNextItemArrow');
 
       if (totalItems > 1) {
-        badge.style.display = 'block';
-        badge.innerText = `${currentItemIdx + 1} / ${totalItems}`;
-        delBtn.style.display = 'block';
-        prevArrow.classList.remove('hidden');
-        nextArrow.classList.remove('hidden');
-        prevArrow.style.opacity = currentItemIdx === 0 ? '0.35' : '1';
-        nextArrow.style.opacity = currentItemIdx === totalItems - 1 ? '0.35' : '1';
+        deskCounter.style.display = 'inline';
+        deskCounter.innerText = `• Vare ${currentItemIdx + 1} af ${totalItems} i bundle`;
+        deskPrevArrow.classList.remove('hidden');
+        deskNextArrow.classList.remove('hidden');
+        deskPrevArrow.classList.toggle('disabled', currentItemIdx === 0);
+        deskNextArrow.classList.toggle('disabled', currentItemIdx === totalItems - 1);
 
-        mobBadge.style.display = 'block';
-        mobBadge.innerText = `${currentItemIdx + 1} / ${totalItems}`;
-        mobDelBtn.style.display = 'block';
+        mobCounter.style.display = 'inline';
+        mobCounter.innerText = `• ${currentItemIdx + 1}/${totalItems}`;
         mobPrevArrow.classList.remove('hidden');
         mobNextArrow.classList.remove('hidden');
         mobPrevArrow.classList.toggle('disabled', currentItemIdx === 0);
         mobNextArrow.classList.toggle('disabled', currentItemIdx === totalItems - 1);
       } else {
-        badge.style.display = 'none';
-        delBtn.style.display = 'none';
-        prevArrow.classList.add('hidden');
-        nextArrow.classList.add('hidden');
+        deskCounter.style.display = 'none';
+        deskPrevArrow.classList.add('hidden');
+        deskNextArrow.classList.add('hidden');
 
-        mobBadge.style.display = 'none';
-        mobDelBtn.style.display = 'none';
+        mobCounter.style.display = 'none';
         mobPrevArrow.classList.add('hidden');
         mobNextArrow.classList.add('hidden');
       }
-      
+
       recalculateOrderTotal();
     }
 
@@ -1891,7 +2829,7 @@
       const formattedOrderTotal = `${totalOrder.toFixed(2).replace(".", ",")} kr.`;
 
       document.getElementById('inOrderTotal').value = `= ${formattedOrderTotal}`;
-      document.getElementById('mobInOrderTotal').value = formattedOrderTotal;
+      document.getElementById('mobInOrderTotal').value = `= ${formattedOrderTotal}`;
 
       orderItemsList.forEach(item => {
         let p = parseDanishNumber(item.item_price);
@@ -1909,56 +2847,71 @@
       document.getElementById('mobInItemTotalDisplay').value = `= ${currentItemTotalStr}`;
     }
 
-    /* DESKTOP DROPDOWN */
-    function renderDropdown(containerId, key, options, selectedVal) {
+    function renderDesktopDropdown(containerId, key, options, selectedVal) {
       const container = document.getElementById(containerId);
-      const selObj = (selectedVal && selectedVal.trim() !== "") ? options.find(o => o.value.toLowerCase() === String(selectedVal).trim().toLowerCase()) : null;
+      if (!container) return;
+      const selObj = (selectedVal && String(selectedVal).trim() !== "")
+        ? options.find(o => o.value.toLowerCase() === String(selectedVal).trim().toLowerCase())
+        : null;
       modalDropdownState[key] = selObj ? selObj.value : "";
 
+      if (key === 'platform') {
+        const iconEl = document.getElementById('deskPlatformUserIcon');
+        if (iconEl) {
+          iconEl.src = gImg(selObj && selObj.userIcon ? selObj.userIcon : DEFAULT_USER_ICON_ID);
+        }
+      }
+
       container.innerHTML = `
-        <div class="menu-dd-btn" onclick="toggleMenuDropdown(event, '${containerId}')">
-          ${selObj ? `<img class="menu-img" src="${gImg(selObj.menuId)}" alt="${selObj.value}">` : ''}
-          <img class="menu-toggle-icon" src="${gImg(OPEN_MENU_ID)}" alt="">
+        <div class="desk-menu-dd-btn" onclick="toggleDesktopDropdown(event, '${containerId}')">
+          ${selObj
+            ? `<img class="desk-dd-img" src="${gImg(selObj.menuId)}" alt="${selObj.value}">`
+            : `<span class="desk-dd-empty">Vælg...</span>`
+          }
+          <img class="desk-dd-toggle" src="${gImg(OPEN_MENU_ID)}" alt="">
         </div>
-        <div class="menu-dd-list">
-          <div class="menu-dd-opt" onclick="selectMenuDropdown('${containerId}', '${key}', '')"></div>
+        <div class="desk-menu-dd-list">
           ${options.map(opt => `
-            <div class="menu-dd-opt" onclick="selectMenuDropdown('${containerId}', '${key}', '${opt.value}')">
-              <img class="menu-img" src="${gImg(opt.menuId)}" alt="${opt.value}">
+            <div class="desk-menu-dd-opt" onclick="selectDesktopDropdown('${containerId}', '${key}', '${opt.value}')">
+              <img class="desk-dd-img" src="${gImg(opt.menuId)}" alt="${opt.value}">
             </div>
           `).join('')}
+          <div class="desk-menu-dd-opt empty-opt" onclick="selectDesktopDropdown('${containerId}', '${key}', '')">Ikke angivet</div>
         </div>
       `;
     }
 
-    function toggleMenuDropdown(e, containerId) {
+    function toggleDesktopDropdown(e, containerId) {
       e.stopPropagation();
-      document.querySelectorAll('.menu-dd-list').forEach(l => {
+      document.querySelectorAll('.desk-status-dd-list').forEach(l => l.classList.remove('open'));
+      document.querySelectorAll('.desk-menu-dd-list').forEach(l => {
         if (l.parentElement.id !== containerId) {
           l.classList.remove('open');
-          const ic = l.parentElement.querySelector('.menu-toggle-icon');
+          const ic = l.parentElement.querySelector('.desk-dd-toggle');
           if (ic) ic.src = gImg(OPEN_MENU_ID);
         }
       });
-      const list = document.querySelector(`#${containerId} .menu-dd-list`);
-      const icon = document.querySelector(`#${containerId} .menu-toggle-icon`);
+      const list = document.querySelector(`#${containerId} .desk-menu-dd-list`);
+      const icon = document.querySelector(`#${containerId} .desk-dd-toggle`);
+      if (!list) return;
       list.classList.toggle('open');
       if (icon) icon.src = list.classList.contains('open') ? gImg(CLOSE_MENU_ID) : gImg(OPEN_MENU_ID);
     }
 
-    function selectMenuDropdown(containerId, key, val) {
+    function selectDesktopDropdown(containerId, key, val) {
       modalDropdownState[key] = val;
       const map = { platform: PLATFORM_OPTIONS, origin: ORIGIN_OPTIONS, shipping: SHIPPING_OPTIONS };
       const mobMap = { platform: 'dd_mob_platform', origin: 'dd_mob_origin', shipping: 'dd_mob_shipping' };
-      renderDropdown(containerId, key, map[key], val);
+      renderDesktopDropdown(containerId, key, map[key], val);
       renderMobileDropdown(mobMap[key], key, map[key], val);
     }
 
-    /* MOBILE DROPUP */
     function renderMobileDropdown(containerId, key, options, selectedVal) {
       const container = document.getElementById(containerId);
       if (!container) return;
-      const selObj = (selectedVal && selectedVal.trim() !== "") ? options.find(o => o.value.toLowerCase() === String(selectedVal).trim().toLowerCase()) : null;
+      const selObj = (selectedVal && String(selectedVal).trim() !== "")
+        ? options.find(o => o.value.toLowerCase() === String(selectedVal).trim().toLowerCase())
+        : null;
       modalDropdownState[key] = selObj ? selObj.value : "";
 
       if (key === 'platform') {
@@ -1971,33 +2924,34 @@
       const activeBtnImg = selObj ? selObj.mobMenuId : MOB_DEFAULT_MENU_ID;
 
       container.innerHTML = `
-        <div class="mob-dd-btn" onclick="toggleMobileDropdown(event, '${containerId}')">
+        <div class="mob-menu-dd-btn" onclick="toggleMobileDropdown(event, '${containerId}')">
           <img class="mob-dd-img" src="${gImg(activeBtnImg)}" alt="${selObj ? selObj.value : 'Default'}">
           <img class="mob-dd-toggle" src="${gImg(MOB_OPEN_MENU_ID)}" alt="">
         </div>
-        <div class="mob-dd-list">
-          <div class="mob-dd-opt" onclick="selectMobileDropdown('${containerId}', '${key}', '')">
-            <img class="mob-dd-img" src="${gImg(MOB_DEFAULT_MENU_ID)}" alt="Default">
-          </div>
+        <div class="mob-menu-dd-list">
           ${options.map(opt => `
-            <div class="mob-dd-opt" onclick="selectMobileDropdown('${containerId}', '${key}', '${opt.value}')">
+            <div class="mob-menu-dd-opt" onclick="selectMobileDropdown('${containerId}', '${key}', '${opt.value}')">
               <img class="mob-dd-img" src="${gImg(opt.mobMenuId)}" alt="${opt.value}">
             </div>
           `).join('')}
+          <div class="mob-menu-dd-opt" onclick="selectMobileDropdown('${containerId}', '${key}', '')">
+            <img class="mob-dd-img" src="${gImg(MOB_DEFAULT_MENU_ID)}" alt="Ikke angivet">
+          </div>
         </div>
       `;
     }
 
     function toggleMobileDropdown(e, containerId) {
       e.stopPropagation();
-      document.querySelectorAll('.mob-dd-list').forEach(l => {
+      document.querySelectorAll('.mob-status-dd-list').forEach(l => l.classList.remove('open'));
+      document.querySelectorAll('.mob-menu-dd-list').forEach(l => {
         if (l.parentElement.id !== containerId) {
           l.classList.remove('open');
           const ic = l.parentElement.querySelector('.mob-dd-toggle');
           if (ic) ic.src = gImg(MOB_OPEN_MENU_ID);
         }
       });
-      const list = document.querySelector(`#${containerId} .mob-dd-list`);
+      const list = document.querySelector(`#${containerId} .mob-menu-dd-list`);
       const icon = document.querySelector(`#${containerId} .mob-dd-toggle`);
       list.classList.toggle('open');
       if (icon) icon.src = list.classList.contains('open') ? gImg(MOB_CLOSE_MENU_ID) : gImg(MOB_OPEN_MENU_ID);
@@ -2008,7 +2962,7 @@
       const map = { platform: PLATFORM_OPTIONS, origin: ORIGIN_OPTIONS, shipping: SHIPPING_OPTIONS };
       const deskMap = { platform: 'dd_pur_platform', origin: 'dd_pur_origin', shipping: 'dd_pur_shipping' };
       renderMobileDropdown(containerId, key, map[key], val);
-      renderDropdown(deskMap[key], key, map[key], val);
+      renderDesktopDropdown(deskMap[key], key, map[key], val);
     }
 
     async function handlePurchaseSubmit(e) {
