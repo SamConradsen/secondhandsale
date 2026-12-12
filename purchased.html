@@ -1707,7 +1707,7 @@
             </div>
 
             <div class="desk-center-icon-32" style="align-self:flex-end; margin-bottom:3.5px;">
-              <img id="deskStatusBadgeIcon" src="https://lh3.googleusercontent.com/d/1hCQKC6yd2z0ipMh8PBbuNd706xra7Gvy" alt="Status">
+              <img id="deskStatusBadgeIcon" src="https://lh3.googleusercontent.com/d/1o0MRC6Rf1zqHAmNrF4sEoiPQtCo3-tUX" alt="Status">
             </div>
 
             <div class="desk-top-right">
@@ -1891,7 +1891,7 @@
 
           <div class="mob-mid-gap-40">
             <div class="mob-icon-25">
-              <img id="mobStatusBadgeIcon" src="https://lh3.googleusercontent.com/d/1EQHN6suplcipKVbYPOrydDZcwmb3zw3F" alt="Status">
+              <img id="mobStatusBadgeIcon" src="https://lh3.googleusercontent.com/d/1DaTPMJCbJ_OOYVRg_9pJt8gONmM2J5R0" alt="Status">
             </div>
           </div>
 
@@ -2528,20 +2528,18 @@
     }
 
     function syncStatusDisplay() {
-      const cardSt = PURCHASE_STATUS_OPTIONS[currentPurchaseStatusIdx] || PURCHASE_STATUS_OPTIONS[0];
-      const mobCardSt = MOB_CARD_STATUS_OPTIONS[currentPurchaseStatusIdx] || MOB_CARD_STATUS_OPTIONS[0];
       const deskMenuSt = DESK_STATUS_MENU_OPTIONS[currentPurchaseStatusIdx] || DESK_STATUS_MENU_OPTIONS[0];
       const mobMenuSt = MOB_STATUS_MENU_OPTIONS[currentPurchaseStatusIdx] || MOB_STATUS_MENU_OPTIONS[0];
 
       const deskBadge = document.getElementById('deskStatusBadgeIcon');
       if (deskBadge) {
-        deskBadge.src = gImg(cardSt.iconId);
-        deskBadge.alt = cardSt.value;
+        deskBadge.src = gImg("1o0MRC6Rf1zqHAmNrF4sEoiPQtCo3-tUX");
+        deskBadge.alt = "Ordrestatus";
       }
       const mobBadge = document.getElementById('mobStatusBadgeIcon');
       if (mobBadge) {
-        mobBadge.src = gImg(mobCardSt.iconId);
-        mobBadge.alt = mobCardSt.value;
+        mobBadge.src = gImg("1DaTPMJCbJ_OOYVRg_9pJt8gONmM2J5R0");
+        mobBadge.alt = "Ordrestatus";
       }
 
       renderDesktopStatusDropdown(deskMenuSt);
