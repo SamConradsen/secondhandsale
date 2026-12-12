@@ -16,11 +16,11 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: #111 var(--bg-image) no-repeat center center fixed;
-      background-size: cover; color: #eee; padding: 14px 20px 20px 20px;
+      background-size: cover; color: #eee; padding: 0 20px 20px 20px;
     }
     header.desktop-header {
       display: flex; justify-content: space-between; align-items: center; gap: 16px;
-      margin-bottom: 12px; background: rgba(0,0,0,0.65); padding: 12px 18px;
+      margin-bottom: 0; background: rgba(0,0,0,0.65); padding: 12px 18px;
       backdrop-filter: blur(8px); position: relative; z-index: 60;
     }
     header.desktop-header h2 {
@@ -104,7 +104,7 @@
         align-items: center;
         width: 100%;
         min-height: 52px;
-        margin: 0 0 10px 0;
+        margin: 0;
         padding: 8px 10px;
         gap: 6px;
         background: #000000;
@@ -221,7 +221,7 @@
       .mobile-search-drawer {
         display: none;
         width: 100%;
-        margin: 0 0 10px 0;
+        margin: 0;
         padding: 8px 10px;
         background: rgba(0, 0, 0, 0.85);
         border: 1px solid #333;
@@ -254,7 +254,7 @@
     }
 
     .grid {
-      display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px;
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; margin-top: 0;
     }
     @media (max-width: 1450px) { .grid { grid-template-columns: repeat(6, 1fr); } }
     @media (max-width: 1250px) { .grid { grid-template-columns: repeat(5, 1fr); } }
@@ -278,8 +278,10 @@
 
     .card-status-badge {
       position: absolute;
-      bottom: 2px;
-      left: 2px;
+      bottom: 0;
+      left: 0;
+      margin-left: 0px;
+      margin-bottom: 0px;
       z-index: 20;
       pointer-events: none;
       display: flex;
@@ -288,6 +290,8 @@
     .card-status-badge img {
       width: 65px;
       height: 39px;
+      margin-left: 0px;
+      margin-bottom: 0px;
       object-fit: contain;
       display: block;
       filter: drop-shadow(0 1px 2px rgba(0,0,0,0.65));
@@ -296,6 +300,8 @@
       .card-status-badge img {
         width: 49px;
         height: 27px;
+        margin-left: 0px;
+        margin-bottom: 0px;
       }
     }
 
@@ -316,18 +322,38 @@
     .sale-price-text { color: #111; font-weight: 700; font-size: 11px; }
     .buyer-info-block { display: flex; flex-direction: column; gap: 3px; margin-top: 2px; }
     .icon-text-row { display: flex; align-items: center; gap: 5px; }
-    .icon-text-row img.mini-icon { width: 13px; height: 13px; object-fit: contain; flex-shrink: 0; }
+    .icon-text-row img.mini-icon { width: 15px; height: 15px; object-fit: contain; flex-shrink: 0; }
     .buyer-username-text { font-weight: 700; font-size: 11px; color: #111; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .buyer-name-text { font-weight: 400; font-size: 10px; color: #666; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .shipping-route-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 5px; margin-top: 3px; width: 100%;
+      display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-top: 3px; width: 100%;
     }
-    .shipping-badge-wrap { flex: 1; min-width: 0; text-align: center; font-size: 9.5px; color: #666; }
-    .shipping-badge-wrap img { width: 100%; height: auto; display: block; border: 1px solid #696969; }
-    .arrow-sep-img { width: 12px; height: 12px; object-fit: contain; flex-shrink: 0; }
+    .shipping-badge-wrap {
+      flex: 0 0 72px;
+      width: 72px;
+      height: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      text-align: center;
+      font-size: 9.5px;
+      color: #666;
+    }
+    .shipping-badge-wrap img {
+      width: 72px;
+      height: 20px;
+      max-width: 72px;
+      max-height: 20px;
+      object-fit: contain;
+      display: block;
+      border: none;
+      flex-shrink: 0;
+    }
+    .arrow-sep-img { width: 22px; height: 20px; object-fit: contain; flex-shrink: 0; }
     .tracking-row { display: flex; align-items: center; justify-content: center; gap: 5px; margin-top: 4px; }
     .tracking-btn { background: transparent; border: none; padding: 0; cursor: pointer; display: flex; align-items: center; }
-    .tracking-btn img { width: 14px; height: 14px; object-fit: contain; display: block; }
+    .tracking-btn img { width: 15px; height: 15px; object-fit: contain; display: block; }
     .tracking-text { font-family: monospace; font-size: 9.5px; color: #444; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .note-box-card {
       font-size: 9.5px; color: #555; background: #f4f4f5; padding: 3px 5px; margin-top: 4px;
@@ -1652,7 +1678,7 @@
   <!-- MODAL: TILFØJ / REDIGER KØB -->
   <div class="modal" id="purchaseModal" onclick="if(event.target === this) closePurchaseModal()">
 
-    <!-- 1. DESKTOP MODAL (> 768px) -->
+    <!-- 1. DESKTOP MODAL (> 768px) — FAST 547 x 657 px & 23 px PADDING -->
     <div class="desk-modal-stage">
       <button type="button" class="desk-bundle-arrow prev hidden" id="deskPrevItemArrow" onclick="switchOrderItem(-1)" title="Forrige vare i bundle">
         <img src="https://lh3.googleusercontent.com/d/15LEHxw9ZpdARybnzkeSN7J7yYOmaeiGZ" alt="Forrige">
@@ -1681,7 +1707,7 @@
             </div>
 
             <div class="desk-center-icon-32" style="align-self:flex-end; margin-bottom:3.5px;">
-              <img id="deskStatusBadgeIcon" src="https://lh3.googleusercontent.com/d/1o0MRC6Rf1zqHAmNrF4sEoiPQtCo3-tUX" alt="Status">
+              <img id="deskStatusBadgeIcon" src="https://lh3.googleusercontent.com/d/1hCQKC6yd2z0ipMh8PBbuNd706xra7Gvy" alt="Status">
             </div>
 
             <div class="desk-top-right">
@@ -1776,7 +1802,7 @@
                 <div class="desk-menu-dd" id="dd_pur_platform"></div>
               </div>
               <div class="desk-bot-icon-slot">
-                <img id="deskPlatformUserIcon" src="https://lh3.googleusercontent.com/d/1avfAaDB3K9bJfhUVZG8S_1-TQ5lvgiFm" alt="">
+                <img id="deskPlatformUserIcon" src="https://lh3.googleusercontent.com/d/1SmYSIbFplgO3Yj5hUbC8vg9KxCTrsOPA" alt="">
               </div>
               <div class="desk-bot-input-col">
                 <label class="desk-label">Brugernavn:</label>
@@ -1792,7 +1818,7 @@
                 <div class="desk-menu-dd" id="dd_pur_origin"></div>
               </div>
               <div class="desk-bot-icon-slot">
-                <img src="https://lh3.googleusercontent.com/d/1juHckfh_dJ3w-C39DNaEoNCneJFLmP6o" alt="">
+                <img src="https://lh3.googleusercontent.com/d/1PygmVmt8wa53kdtQpzyiHwqSNSwC5Sp6" alt="">
               </div>
               <div class="desk-bot-input-col">
                 <label class="desk-label">Navn:</label>
@@ -1808,7 +1834,7 @@
                 <div class="desk-menu-dd" id="dd_pur_shipping"></div>
               </div>
               <div class="desk-bot-icon-slot">
-                <img src="https://lh3.googleusercontent.com/d/1oDZJSKX_AEV-KIVqaxZ08yZejpcb51Ww" alt="">
+                <img src="https://lh3.googleusercontent.com/d/1Ls6m7vkZBDyUR74sNf3HbnMu5zkrZb2M" alt="">
               </div>
               <div class="desk-bot-input-col">
                 <label class="desk-label">Pakkenummer:</label>
@@ -1865,7 +1891,7 @@
 
           <div class="mob-mid-gap-40">
             <div class="mob-icon-25">
-              <img id="mobStatusBadgeIcon" src="https://lh3.googleusercontent.com/d/1DaTPMJCbJ_OOYVRg_9pJt8gONmM2J5R0" alt="Status">
+              <img id="mobStatusBadgeIcon" src="https://lh3.googleusercontent.com/d/1EQHN6suplcipKVbYPOrydDZcwmb3zw3F" alt="Status">
             </div>
           </div>
 
@@ -2020,19 +2046,19 @@
 
     const EDIT_BUTTON_ID = "1HsyRpwfH7LQ9HBMPOFITVhZ94F_E-5ty";
     const ARROW_ICON_ID = "1Vv9HezQVFlPncU6mCkdUaCYWQbGp8ldL";
-    const TRACKING_ICON_ID = "1AU1QER6wU2TNsHf02oQAvPSP0MX-w_0N";
+    const TRACKING_ICON_ID = "1Ls6m7vkZBDyUR74sNf3HbnMu5zkrZb2M";
+    const NAME_ICON_ID = "1PygmVmt8wa53kdtQpzyiHwqSNSwC5Sp6";
 
     /* Desktop dropdown-pile */
     const OPEN_MENU_ID = "1PVvmYtylhSH0z1gogWOsGRjDDPObPP2y";
     const CLOSE_MENU_ID = "1yxQKgPj5Ow2SaqGxZs2CNf0GUxQ0Fmut";
-    const DEFAULT_USER_ICON_ID = "1avfAaDB3K9bJfhUVZG8S_1-TQ5lvgiFm";
+    const DEFAULT_USER_ICON_ID = "1SmYSIbFplgO3Yj5hUbC8vg9KxCTrsOPA";
 
     /* Mobil ikoner & dropup-pile */
     const MOB_DEFAULT_MENU_ID = "1P3NArZNuhVbNYalAzZmjPUg2wjMxBTss";
     const MOB_OPEN_MENU_ID = "1VqLlcz7Ghfw9ifdpye_xQbisUCcDIVsH";
     const MOB_CLOSE_MENU_ID = "1mikwdSqlofH2l6JKJn_NUBeDJrP71-s1";
     const MOB_DEFAULT_USER_ICON_ID = "1SmYSIbFplgO3Yj5hUbC8vg9KxCTrsOPA";
-    const MOB_STATUS_ICON_ID = "1DaTPMJCbJ_OOYVRg_9pJt8gONmM2J5R0";
 
     /* [65x39] ikoner til desktop item card status-badge */
     const PURCHASE_STATUS_OPTIONS = [
@@ -2073,12 +2099,12 @@
     const BUNDLE_COLORS = ["#4594F5", "#0062FF", "#0225A6", "#2A69FA", "#0046EB"];
 
     const PLATFORM_OPTIONS = [
-      { value: "Vinted", showFilterId: "1jQK96GDnU3604ffE0UsHb7go6pGN8kWa", menuId: "1Gq9C1-0QK6PKMHLR2IXIWhzKVmkVAlpN", mobMenuId: "1WnRJ_SPCvGX-CNhEuWoXrrWZ4Mr0ZA08", bannerId: "1uWr3ruvUgakgxuzlPGkvsglAuKR4pKQK", userIcon: "1V8Vf3hTuROP33AiNInKxGXloBcBOb2Ik", mobUserIcon: "1f5Tq2bA1mHQMc6D5drUZNFF_uTFKS_pX" },
-      { value: "Tradera", showFilterId: "1zRUJZnYBCb-xVyl9QKPZzNMS1lq6Vb4J", menuId: "1BCott1p6Ev3K-G7APm6HG8v5y2a4MMaK", mobMenuId: "1mwEWyH0xTJg9jLrqEyI6lmEgNpSY2nK7", bannerId: "1FlvJbwb71j_j0Gw_1Dluz5vjItZ8Bi3u", userIcon: "17iLTZxDYdOQf4ViYEvqMfHmq4ulQqGaH", mobUserIcon: "1VfGIegOL1TUSXACmyUrAd9-ewKnbbydg" },
-      { value: "Tise", showFilterId: "1REhU8lYUSiuKGdRb8p1Zk2aWKgQ1W3jx", menuId: "1as5YmGl7IQWo4gjYCz4VR66KQg35wPWg", mobMenuId: "1j9zsSHdAx0nDResn99mI8rx5tNyBiPTo", bannerId: "1SS0BMNDB6PKKNT5HAfCaDx9yospgRymP", userIcon: "1NdgHn5MCkEPVluv7gXGbplvvv1WNN3CG", mobUserIcon: "1kZH_LQztYl6BmsNo65Sw-BY95N9Or0nz" },
-      { value: "Bought", showFilterId: "1Sa4X7XQUcxypr3s1nE0vysYjYhWdLPMb", menuId: "1xM8PMok8RmJCGbCDunRe6bUzC3KuUZxM", mobMenuId: "1QhGAG9X7oDsIjStYfNW8q7CDo_Kkq9K3", bannerId: "10dE1P9ZNdC86CXU0IwpALOLORRZIhX-2", userIcon: "1AhfNb3woibg6835czQDovB5wcC4faLep", mobUserIcon: "1fPXpkR8ZME3B6uumQgRLL8Rk9G0zSpiA" },
-      { value: "DBA", showFilterId: "1S8a0BUXl1IJbBtRxfipNt1SZl5GFLktW", menuId: "1XJGz6O539xTQWJ-n6mhoqqUtocf8VeKb", mobMenuId: "1Kiwei-9WFDSYaTNfEFjN_HKy1h4yLJgb", bannerId: "15YWQ6lp0wcslmk0zq5fU8JxI3ecGYLzi", userIcon: "1iNoyHHW0SEeWEx08GvpQB91TlLwLgxQ-", mobUserIcon: "1EXsEz5m_yRJPD3nxEcME3RMFocZui7Po" },
-      { value: "Marketplace", showFilterId: "1vh_jVBmLh6goVh7ayhLT5Gufpt7lE4Nn", menuId: "1rlHe6KnTksrJWk7i28EEoWlTJsDaQfGX", mobMenuId: "1N7nF9QYRrNTjZlwPlN9OPRPGpP0W7FJc", bannerId: "1664XvxIM4G95qd8s-ZgCQCkZ1rrDTx19", userIcon: "1zQ4wlM1FLdpsZyJmsFBBezDvqUZYPH84", mobUserIcon: "12CIX_WZYv-kFixJMDOMKy4bfrdDw-yJ6" }
+      { value: "Vinted", showFilterId: "1jQK96GDnU3604ffE0UsHb7go6pGN8kWa", menuId: "1Gq9C1-0QK6PKMHLR2IXIWhzKVmkVAlpN", mobMenuId: "1WnRJ_SPCvGX-CNhEuWoXrrWZ4Mr0ZA08", bannerId: "1uWr3ruvUgakgxuzlPGkvsglAuKR4pKQK", userIcon: "1f5Tq2bA1mHQMc6D5drUZNFF_uTFKS_pX", mobUserIcon: "1f5Tq2bA1mHQMc6D5drUZNFF_uTFKS_pX" },
+      { value: "Tradera", showFilterId: "1zRUJZnYBCb-xVyl9QKPZzNMS1lq6Vb4J", menuId: "1BCott1p6Ev3K-G7APm6HG8v5y2a4MMaK", mobMenuId: "1mwEWyH0xTJg9jLrqEyI6lmEgNpSY2nK7", bannerId: "1FlvJbwb71j_j0Gw_1Dluz5vjItZ8Bi3u", userIcon: "1VfGIegOL1TUSXACmyUrAd9-ewKnbbydg", mobUserIcon: "1VfGIegOL1TUSXACmyUrAd9-ewKnbbydg" },
+      { value: "Tise", showFilterId: "1REhU8lYUSiuKGdRb8p1Zk2aWKgQ1W3jx", menuId: "1as5YmGl7IQWo4gjYCz4VR66KQg35wPWg", mobMenuId: "1j9zsSHdAx0nDResn99mI8rx5tNyBiPTo", bannerId: "1SS0BMNDB6PKKNT5HAfCaDx9yospgRymP", userIcon: "1kZH_LQztYl6BmsNo65Sw-BY95N9Or0nz", mobUserIcon: "1kZH_LQztYl6BmsNo65Sw-BY95N9Or0nz" },
+      { value: "Bought", showFilterId: "1Sa4X7XQUcxypr3s1nE0vysYjYhWdLPMb", menuId: "1xM8PMok8RmJCGbCDunRe6bUzC3KuUZxM", mobMenuId: "1QhGAG9X7oDsIjStYfNW8q7CDo_Kkq9K3", bannerId: "10dE1P9ZNdC86CXU0IwpALOLORRZIhX-2", userIcon: "1fPXpkR8ZME3B6uumQgRLL8Rk9G0zSpiA", mobUserIcon: "1fPXpkR8ZME3B6uumQgRLL8Rk9G0zSpiA" },
+      { value: "DBA", showFilterId: "1S8a0BUXl1IJbBtRxfipNt1SZl5GFLktW", menuId: "1XJGz6O539xTQWJ-n6mhoqqUtocf8VeKb", mobMenuId: "1Kiwei-9WFDSYaTNfEFjN_HKy1h4yLJgb", bannerId: "15YWQ6lp0wcslmk0zq5fU8JxI3ecGYLzi", userIcon: "1EXsEz5m_yRJPD3nxEcME3RMFocZui7Po", mobUserIcon: "1EXsEz5m_yRJPD3nxEcME3RMFocZui7Po" },
+      { value: "Marketplace", showFilterId: "1vh_jVBmLh6goVh7ayhLT5Gufpt7lE4Nn", menuId: "1rlHe6KnTksrJWk7i28EEoWlTJsDaQfGX", mobMenuId: "1N7nF9QYRrNTjZlwPlN9OPRPGpP0W7FJc", bannerId: "1664XvxIM4G95qd8s-ZgCQCkZ1rrDTx19", userIcon: "12CIX_WZYv-kFixJMDOMKy4bfrdDw-yJ6", mobUserIcon: "12CIX_WZYv-kFixJMDOMKy4bfrdDw-yJ6" }
     ];
 
     const ORIGIN_OPTIONS = [
@@ -2092,7 +2118,7 @@
     const SHIPPING_OPTIONS = [
       { value: "PostNord", menuId: "1o7aisqbUVQGcNKhdSe_mwc6r88ELm-TJ", mobMenuId: "1hYG4vYcBddbh-T5d7v_dcfT2hCse3V8p", iconId: "1G4YUxNXvlqVw_vfQe4EyiNl62QmosFzz" },
       { value: "DAO", menuId: "1eRuh2wDw7qfjsGDxe6DpIwGbogsiIVvK", mobMenuId: "15jWTi-seuPdAJysOvPJz9GSPzkpGMnCq", iconId: "1JIEEn8bjB5kLJP4ZfJhCmLDSZ341AzSi" },
-      { value: "GLS", menuId: "1qKeip6n_D4SBTcjjFGam3B-ibOosaTBM", mobMenuId: "1O03aG7LmC6LxQukJpJbUDsPGviXbkzEj", iconId: "17fG-1CguBQdyEVW0hXv3_9w2G6nwK-pw6514H" },
+      { value: "GLS", menuId: "1qKeip6n_D4SBTcjjFGam3B-ibOosaTBM", mobMenuId: "1O03aG7LmC6LxQukJpJbUDsPGviXbkzEj", iconId: "1CguBQdyEVW0hXv3_9w2G6nwK-pw6514H" },
       { value: "Instabox", menuId: "1-XWhZdxpYW1n-o52g13WTwM_GrMPxmwv", mobMenuId: "1rUDTvkch2pGWCCWhN7x55ek6FWwUDTB4", iconId: "1z3YU5c6uv3Ynhc4_C5PjR4H20zTNq3J_" },
       { value: "Bring", menuId: "1cEcQD_p8lvDLh-YpdEDCYHgxhlEY3Gie", mobMenuId: "1ay0_cSGdqS55a2vYafTx5zFhZtU3qPh0", iconId: "10SYM9Q_SS1oUwb9TXdcS8ppDqCO7_Swf" },
       { value: "Pickup", menuId: "1Q4CF5vUQxosrncTK5i3nHAdUbuLWuERa", mobMenuId: "1BALkH63EsGne7BRKyiz-W7BJrAu2QS4h", iconId: "1Ser0nVUxztErRZ2IWUcOqeFLoGn4iUWW" }
@@ -2473,7 +2499,7 @@
                     <span class="buyer-username-text">${item.seller_username || '-'}</span>
                   </div>
                   <div class="icon-text-row">
-                    <img class="mini-icon" src="https://lh3.googleusercontent.com/d/1re723daIGL0sxmLhcuxDMR20ZM7-gCWY" alt="">
+                    <img class="mini-icon" src="${gImg(NAME_ICON_ID)}" alt="">
                     <span class="buyer-name-text">${item.seller_name || '-'}</span>
                   </div>
                 </div>
@@ -2503,18 +2529,19 @@
 
     function syncStatusDisplay() {
       const cardSt = PURCHASE_STATUS_OPTIONS[currentPurchaseStatusIdx] || PURCHASE_STATUS_OPTIONS[0];
+      const mobCardSt = MOB_CARD_STATUS_OPTIONS[currentPurchaseStatusIdx] || MOB_CARD_STATUS_OPTIONS[0];
       const deskMenuSt = DESK_STATUS_MENU_OPTIONS[currentPurchaseStatusIdx] || DESK_STATUS_MENU_OPTIONS[0];
       const mobMenuSt = MOB_STATUS_MENU_OPTIONS[currentPurchaseStatusIdx] || MOB_STATUS_MENU_OPTIONS[0];
 
       const deskBadge = document.getElementById('deskStatusBadgeIcon');
       if (deskBadge) {
-        deskBadge.src = gImg("1o0MRC6Rf1zqHAmNrF4sEoiPQtCo3-tUX");
+        deskBadge.src = gImg(cardSt.iconId);
         deskBadge.alt = cardSt.value;
       }
       const mobBadge = document.getElementById('mobStatusBadgeIcon');
       if (mobBadge) {
-        mobBadge.src = gImg(MOB_STATUS_ICON_ID);
-        mobBadge.alt = cardSt.value;
+        mobBadge.src = gImg(mobCardSt.iconId);
+        mobBadge.alt = mobCardSt.value;
       }
 
       renderDesktopStatusDropdown(deskMenuSt);
