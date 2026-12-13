@@ -262,11 +262,18 @@
     .buyer-username-text { font-weight: 700; font-size: 11px; color: #111; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .buyer-name-text { font-weight: 400; font-size: 10px; color: #666; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .shipping-route-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-top: 3px; width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      margin-top: 3px;
+      width: 100%;
+      padding-inline: 2px;
     }
     .shipping-badge-wrap {
-      flex: 0 0 72px;
-      width: 72px;
+      flex: 1 1 0;
+      min-width: 0;
+      max-width: 72px;
       height: 20px;
       display: flex;
       justify-content: center;
@@ -276,16 +283,22 @@
       color: #666;
     }
     .shipping-badge-wrap img {
-      width: 72px;
-      height: 20px;
+      width: 100%;
+      height: 100%;
       max-width: 72px;
       max-height: 20px;
       object-fit: contain;
       display: block;
+      margin: 0 auto;
       border: none;
-      flex-shrink: 0;
     }
-    .arrow-sep-img { width: 22px; height: 20px; object-fit: contain; flex-shrink: 0; }
+    .arrow-sep-img {
+      flex: 0 0 auto;
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+      display: block;
+    }
     .tracking-row { display: flex; align-items: center; justify-content: center; gap: 5px; margin-top: 2px; }
     .tracking-btn { background: transparent; border: none; padding: 0; cursor: pointer; display: flex; align-items: center; }
     .tracking-btn img { width: 15px; height: 15px; object-fit: contain; display: block; }
@@ -864,147 +877,522 @@
     }
 
     /* ============================================================
-       2) MOBILE EDIT SOLD MODAL (<= 768px)
+       2) MOBILE EDIT SOLD MODAL (<= 768px) — PIXEL-PRÆCIS 370 x 539 px
        ============================================================ */
     @media (max-width: 768px) {
       .desk-sold-stage { display: none !important; }
-      #soldEditModal .modal-wrapper { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; max-width: 500px; }
-      #soldEditModal .bundle-nav-arrow {
-        background: rgba(255,255,255,0.92); color: #111; border: 1px solid #ccc;
-        font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 10; flex-shrink: 0;
-        width: 32px; height: 52px; font-size: 16px;
+
+      #soldEditModal {
+        padding: 0;
       }
-      #soldEditModal .bundle-nav-arrow:hover { background: #fff; }
-      #soldEditModal .bundle-nav-arrow.hidden { visibility: hidden; pointer-events: none; }
-      #soldEditModal .modal-card {
-        background: #fff; color: #222;
-        box-shadow: 0 12px 35px rgba(0,0,0,0.8);
-        display: flex; flex-direction: column; margin: auto;
-        width: 100%;
-        max-width: 460px;
-        max-height: 94vh;
-        overflow-y: auto;
-        padding: 15px 20px;
+
+      #soldEditModal .modal-wrapper {
+        position: relative;
+        display: flex;
         align-items: center;
+        justify-content: center;
+        width: 100%;
+        max-width: 402px;
+        height: 539px;
       }
 
-      .form-group { display: flex; flex-direction: column; width: 100%; position: relative; }
-      .date-input-wrap { position: relative; display: flex; align-items: center; width: 100%; }
-      .calendar-icon-btn {
-        position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
-        background: transparent; border: none; cursor: pointer; padding: 0;
-        display: flex; align-items: center; justify-content: center; z-index: 10;
+      #soldEditModal .bundle-nav-arrow {
+        position: absolute;
+        top: 152px;
+        width: 22px;
+        height: 20px;
+        background: transparent;
+        border: none;
+        padding: 0;
+        margin: 0;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 30;
       }
+      #soldEditModal .bundle-nav-arrow img {
+        width: 22px;
+        height: 20px;
+        object-fit: contain;
+        display: block;
+        filter: drop-shadow(0 1px 3px rgba(0,0,0,0.85));
+      }
+      #prevBundleItemBtn { left: 0px; }
+      #nextBundleItemBtn { right: 0px; }
+      #soldEditModal .bundle-nav-arrow.hidden { display: none; }
+      #soldEditModal .bundle-nav-arrow.disabled { opacity: 0.5; pointer-events: none; }
 
-      .menu-dd { position: relative; display: block; width: 100%; }
-      .menu-dd-btn {
-        position: relative; display: flex; align-items: center; cursor: pointer;
-        border: 1px solid #ccc; background: #fff; padding: 0; overflow: hidden; width: 100%;
+      #soldEditModal .modal-card {
+        width: 370px;
+        height: 539px;
+        padding: 12px 5px 5px 5px;
+        background: #ffffff;
+        color: #111111;
+        box-shadow: 0 12px 35px rgba(0,0,0,0.85);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        overflow: visible;
+        flex-shrink: 0;
       }
-      .menu-dd-btn .empty-menu-label {
-        padding: 0 24px 0 8px; color: #777; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-      }
-      .menu-dd-btn img.menu-img { width: 100%; object-fit: fill; display: block; }
-      .menu-dd-btn img.menu-toggle-icon {
-        position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
-        object-fit: contain; pointer-events: none; z-index: 10; background: transparent !important;
-      }
-      .menu-dd-list {
-        display: none; position: absolute; bottom: 100%; left: 0; margin-bottom: 2px;
-        background: #fff; border: 1px solid #999;
-        max-height: none; overflow-y: visible;
-        z-index: 99999; box-shadow: 0 -6px 16px rgba(0,0,0,0.25); width: 100%;
-      }
-      .menu-dd-list.open { display: block; }
-      .menu-dd-opt {
-        display: flex; align-items: center; cursor: pointer;
-        border-bottom: 1px solid #eee; background: #fff; padding: 0; overflow: hidden; width: 100%;
-      }
-      .menu-dd-opt:last-child { border-bottom: none; }
-      .menu-dd-opt:hover { filter: brightness(0.94); }
-      .menu-dd-opt.empty-opt { padding: 0 8px; color: #666; }
-      .menu-dd-opt img.menu-img { width: 100%; object-fit: fill; display: block; }
 
       #soldEditModal .modal-item-header {
-        display: flex; align-items: center; gap: 10px; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid #e5e5e5; width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 360px;
+        height: 102px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #e5e5e5;
+        flex-shrink: 0;
       }
       #soldEditModal .modal-item-header img {
-        width: 42px; height: 54px; object-fit: cover; background: #000; border: 1px solid #ddd; flex-shrink: 0; cursor: zoom-in;
+        width: 77px;
+        height: 102px;
+        object-fit: cover;
+        background: #000000;
+        border: 1px solid #cccccc;
+        flex-shrink: 0;
+        cursor: zoom-in;
       }
-      #soldEditModal .modal-header-text h3 { font-size: 13px; font-weight: 700; color: #111; margin-bottom: 2px; }
-      #soldEditModal .modal-header-text span { font-size: 10px; color: #666; }
+      #soldEditModal .modal-header-text {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 4px;
+        min-width: 0;
+        flex: 1;
+      }
+      #soldEditModal .modal-header-text h3 {
+        font-family: var(--avant-font);
+        font-size: 13.5px;
+        font-weight: 700;
+        color: #111111;
+        line-height: 1.2;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      #soldEditModal .modal-header-text span {
+        font-size: 10px;
+        font-weight: 600;
+        color: #666666;
+        line-height: 1.2;
+      }
 
-      #soldEditModal .form-group { gap: 2px; }
-      #soldEditModal .form-group label { font-size: 10.5px; font-weight: 600; color: #333; }
-      #soldEditModal .form-group input { height: 32px; padding: 4px 8px; border: 1px solid #ccc; font-size: 11.5px; background: #fff; width: 100%; color: #111; }
-      #soldEditModal .date-input-wrap input { width: 100% !important; padding-right: 30px; height: 32px; }
-      #soldEditModal .calendar-icon-btn { right: 4px; width: 20px; height: 20px; }
-      #soldEditModal .calendar-icon-btn img { width: 13px; height: 13px; object-fit: contain; }
+      #soldEditForm {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 360px;
+        height: 415px;
+        flex-shrink: 0;
+      }
 
-      #soldEditModal .menu-dd-btn { height: 32px; }
-      #soldEditModal .menu-dd-btn .empty-menu-label { font-size: 11.5px; }
-      #soldEditModal .menu-dd-btn img.menu-img { height: 32px; }
-      #soldEditModal .menu-dd-btn img.menu-toggle-icon { right: 4px; height: 13px; width: 13px; }
-      #soldEditModal .menu-dd-opt { height: 32px; }
-      #soldEditModal .menu-dd-opt.empty-opt { font-size: 11.5px; }
-      #soldEditModal .menu-dd-opt img.menu-img { height: 32px; }
+      #soldEditModal .modal-rows-table {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        width: 360px;
+        flex-shrink: 0;
+      }
 
-      #soldEditModal .modal-rows-table { display: flex; flex-direction: column; width: 100%; margin-bottom: 8px; }
-
-      #soldEditModal .row-date-price {
-        display: grid;
-        grid-template-columns: var(--left-col-w) var(--right-col-w);
-        column-gap: 12px;
-        row-gap: 6px;
-        align-items: end;
+      #soldEditModal .mob-label {
+        display: block;
         width: 100%;
-        margin-bottom: 6px;
+        height: 12px;
+        line-height: 12px;
+        font-size: 10px;
+        font-weight: 700;
+        color: #222222;
+        margin-bottom: 2px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
-      #soldEditModal .col-sale-date { grid-column: 1 / -1; width: 100%; }
-      #soldEditModal .col-item-price,
-      #soldEditModal .col-order-total { width: 100%; }
 
-      #soldEditModal .col-mid-icon { display: none !important; }
+      /* Række 1: Salgsdato (100x28 ydre) + 20px + Varens salgspris (105x28 ydre) + 20px + Ordre totalpris (115x28 ydre) = 360px */
+      #soldEditModal .row-date-price {
+        display: flex;
+        align-items: flex-end;
+        width: 360px;
+        height: 42px;
+        flex-shrink: 0;
+      }
+      #soldEditModal .col-sale-date {
+        width: 100px;
+        margin-right: 20px;
+        flex-shrink: 0;
+      }
+      #soldEditModal .col-item-price {
+        width: 105px;
+        margin-right: 20px;
+        flex-shrink: 0;
+      }
+      #soldEditModal .col-order-total {
+        width: 115px;
+        flex-shrink: 0;
+      }
+
+      #soldEditModal .date-input-wrap {
+        position: relative;
+        width: 100px;
+        height: 28px;
+      }
+      #soldEditModal .date-input-wrap input {
+        width: 100px;
+        height: 28px;
+        padding: 0 4px 0 25px;
+        border: 1px solid #cccccc;
+        background: #ffffff;
+        color: #111111;
+        font-size: 10.5px;
+        font-family: inherit;
+        outline: none;
+        display: block;
+      }
+      #soldEditModal .calendar-icon-btn {
+        position: absolute;
+        left: 3px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 20px;
+        height: 20px;
+        background: transparent;
+        border: none;
+        padding: 0;
+        margin: 0;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10;
+      }
+      #soldEditModal .calendar-icon-btn img {
+        width: 20px;
+        height: 20px;
+        object-fit: contain;
+        display: block;
+      }
+
+      #soldEditModal .col-item-price input {
+        width: 105px;
+        height: 28px;
+        padding: 0 6px;
+        border: 1px solid #cccccc;
+        background: #ffffff;
+        color: #111111;
+        font-size: 11px;
+        font-family: inherit;
+        outline: none;
+        display: block;
+      }
+      #soldEditModal .col-order-total input {
+        width: 115px;
+        height: 28px;
+        padding: 0 6px;
+        border: 1px solid #737373;
+        background: #9ca3af;
+        color: #111111;
+        font-size: 11px;
+        font-weight: 700;
+        font-family: inherit;
+        outline: none;
+        display: block;
+        pointer-events: none;
+        user-select: none;
+      }
+
+      /* Række 2-5: Menu (133x28 ydre / 131x26 indre) + 40px slot [10px + 25px ikon + 5px] + Input/Menu (187x28 ydre / 185x26 indre) = 360px */
       #soldEditModal .row-menu-icon-input,
       #soldEditModal .row-two-menus {
         display: flex;
-        flex-direction: column;
-        gap: 6px;
-        width: 100%;
-        margin-bottom: 6px;
+        align-items: flex-end;
+        width: 360px;
+        height: 42px;
+        flex-shrink: 0;
       }
       #soldEditModal .col-left-menu,
+      #soldEditModal .col-pay-menu {
+        width: 133px;
+        flex-shrink: 0;
+      }
+      #soldEditModal .col-mid-icon {
+        width: 40px;
+        height: 28px;
+        padding-left: 10px;
+        padding-right: 5px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        flex-shrink: 0;
+      }
+      #soldEditModal .col-mid-icon img {
+        width: 25px;
+        height: 25px;
+        object-fit: contain;
+        display: block;
+        flex-shrink: 0;
+      }
       #soldEditModal .col-right-input,
-      #soldEditModal .col-pay-menu,
       #soldEditModal .col-status-menu {
-        width: 100%;
+        width: 187px;
+        flex-shrink: 0;
+      }
+      #soldEditModal .col-right-input input {
+        width: 187px;
+        height: 28px;
+        padding: 0 6px;
+        border: 1px solid #cccccc;
+        background: #ffffff;
+        color: #111111;
+        font-size: 11px;
+        font-family: inherit;
+        outline: none;
+        display: block;
       }
 
+      /* Mobil dropdowns (133x28 ydre -> 131x26 indre, og 187x28 ydre -> 185x26 indre for Ordrestatus) */
+      #soldEditModal .menu-dd {
+        position: relative;
+        display: block;
+        width: 133px;
+        height: 28px;
+      }
+      #soldEditModal .menu-dd.is-185 {
+        width: 187px;
+      }
+      #soldEditModal .menu-dd-btn {
+        position: relative;
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        border: 1px solid #cccccc;
+        background: #ffffff;
+        padding: 0;
+        overflow: hidden;
+        width: 133px;
+        height: 28px;
+      }
+      #soldEditModal .menu-dd.is-185 .menu-dd-btn {
+        width: 187px;
+      }
+      #soldEditModal .menu-dd-btn .empty-menu-label {
+        padding: 0 24px 0 6px;
+        font-size: 10.5px;
+        color: #777777;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      #soldEditModal .menu-dd-btn img.menu-img {
+        width: 131px;
+        height: 26px;
+        object-fit: fill;
+        display: block;
+      }
+      #soldEditModal .menu-dd.is-185 .menu-dd-btn img.menu-img {
+        width: 185px;
+        height: 26px;
+      }
+      #soldEditModal .menu-dd-btn img.menu-toggle-icon {
+        position: absolute;
+        right: 3px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 17px;
+        height: 13px;
+        object-fit: contain;
+        pointer-events: none;
+        z-index: 10;
+        background: transparent !important;
+      }
+
+      #soldEditModal .menu-dd-list {
+        display: none;
+        position: absolute;
+        bottom: 100%;
+        left: 0;
+        margin-bottom: 2px;
+        background: #ffffff;
+        border: 1px solid #999999;
+        border-bottom: none;
+        max-height: none;
+        overflow-y: visible;
+        z-index: 999999;
+        box-shadow: 0 -6px 16px rgba(0,0,0,0.28);
+        width: 133px;
+        flex-direction: column-reverse;
+      }
+      #soldEditModal .menu-dd.is-185 .menu-dd-list {
+        width: 187px;
+      }
+      #soldEditModal .menu-dd-list.open {
+        display: flex;
+      }
+      #soldEditModal .menu-dd-opt {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        border-top: 1px solid #eeeeee;
+        background: #ffffff;
+        padding: 0;
+        overflow: hidden;
+        width: 131px;
+        height: 26px;
+      }
+      #soldEditModal .menu-dd.is-185 .menu-dd-opt {
+        width: 185px;
+      }
+      #soldEditModal .menu-dd-opt:last-child {
+        border-top: none;
+      }
+      #soldEditModal .menu-dd-opt:hover {
+        filter: brightness(0.94);
+      }
+      #soldEditModal .menu-dd-opt.empty-opt {
+        padding: 0 6px;
+        font-size: 10.5px;
+        color: #666666;
+        justify-content: flex-start;
+      }
+      #soldEditModal .menu-dd-opt img.menu-img {
+        width: 131px;
+        height: 26px;
+        object-fit: fill;
+        display: block;
+      }
+      #soldEditModal .menu-dd.is-185 .menu-dd-opt img.menu-img {
+        width: 185px;
+        height: 26px;
+      }
+
+      /* Række 6: Tre upload-bokse 116x116 ydre (114x114 indre + 1px border) med 6px mellemrum = 360px */
       #soldEditModal .doc-upload-grid {
-        display: flex; justify-content: center; gap: 8px; margin: 8px auto; width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        width: 360px;
+        height: 130px;
+        flex-shrink: 0;
       }
       #soldEditModal .doc-col {
-        display: flex; flex-direction: column; align-items: center; flex: 1; max-width: 110px;
+        display: flex;
+        flex-direction: column;
+        width: 116px;
+        flex-shrink: 0;
       }
-      #soldEditModal .doc-col label { font-size: 10.5px; font-weight: 600; color: #333; margin-bottom: 2px; }
       #soldEditModal .doc-square {
-        position: relative; width: 100%; aspect-ratio: 1; background: #f9f9f9; border: 1px solid #ccc;
-        display: flex; align-items: center; justify-content: center; overflow: hidden;
+        position: relative;
+        width: 116px;
+        height: 116px;
+        background: #f5f5f7;
+        border: 1px solid #C5C5C5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
       }
-      #soldEditModal .doc-square img.doc-thumb { width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in; }
+      #soldEditModal .doc-square img.doc-thumb {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        cursor: zoom-in;
+      }
       #soldEditModal .doc-edit-mini-btn {
-        position: absolute; top: 2px; left: 2px; background: rgba(0,0,0,0.75); color: #fff; border: none;
-        font-size: 8px; padding: 2px 4px; cursor: pointer; z-index: 5;
+        position: absolute;
+        top: 0;
+        left: 0;
+        margin: 0;
+        background: rgba(17,17,17,0.75);
+        color: #ffffff;
+        border: none;
+        font-size: 8px;
+        font-weight: 600;
+        padding: 2px 4px;
+        cursor: pointer;
+        z-index: 5;
+      }
+      #soldEditModal .doc-del-mini-btn {
+        position: absolute;
+        top: 0;
+        right: 0;
+        margin: 0;
+        padding: 0;
+        width: 11px;
+        height: 11px;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        z-index: 6;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #soldEditModal .doc-del-mini-btn img {
+        width: 11px;
+        height: 11px;
+        margin: 0;
+        padding: 0;
+        object-fit: contain;
+        display: block;
       }
 
+      /* Footer: Annuller (64x18) + hjælpetekst + Gem ordre (64x18) */
       #soldEditModal .modal-bottom-actions {
-        display: flex; justify-content: space-between; align-items: center; margin-top: 6px; width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 360px;
+        height: 18px;
+        flex-shrink: 0;
       }
-      #soldEditModal .modal-bottom-actions .nav-btn {
-        height: 28px; padding: 0 10px; font-size: 11px; display: flex; align-items: center; justify-content: center; margin: 0;
+      #soldCancelBtn {
+        width: 64px;
+        height: 18px;
+        padding: 0;
+        font-size: 9.5px;
+        font-weight: 600;
+        background: #e5e7eb;
+        color: #111111;
+        border: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
       }
-      #soldCancelBtn { width: 70px; }
-      #soldSaveBtn { width: 80px; }
+      #bundleSyncNotice {
+        font-size: 9px;
+        color: #444444;
+        text-align: center;
+        flex: 1;
+        padding: 0 4px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      #soldSaveBtn {
+        width: 64px;
+        height: 18px;
+        padding: 0;
+        font-size: 9.5px;
+        font-weight: 600;
+        background: #146ef5;
+        color: #ffffff;
+        border: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      #soldSaveBtn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
     }
 
     @media (min-width: 769px) {
@@ -1232,10 +1620,12 @@
       </button>
     </div>
 
-    <!-- 2) MOBILE MODAL (<= 768px) -->
+    <!-- 2) MOBILE MODAL (<= 768px) — PIXEL-PRÆCIS 370 x 539 px -->
     <div class="modal-wrapper">
-      <button type="button" class="bundle-nav-arrow hidden" id="prevBundleItemBtn" onclick="navigateBundleItem(-1)">&#9664;&#xFE0E;</button>
-      
+      <button type="button" class="bundle-nav-arrow hidden" id="prevBundleItemBtn" onclick="navigateBundleItem(-1)" title="Forrige vare i bundle">
+        <img src="https://lh3.googleusercontent.com/d/1O9ikSH-2ngwQXuxHiwDf_09Ly3DhDGeE" alt="Forrige">
+      </button>
+
       <div class="modal-card">
         <div class="modal-item-header">
           <img id="soldModalItemImg" src="" alt="" onclick="if(this.src) openLightbox(this.src)">
@@ -1245,128 +1635,126 @@
           </div>
         </div>
 
-        <form id="soldEditForm" onsubmit="handleSoldEditSave(event)" style="width: 100%;">
+        <form id="soldEditForm" onsubmit="handleSoldEditSave(event)">
           <div class="modal-rows-table" id="soldRowsContainer">
-            
+
+            <!-- Række 1: Salgsdato + Varens salgspris + Ordre totalpris -->
             <div class="row-date-price">
               <div class="col-sale-date">
-                <div class="form-group">
-                  <label>Salgsdato:</label>
-                  <div class="date-input-wrap">
-                    <input type="text" id="soldEditDate" placeholder="DD/MM/ÅÅÅÅ" oninput="syncSoldDateFromMobile(this.value)" onblur="normalizeDateInput(this); syncSoldDateFromMobile(this.value);">
-                    <button type="button" class="calendar-icon-btn" onclick="openDatePicker('soldEditDate')">
-                      <img src="https://lh3.googleusercontent.com/d/1yqZLSEHqQy4xJCpfjSLR5ba2yF6g36Fr" alt="Kalender">
-                    </button>
-                    <input type="date" id="soldEditDateHiddenPicker" class="hidden-date-picker" onchange="onDatePicked('soldEditDate', this); syncSoldDateFromMobile(document.getElementById('soldEditDate').value);">
-                  </div>
+                <label class="mob-label">Salgsdato:</label>
+                <div class="date-input-wrap">
+                  <button type="button" class="calendar-icon-btn" onclick="openDatePicker('soldEditDate')">
+                    <img src="https://lh3.googleusercontent.com/d/1HumfIdX71sSMRpp-jDpLM7q-LecWGu_0" alt="Kalender">
+                  </button>
+                  <input type="text" id="soldEditDate" placeholder="DD/MM/ÅÅÅÅ" oninput="syncSoldDateFromMobile(this.value)" onblur="normalizeDateInput(this); syncSoldDateFromMobile(this.value);">
+                  <input type="date" id="soldEditDateHiddenPicker" class="hidden-date-picker" onchange="onDatePicked('soldEditDate', this); syncSoldDateFromMobile(document.getElementById('soldEditDate').value);">
                 </div>
               </div>
+
               <div class="col-item-price">
-                <div class="form-group">
-                  <label>Varens pris:</label>
-                  <input type="text" id="soldEditPrice" oninput="syncSoldPriceFromMobile(this.value)" onblur="formatPriceFieldOnBlur()">
-                </div>
+                <label class="mob-label">Varens salgspris:</label>
+                <input type="text" id="soldEditPrice" oninput="syncSoldPriceFromMobile(this.value)" onblur="formatPriceFieldOnBlur()">
               </div>
+
               <div class="col-order-total">
-                <div class="form-group">
-                  <label>Ordre total:</label>
-                  <input type="text" id="soldEditOrderTotal" readonly style="background:#f1f5f9; font-weight:700;">
-                </div>
+                <label class="mob-label">Ordre totalpris:</label>
+                <input type="text" id="soldEditOrderTotal" readonly tabindex="-1" value="= 0,00 kr.">
               </div>
             </div>
 
+            <!-- Række 2: Platform + [10px | 25px | 5px] + Brugernavn -->
             <div class="row-menu-icon-input">
               <div class="col-left-menu">
-                <div class="form-group">
-                  <label>Platform:</label>
-                  <div class="menu-dd" id="dd_platform"></div>
-                </div>
+                <label class="mob-label">Platform:</label>
+                <div class="menu-dd" id="dd_platform"></div>
               </div>
               <div class="col-mid-icon">
-                <img id="modalPlatformUserIcon" src="https://lh3.googleusercontent.com/d/1i_bDNOmNgnCr2QnGyfkKlgvNkmD4_otB" alt="">
+                <img id="modalPlatformUserIcon" src="https://lh3.googleusercontent.com/d/1SmYSIbFplgO3Yj5hUbC8vg9KxCTrsOPA" alt="">
               </div>
               <div class="col-right-input">
-                <div class="form-group">
-                  <label>Brugernavn:</label>
-                  <input type="text" id="soldEditUsername" oninput="syncSoldUsernameFromMobile(this.value)">
-                </div>
+                <label class="mob-label">Brugernavn:</label>
+                <input type="text" id="soldEditUsername" oninput="syncSoldUsernameFromMobile(this.value)">
               </div>
             </div>
 
+            <!-- Række 3: Destination + [10px | 25px | 5px] + Navn -->
             <div class="row-menu-icon-input">
               <div class="col-left-menu">
-                <div class="form-group">
-                  <label>Destination:</label>
-                  <div class="menu-dd" id="dd_destination"></div>
-                </div>
+                <label class="mob-label">Destination:</label>
+                <div class="menu-dd" id="dd_destination"></div>
               </div>
               <div class="col-mid-icon">
-                <img src="https://lh3.googleusercontent.com/d/1juHckfh_dJ3w-C39DNaEoNCneJFLmP6o" alt="">
+                <img src="https://lh3.googleusercontent.com/d/1PygmVmt8wa53kdtQpzyiHwqSNSwC5Sp6" alt="">
               </div>
               <div class="col-right-input">
-                <div class="form-group">
-                  <label>Navn:</label>
-                  <input type="text" id="soldEditName" oninput="syncSoldNameFromMobile(this.value)">
-                </div>
+                <label class="mob-label">Navn:</label>
+                <input type="text" id="soldEditName" oninput="syncSoldNameFromMobile(this.value)">
               </div>
             </div>
 
+            <!-- Række 4: Fragtfirma + [10px | 25px | 5px] + Pakkenummer -->
             <div class="row-menu-icon-input">
               <div class="col-left-menu">
-                <div class="form-group">
-                  <label>Fragtfirma:</label>
-                  <div class="menu-dd" id="dd_courier"></div>
-                </div>
+                <label class="mob-label">Fragtfirma:</label>
+                <div class="menu-dd" id="dd_courier"></div>
               </div>
               <div class="col-mid-icon">
                 <img src="https://lh3.googleusercontent.com/d/1Ls6m7vkZBDyUR74sNf3HbnMu5zkrZb2M" alt="">
               </div>
               <div class="col-right-input">
-                <div class="form-group">
-                  <label>Pakkenummer:</label>
-                  <input type="text" id="soldEditTracking" oninput="syncSoldTrackingFromMobile(this.value)">
-                </div>
+                <label class="mob-label">Pakkenummer:</label>
+                <input type="text" id="soldEditTracking" oninput="syncSoldTrackingFromMobile(this.value)">
               </div>
             </div>
 
+            <!-- Række 5: Betalingsstatus + [10px | 25px | 5px] + Ordrestatus -->
             <div class="row-two-menus">
               <div class="col-pay-menu">
-                <div class="form-group">
-                  <label>Betaling:</label>
-                  <div class="menu-dd" id="dd_payment"></div>
-                </div>
+                <label class="mob-label">Betalingsstatus:</label>
+                <div class="menu-dd" id="dd_payment"></div>
+              </div>
+              <div class="col-mid-icon">
+                <img src="https://lh3.googleusercontent.com/d/1DaTPMJCbJ_OOYVRg_9pJt8gONmM2J5R0" alt="">
               </div>
               <div class="col-status-menu">
-                <div class="form-group">
-                  <label>Ordrestatus:</label>
-                  <div class="menu-dd" id="dd_status"></div>
-                </div>
+                <label class="mob-label">Ordrestatus:</label>
+                <div class="menu-dd is-185" id="dd_status"></div>
               </div>
             </div>
 
           </div>
 
+          <!-- Række 6: Tre 114x114 (116x116 ydre) upload-bokse -->
           <div class="doc-upload-grid">
             <div class="doc-col">
-              <label>Pakke</label>
+              <label class="mob-label">Emballage:</label>
               <div class="doc-square">
                 <button type="button" class="doc-edit-mini-btn" onclick="event.stopPropagation(); document.getElementById('docIn_packaging').click()">Edit</button>
+                <button type="button" class="doc-del-mini-btn" id="mobDelDoc_packaging" style="display:none;" onclick="event.stopPropagation(); clearEditDoc('packaging')" title="Fjern billede">
+                  <img src="https://lh3.googleusercontent.com/d/1obUUbJ2htF84cmO3FrG8yuEiRuI0pmYF" alt="Slet">
+                </button>
                 <span style="font-size:9px; color:#888;" id="docTxt_packaging">Intet billede</span>
                 <img class="doc-thumb" id="docImg_packaging" src="" style="display:none;" onclick="if(this.src) openLightbox(this.src)">
               </div>
             </div>
             <div class="doc-col">
-              <label>Pakkelabel</label>
+              <label class="mob-label">Pakkelabel:</label>
               <div class="doc-square">
                 <button type="button" class="doc-edit-mini-btn" onclick="event.stopPropagation(); document.getElementById('docIn_label').click()">Edit</button>
+                <button type="button" class="doc-del-mini-btn" id="mobDelDoc_label" style="display:none;" onclick="event.stopPropagation(); clearEditDoc('label')" title="Fjern billede">
+                  <img src="https://lh3.googleusercontent.com/d/1obUUbJ2htF84cmO3FrG8yuEiRuI0pmYF" alt="Slet">
+                </button>
                 <span style="font-size:9px; color:#888;" id="docTxt_label">Intet billede</span>
                 <img class="doc-thumb" id="docImg_label" src="" style="display:none;" onclick="if(this.src) openLightbox(this.src)">
               </div>
             </div>
             <div class="doc-col">
-              <label>Kvittering</label>
+              <label class="mob-label">Kvittering:</label>
               <div class="doc-square">
                 <button type="button" class="doc-edit-mini-btn" onclick="event.stopPropagation(); document.getElementById('docIn_receipt').click()">Edit</button>
+                <button type="button" class="doc-del-mini-btn" id="mobDelDoc_receipt" style="display:none;" onclick="event.stopPropagation(); clearEditDoc('receipt')" title="Fjern billede">
+                  <img src="https://lh3.googleusercontent.com/d/1obUUbJ2htF84cmO3FrG8yuEiRuI0pmYF" alt="Slet">
+                </button>
                 <span style="font-size:9px; color:#888;" id="docTxt_receipt">Intet billede</span>
                 <img class="doc-thumb" id="docImg_receipt" src="" style="display:none;" onclick="if(this.src) openLightbox(this.src)">
               </div>
@@ -1374,14 +1762,16 @@
           </div>
 
           <div class="modal-bottom-actions">
-            <button type="button" id="soldCancelBtn" class="nav-btn" style="background:#ddd;" onclick="closeSoldEditModal()">Annuller</button>
-            <span id="bundleSyncNotice" style="font-size:9.5px; color:#666; text-align:center; flex:1; padding:0 5px;"></span>
-            <button type="submit" id="soldSaveBtn" class="nav-btn" style="background:#28a745; color:#fff;">Gem ordre</button>
+            <button type="button" id="soldCancelBtn" class="nav-btn" onclick="closeSoldEditModal()">Annuller</button>
+            <span id="bundleSyncNotice">Varernes salgspris angives individuelt.</span>
+            <button type="submit" id="soldSaveBtn" class="nav-btn">Gem ordre</button>
           </div>
         </form>
       </div>
 
-      <button type="button" class="bundle-nav-arrow hidden" id="nextBundleItemBtn" onclick="navigateBundleItem(1)">&#9654;&#xFE0E;</button>
+      <button type="button" class="bundle-nav-arrow hidden" id="nextBundleItemBtn" onclick="navigateBundleItem(1)" title="Næste vare i bundle">
+        <img src="https://lh3.googleusercontent.com/d/1Vv9HezQVFlPncU6mCkdUaCYWQbGp8ldL" alt="Næste">
+      </button>
     </div>
   </div>
 
@@ -1399,9 +1789,10 @@
     const ARROW_ICON_ID = "1Vv9HezQVFlPncU6mCkdUaCYWQbGp8ldL";
     const TRACKING_ICON_ID = "1Ls6m7vkZBDyUR74sNf3HbnMu5zkrZb2M";
     const NAME_ICON_ID = "1PygmVmt8wa53kdtQpzyiHwqSNSwC5Sp6";
-    const OPEN_MENU_ID = "14oc9MOOR91_fwKhldiuDkXlEYcw2gxMJ";
-    const CLOSE_MENU_ID = "1WQydM6EL2vf1aUXxjMMkQMo2ZMQA120S";
+    const OPEN_MENU_ID = "1VqLlcz7Ghfw9ifdpye_xQbisUCcDIVsH";
+    const CLOSE_MENU_ID = "1mikwdSqlofH2l6JKJn_NUBeDJrP71-s1";
     const DEFAULT_USER_ICON_ID = "1SmYSIbFplgO3Yj5hUbC8vg9KxCTrsOPA";
+    const MOB_MENU_DEFAULT_ID = "1P3NArZNuhVbNYalAzZmjPUg2wjMxBTss";
 
     const DESK_CALENDAR_ID = "1yar4jrzMUsZwxxqwOqe4C2E59DvV7sv7";
     const DESK_NAME_ICON_ID = "1PygmVmt8wa53kdtQpzyiHwqSNSwC5Sp6";
@@ -1415,36 +1806,36 @@
     const BUNDLE_COLORS = ["#4594F5", "#0062FF", "#0225A6", "#2A69FA", "#0046EB"];
 
     const PLATFORM_OPTIONS = [
-      { value: "Vinted", showFilterId: "1jQK96GDnU3604ffE0UsHb7go6pGN8kWa", menuId: "1yMRCzETqrMGeyfhGSoHvxUXTM8R0jIEy", deskMenuId: "1Gq9C1-0QK6PKMHLR2IXIWhzKVmkVAlpN", bannerId: "14J0W6jbMBtf-hNYarRV22a6-or-YOOwY", userIcon: "1f5Tq2bA1mHQMc6D5drUZNFF_uTFKS_pX", deskUserIcon: "1f5Tq2bA1mHQMc6D5drUZNFF_uTFKS_pX" },
-      { value: "Tradera", showFilterId: "1zRUJZnYBCb-xVyl9QKPZzNMS1lq6Vb4J", menuId: "179AZg76kGE_kPm5eP_GFsK37maY7NNNk", deskMenuId: "1BCott1p6Ev3K-G7APm6HG8v5y2a4MMaK", bannerId: "15F4qoQKkC4hRoVs3suWwe2PHMcHE69JT", userIcon: "1VfGIegOL1TUSXACmyUrAd9-ewKnbbydg", deskUserIcon: "1VfGIegOL1TUSXACmyUrAd9-ewKnbbydg" },
-      { value: "Tise", showFilterId: "1REhU8lYUSiuKGdRb8p1Zk2aWKgQ1W3jx", menuId: "1Yit3yyaY5SD4pbP-GR0j9lESU7nfDKgO", deskMenuId: "1as5YmGl7IQWo4gjYCz4VR66KQg35wPWg", bannerId: "15-2hBJOQUCHsoQZddFuuFVXNcul6DQxe", userIcon: "1kZH_LQztYl6BmsNo65Sw-BY95N9Or0nz", deskUserIcon: "1kZH_LQztYl6BmsNo65Sw-BY95N9Or0nz" },
-      { value: "Bought", showFilterId: "1Sa4X7XQUcxypr3s1nE0vysYjYhWdLPMb", menuId: "11UZVm7HE2bP29VC07ZDc1KlsNGsPYoq1", deskMenuId: "1xM8PMok8RmJCGbCDunRe6bUzC3KuUZxM", bannerId: "19xWpajyCb8U6T3g_eecOzGyq-mLuJaGe", userIcon: "1fPXpkR8ZME3B6uumQgRLL8Rk9G0zSpiA", deskUserIcon: "1fPXpkR8ZME3B6uumQgRLL8Rk9G0zSpiA" },
-      { value: "DBA", showFilterId: "1S8a0BUXl1IJbBtRxfipNt1SZl5GFLktW", menuId: "1g2xJ9loVRIowfp-LJIm6thFIDkcuJ3N5", deskMenuId: "1XJGz6O539xTQWJ-n6mhoqqUtocf8VeKb", bannerId: "1wPXLYQbJ4kbpszi-2PaWqFR1VQuMVW0A", userIcon: "1EXsEz5m_yRJPD3nxEcME3RMFocZui7Po", deskUserIcon: "1EXsEz5m_yRJPD3nxEcME3RMFocZui7Po" },
-      { value: "Marketplace", showFilterId: "1vh_jVBmLh6goVh7ayhLT5Gufpt7lE4Nn", menuId: "155QvvSINFRyhf-y_WeI22NTkbmNg3K7K", deskMenuId: "1rlHe6KnTksrJWk7i28EEoWlTJsDaQfGX", bannerId: "1ucrUyA9e98MexzuPDRsz0-VsQGdNh9ku", userIcon: "12CIX_WZYv-kFixJMDOMKy4bfrdDw-yJ6", deskUserIcon: "12CIX_WZYv-kFixJMDOMKy4bfrdDw-yJ6" }
+      { value: "Vinted", showFilterId: "1jQK96GDnU3604ffE0UsHb7go6pGN8kWa", menuId: "1WnRJ_SPCvGX-CNhEuWoXrrWZ4Mr0ZA08", deskMenuId: "1Gq9C1-0QK6PKMHLR2IXIWhzKVmkVAlpN", bannerId: "14J0W6jbMBtf-hNYarRV22a6-or-YOOwY", userIcon: "1f5Tq2bA1mHQMc6D5drUZNFF_uTFKS_pX", deskUserIcon: "1f5Tq2bA1mHQMc6D5drUZNFF_uTFKS_pX" },
+      { value: "Tradera", showFilterId: "1zRUJZnYBCb-xVyl9QKPZzNMS1lq6Vb4J", menuId: "1mwEWyH0xTJg9jLrqEyI6lmEgNpSY2nK7", deskMenuId: "1BCott1p6Ev3K-G7APm6HG8v5y2a4MMaK", bannerId: "15F4qoQKkC4hRoVs3suWwe2PHMcHE69JT", userIcon: "1VfGIegOL1TUSXACmyUrAd9-ewKnbbydg", deskUserIcon: "1VfGIegOL1TUSXACmyUrAd9-ewKnbbydg" },
+      { value: "Tise", showFilterId: "1REhU8lYUSiuKGdRb8p1Zk2aWKgQ1W3jx", menuId: "1j9zsSHdAx0nDResn99mI8rx5tNyBiPTo", deskMenuId: "1as5YmGl7IQWo4gjYCz4VR66KQg35wPWg", bannerId: "15-2hBJOQUCHsoQZddFuuFVXNcul6DQxe", userIcon: "1kZH_LQztYl6BmsNo65Sw-BY95N9Or0nz", deskUserIcon: "1kZH_LQztYl6BmsNo65Sw-BY95N9Or0nz" },
+      { value: "Bought", showFilterId: "1Sa4X7XQUcxypr3s1nE0vysYjYhWdLPMb", menuId: "1QhGAG9X7oDsIjStYfNW8q7CDo_Kkq9K3", deskMenuId: "1xM8PMok8RmJCGbCDunRe6bUzC3KuUZxM", bannerId: "19xWpajyCb8U6T3g_eecOzGyq-mLuJaGe", userIcon: "1fPXpkR8ZME3B6uumQgRLL8Rk9G0zSpiA", deskUserIcon: "1fPXpkR8ZME3B6uumQgRLL8Rk9G0zSpiA" },
+      { value: "DBA", showFilterId: "1S8a0BUXl1IJbBtRxfipNt1SZl5GFLktW", menuId: "1Kiwei-9WFDSYaTNfEFjN_HKy1h4yLJgb", deskMenuId: "1XJGz6O539xTQWJ-n6mhoqqUtocf8VeKb", bannerId: "1wPXLYQbJ4kbpszi-2PaWqFR1VQuMVW0A", userIcon: "1EXsEz5m_yRJPD3nxEcME3RMFocZui7Po", deskUserIcon: "1EXsEz5m_yRJPD3nxEcME3RMFocZui7Po" },
+      { value: "Marketplace", showFilterId: "1vh_jVBmLh6goVh7ayhLT5Gufpt7lE4Nn", menuId: "1N7nF9QYRrNTjZlwPlN9OPRPGpP0W7FJc", deskMenuId: "1rlHe6KnTksrJWk7i28EEoWlTJsDaQfGX", bannerId: "1ucrUyA9e98MexzuPDRsz0-VsQGdNh9ku", userIcon: "12CIX_WZYv-kFixJMDOMKy4bfrdDw-yJ6", deskUserIcon: "12CIX_WZYv-kFixJMDOMKy4bfrdDw-yJ6" }
     ];
 
     const COURIER_OPTIONS = [
-      { value: "PostNord", menuId: "1w7_jiRBaYINhCGHvvjtPFZlXLDTdpvJu", deskMenuId: "1o7aisqbUVQGcNKhdSe_mwc6r88ELm-TJ", iconId: "1G4YUxNXvlqVw_vfQe4EyiNl62QmosFzz" },
-      { value: "DAO", menuId: "1y-NEC_5KOVNVQ347v37nB7mKGMLQnNF0", deskMenuId: "1eRuh2wDw7qfjsGDxe6DpIwGbogsiIVvK", iconId: "1JIEEn8bjB5kLJP4ZfJhCmLDSZ341AzSi" },
-      { value: "GLS", menuId: "1feqthGGiWeUmHolmP-m2SPLHLp8JptKw", deskMenuId: "1qKeip6n_D4SBTcjjFGam3B-ibOosaTBM", iconId: "1CguBQdyEVW0hXv3_9w2G6nwK-pw6514H" },
-      { value: "Instabox", menuId: "1CwuuF7VU3KFFbkvkjI59Yz1YuJN3RPs2", deskMenuId: "1-XWhZdxpYW1n-o52g13WTwM_GrMPxmwv", iconId: "1z3YU5c6uv3Ynhc4_C5PjR4H20zTNq3J_" },
-      { value: "Bring", menuId: "1LUZasOO0nE1_3BGEJsWmGjNO9BMWqEKk", deskMenuId: "1cEcQD_p8lvDLh-YpdEDCYHgxhlEY3Gie", iconId: "10SYM9Q_SS1oUwb9TXdcS8ppDqCO7_Swf" },
-      { value: "Pickup", menuId: "1im8Drr_3LtMBgmC8WvY57wvAt93JSYyH", deskMenuId: "1Q4CF5vUQxosrncTK5i3nHAdUbuLWuERa", iconId: "1Ser0nVUxztErRZ2IWUcOqeFLoGn4iUWW" }
+      { value: "PostNord", menuId: "1hYG4vYcBddbh-T5d7v_dcfT2hCse3V8p", deskMenuId: "1o7aisqbUVQGcNKhdSe_mwc6r88ELm-TJ", iconId: "1G4YUxNXvlqVw_vfQe4EyiNl62QmosFzz" },
+      { value: "DAO", menuId: "15jWTi-seuPdAJysOvPJz9GSPzkpGMnCq", deskMenuId: "1eRuh2wDw7qfjsGDxe6DpIwGbogsiIVvK", iconId: "1JIEEn8bjB5kLJP4ZfJhCmLDSZ341AzSi" },
+      { value: "GLS", menuId: "1O03aG7LmC6LxQukJpJbUDsPGviXbkzEj", deskMenuId: "1qKeip6n_D4SBTcjjFGam3B-ibOosaTBM", iconId: "1CguBQdyEVW0hXv3_9w2G6nwK-pw6514H" },
+      { value: "Instabox", menuId: "1rUDTvkch2pGWCCWhN7x55ek6FWwUDTB4", deskMenuId: "1-XWhZdxpYW1n-o52g13WTwM_GrMPxmwv", iconId: "1z3YU5c6uv3Ynhc4_C5PjR4H20zTNq3J_" },
+      { value: "Bring", menuId: "1ay0_cSGdqS55a2vYafTx5zFhZtU3qPh0", deskMenuId: "1cEcQD_p8lvDLh-YpdEDCYHgxhlEY3Gie", iconId: "10SYM9Q_SS1oUwb9TXdcS8ppDqCO7_Swf" },
+      { value: "Pickup", menuId: "1BALkH63EsGne7BRKyiz-W7BJrAu2QS4h", deskMenuId: "1Q4CF5vUQxosrncTK5i3nHAdUbuLWuERa", iconId: "1Ser0nVUxztErRZ2IWUcOqeFLoGn4iUWW" }
     ];
 
     const DESTINATION_OPTIONS = [
-      { value: "Danmark", menuId: "1pmIGY2mb1wG-TY9Lpw0PEjySI9S4Ow9q", deskMenuId: "1sFXUF47hm_KLh6Az8hT6fxalGI1eNdiX", iconId: "1lkKnSenl195PSrN1fFXnPNrLNmocGzta" },
-      { value: "Sverige", menuId: "1qVR8UpSWfbCXzZchDy25X3EZnkAaaDc-", deskMenuId: "1ppDowfnewjyrPxYlMJwfugDE42O3w08h", iconId: "1FEg_ak2D7ygZqljbc0JiIXgZb-s69bWv" },
-      { value: "Polen", menuId: "1jqPgTw5I12w_6VVjZ5gAeHG2igswsE06", deskMenuId: "179dRxZr44_hYj1al0pihaBCHuuHfNro0", iconId: "1oefKYu3l66TgRgtYKwkxk8QWBn2DIGw9" },
-      { value: "Finland", menuId: "1lDoMLwuKd0UjVx2-b8dQOZ29tLlEfugu", deskMenuId: "1BhfIhtSBjmaB5eMTtG63gzAs_1iMZopV", iconId: "1l4z-eBuyUMRAZfqLSb19UGjKCYWlRXSh" },
-      { value: "Tyskland", menuId: "1WgCD0IY9g7Dl7kyXhpVoR-MXJImGIj0B", deskMenuId: "1nGAIJaU35wGHUY9XF8kvo2QBr_iohEYS", iconId: "1MkXXRB1YgUBiD-NNo09AV_m57kMliW5o" }
+      { value: "Danmark", menuId: "1HerQs7-E1Gb7znP-jO2MXanobkWt9W2G", deskMenuId: "1sFXUF47hm_KLh6Az8hT6fxalGI1eNdiX", iconId: "1lkKnSenl195PSrN1fFXnPNrLNmocGzta" },
+      { value: "Sverige", menuId: "1UYgmo7UosTn8YO_n0zGCbr-dnJ90xoXR", deskMenuId: "1ppDowfnewjyrPxYlMJwfugDE42O3w08h", iconId: "1FEg_ak2D7ygZqljbc0JiIXgZb-s69bWv" },
+      { value: "Polen", menuId: "1FZJPDeWAbhQhOGXTXvXoiFlLOS-Zf5CJ", deskMenuId: "179dRxZr44_hYj1al0pihaBCHuuHfNro0", iconId: "1oefKYu3l66TgRgtYKwkxk8QWBn2DIGw9" },
+      { value: "Finland", menuId: "1VrriaotC5D15LQuNyE9Rjrwd9EyQT0YW", deskMenuId: "1BhfIhtSBjmaB5eMTtG63gzAs_1iMZopV", iconId: "1l4z-eBuyUMRAZfqLSb19UGjKCYWlRXSh" },
+      { value: "Tyskland", menuId: "1lEvGy6JxJc_YsxPXmur6M4fbtMBSnuyc", deskMenuId: "1nGAIJaU35wGHUY9XF8kvo2QBr_iohEYS", iconId: "1MkXXRB1YgUBiD-NNo09AV_m57kMliW5o" }
     ];
 
     /* Betalingsstatus: Paid -> On the way -> Received */
     const PAYMENT_OPTIONS = [
-      { value: "Paid", menuId: "15xRDML4scoyllm7Dk9F2zrhPTu_tL77L", deskMenuId: "1IjLTFuQvKrv6e491zceMzzwwOSeomOgS", iconId: "1f9EJTRfw_CcSm-ZTfTTtCv5H5K77AvcE" },
-      { value: "On the way", menuId: "14lKTkWnas51MSA5JZFA9Q3FAIbjV0zNn", deskMenuId: "1H6rOCCBPNk3239WAsFAni2sOAy1PdqoK", iconId: "1gYC2SngohOS68brPc9A9puMynlTkycYG" },
-      { value: "Received", menuId: "15xRDML4scoyllm7Dk9F2zrhPTu_tL77L", deskMenuId: "18sfsWyn47cfPTUKk_XFzHybxtLQO7Z6L", iconId: "1rSUNc0ixB8PwudkUJjFbpSjYJYEu6X6A" }
+      { value: "Paid", menuId: "10HC57gMQ9nc_aeZf6aDLI5ZlMfjQ7dTJ", deskMenuId: "1IjLTFuQvKrv6e491zceMzzwwOSeomOgS", iconId: "1f9EJTRfw_CcSm-ZTfTTtCv5H5K77AvcE" },
+      { value: "On the way", menuId: "1ySTabqSXdpfTYYvtT-xzAK4i2b1hFW8-", deskMenuId: "1H6rOCCBPNk3239WAsFAni2sOAy1PdqoK", iconId: "1gYC2SngohOS68brPc9A9puMynlTkycYG" },
+      { value: "Received", menuId: "10kguwGqg12mJqkynqTcSjEANmweYvIAa", deskMenuId: "18sfsWyn47cfPTUKk_XFzHybxtLQO7Z6L", iconId: "1rSUNc0ixB8PwudkUJjFbpSjYJYEu6X6A" }
     ];
 
     /* Ordrestatus til item card billede på sold.html (desktop [65x39] & mobil) */
@@ -1459,12 +1850,12 @@
 
     /* Ordrestatus i modal */
     const STATUS_OPTIONS = [
-      { value: "Needs packaging", menuId: "18Es6PEnSoW-YqSNIl9qtlL61U91J36ap", deskMenuId: "10NoM0TWot7B8lyBZbIJLubiXBR7ceF7x", iconId: "1Y4CyvmZlfcmOPcTM5Qj_33NSdWfXbknR" },
-      { value: "Ready to ship", menuId: "18Es6PEnSoW-YqSNIl9qtlL61U91J36ap", deskMenuId: "1MdJhiiqq0lIkPrnT3s1kbQaMAiFkfPxh", iconId: "1EBmB-FRHzZ7cVNXVeXanBUPRV6n96qH7" },
-      { value: "Shipped", menuId: "1t60273LIw-XbSvPOS9-QuMP1SzKx1K-7", deskMenuId: "1LqQ3hoBDVqgCt53HoqinRqR-sKZ2WnKS", iconId: "1RYmDA6ocn5b8PHSyVJ-x4QrnStlCsWST" },
-      { value: "Ready for pickup", menuId: "1Poq2KYUAFEHn6ozch6xUe96Z7tu8a4rw", deskMenuId: "10wI8YEPka0F_JPZUtmukZPljNo08M-EL", iconId: "1VzXK6OFHyWx1ZQXUi20YRAsY4PqGQ41I" },
-      { value: "Delivered", menuId: "1DfI5EK8sDP-xGTSF7MAhh6ReuguJTN08", deskMenuId: "15-fVE8pf7lS5GbHA4ITSFSpg-gX8uG-x", iconId: "1uvN3oM4dI5Ej-Jn-zE3A3d6vOfKlzuP2" },
-      { value: "Complete", menuId: "1efz1vxjK9xD-il50kRsRQR1ZzoLA_UrT", deskMenuId: "1WlG5Zja2wKr4knJ-z2R14KXAzoWyjgT4", iconId: "1_7eGWjSIAHADKlFhnlXt9mW4JPRPNKcg" }
+      { value: "Needs packaging", menuId: "1bks47rDdj6oR9eZ1Dva-D29XA7jhWHbB", deskMenuId: "10NoM0TWot7B8lyBZbIJLubiXBR7ceF7x", iconId: "1Y4CyvmZlfcmOPcTM5Qj_33NSdWfXbknR" },
+      { value: "Ready to ship", menuId: "12AF2ylewicHXrZWUGdIG5KbJadeM9UJD", deskMenuId: "1MdJhiiqq0lIkPrnT3s1kbQaMAiFkfPxh", iconId: "1EBmB-FRHzZ7cVNXVeXanBUPRV6n96qH7" },
+      { value: "Shipped", menuId: "1H2xkouZNKqJAN_6KWX7dRef5hVh1zhSx", deskMenuId: "1LqQ3hoBDVqgCt53HoqinRqR-sKZ2WnKS", iconId: "1RYmDA6ocn5b8PHSyVJ-x4QrnStlCsWST" },
+      { value: "Ready for pickup", menuId: "1bBuD1rUL6tYfFuFWnrK4ApxAgQ9EHvdd", deskMenuId: "10wI8YEPka0F_JPZUtmukZPljNo08M-EL", iconId: "1VzXK6OFHyWx1ZQXUi20YRAsY4PqGQ41I" },
+      { value: "Delivered", menuId: "1n0UnrW9X07MbCi6GuFrphjKXPccCy_lp", deskMenuId: "15-fVE8pf7lS5GbHA4ITSFSpg-gX8uG-x", iconId: "1uvN3oM4dI5Ej-Jn-zE3A3d6vOfKlzuP2" },
+      { value: "Complete", menuId: "1XjhbiwIQN273-oA7dIu3k1n9l1m-GOZv", deskMenuId: "1WlG5Zja2wKr4knJ-z2R14KXAzoWyjgT4", iconId: "1_7eGWjSIAHADKlFhnlXt9mW4JPRPNKcg" }
     ];
 
     let allSoldItems = [];
@@ -1474,6 +1865,14 @@
     let editModalState = { platform: "", destination: "", courier: "", payment: "", status: "" };
     let editPendingDocs = { packaging: "", label: "", receipt: "" };
     let editClearedDocs = { packaging: false, label: false, receipt: false };
+
+    function getRawPayment(item) {
+      return item && (item.payment !== undefined && item.payment !== "" ? item.payment : item.payment_status);
+    }
+
+    function getRawStatus(item) {
+      return item && (item.status !== undefined && item.status !== "" ? item.status : item.order_status);
+    }
 
     function isMobileView() {
       return window.innerWidth <= 768;
@@ -1724,11 +2123,10 @@
         const platObj = PLATFORM_OPTIONS.find(p => p.value.toLowerCase() === String(item.platform || '').trim().toLowerCase());
         const courierObj = COURIER_OPTIONS.find(c => c.value.toLowerCase() === String(item.courier || '').trim().toLowerCase());
         const destObj = DESTINATION_OPTIONS.find(d => d.value.toLowerCase() === String(item.destination || '').trim().toLowerCase());
-        const normPay = normalizePaymentValue(item.payment_status);
-        const payObj = PAYMENT_OPTIONS.find(p => p.value.toLowerCase() === normPay.toLowerCase()) || PAYMENT_OPTIONS[2];
-        const normStat = normalizeStatusValue(item.order_status);
-        const statObj = STATUS_OPTIONS.find(s => s.value.toLowerCase() === normStat.toLowerCase()) || STATUS_OPTIONS[5];
-        const cardStatObj = SOLD_CARD_STATUS_OPTIONS.find(s => s.value.toLowerCase() === normStat.toLowerCase()) || SOLD_CARD_STATUS_OPTIONS[5];
+        const normPay = normalizePaymentValue(getRawPayment(item));
+        const payObj = PAYMENT_OPTIONS.find(p => p.value.toLowerCase() === normPay.toLowerCase()) || PAYMENT_OPTIONS[0];
+        const normStat = normalizeStatusValue(getRawStatus(item));
+        const cardStatObj = SOLD_CARD_STATUS_OPTIONS.find(s => s.value.toLowerCase() === normStat.toLowerCase()) || SOLD_CARD_STATUS_OPTIONS[0];
         const cardStatIconId = mobile ? (cardStatObj.mobIconId || cardStatObj.iconId) : cardStatObj.iconId;
         const origRevIdx = reversed.indexOf(item);
         const userIconId = platObj ? platObj.userIcon : DEFAULT_USER_ICON_ID;
@@ -1842,18 +2240,28 @@
       if (isBundle) {
         prevBtn.classList.remove('hidden');
         nextBtn.classList.remove('hidden');
+        prevBtn.classList.toggle('disabled', currentBundleIndex === 0);
+        nextBtn.classList.toggle('disabled', currentBundleIndex === currentBundleItems.length - 1);
+
         deskPrevBtn.classList.remove('hidden');
         deskNextBtn.classList.remove('hidden');
         deskPrevBtn.classList.toggle('disabled', currentBundleIndex === 0);
         deskNextBtn.classList.toggle('disabled', currentBundleIndex === currentBundleItems.length - 1);
+
         document.getElementById('bundleSyncNotice').innerText = "Ordre-data synkroniseres på hele bundle.";
         document.getElementById('deskBundleSyncNotice').innerText = "Ordre-data synkroniseres på hele bundle.";
       } else {
         prevBtn.classList.add('hidden');
         nextBtn.classList.add('hidden');
+        prevBtn.classList.remove('disabled');
+        nextBtn.classList.remove('disabled');
+
         deskPrevBtn.classList.add('hidden');
         deskNextBtn.classList.add('hidden');
-        document.getElementById('bundleSyncNotice').innerText = "";
+        deskPrevBtn.classList.remove('disabled');
+        deskNextBtn.classList.remove('disabled');
+
+        document.getElementById('bundleSyncNotice').innerText = "Varernes salgspris angives individuelt.";
         document.getElementById('deskBundleSyncNotice').innerText = "Varernes salgspris angives individuelt.";
       }
 
@@ -1890,8 +2298,8 @@
 
       updateModalOrderTotal();
 
-      const normPay = normalizePaymentValue(item.payment_status);
-      const normStat = normalizeStatusValue(item.order_status);
+      const normPay = normalizePaymentValue(getRawPayment(item));
+      const normStat = normalizeStatusValue(getRawStatus(item));
 
       renderMenuDropdown('dd_platform', 'platform', PLATFORM_OPTIONS, item.platform || "");
       renderMenuDropdown('dd_destination', 'destination', DESTINATION_OPTIONS, item.destination || "");
@@ -1910,6 +2318,7 @@
         const key = type + '_id';
         const imgEl = document.getElementById('docImg_' + type);
         const txtEl = document.getElementById('docTxt_' + type);
+        const mobDelBtn = document.getElementById('mobDelDoc_' + type);
         const deskImgEl = document.getElementById('deskDocImg_' + type);
         const deskTxtEl = document.getElementById('deskDocTxt_' + type);
         const deskDelBtn = document.getElementById('deskDelDoc_' + type);
@@ -1922,6 +2331,7 @@
           imgEl.src = src;
           imgEl.style.display = 'block';
           txtEl.style.display = 'none';
+          if (mobDelBtn) mobDelBtn.style.display = 'flex';
 
           deskImgEl.src = src;
           deskImgEl.style.display = 'block';
@@ -1931,6 +2341,7 @@
           imgEl.src = '';
           imgEl.style.display = 'none';
           txtEl.style.display = 'block';
+          if (mobDelBtn) mobDelBtn.style.display = 'none';
 
           deskImgEl.src = '';
           deskImgEl.style.display = 'none';
@@ -1965,11 +2376,15 @@
         if (iconEl) iconEl.src = gImg(selObj && selObj.userIcon ? selObj.userIcon : DEFAULT_USER_ICON_ID);
       }
 
+      const hasDefaultImg = (key === 'platform' || key === 'destination' || key === 'courier');
+
       container.innerHTML = `
         <div class="menu-dd-btn" onclick="toggleMenuDropdown(event, '${containerId}')">
           ${selObj
             ? `<img class="menu-img" src="${gImg(selObj.menuId)}" alt="${selObj.value}">`
-            : `<span class="empty-menu-label">Vælg...</span>`
+            : (hasDefaultImg
+                ? `<img class="menu-img" src="${gImg(MOB_MENU_DEFAULT_ID)}" alt="Ikke angivet">`
+                : `<span class="empty-menu-label">Vælg...</span>`)
           }
           <img class="menu-toggle-icon" src="${gImg(OPEN_MENU_ID)}" alt="Åbn menu">
         </div>
@@ -1979,7 +2394,12 @@
               <img class="menu-img" src="${gImg(opt.menuId)}" alt="${opt.value}">
             </div>
           `).join('')}
-          <div class="menu-dd-opt empty-opt" onclick="selectMenuDropdown('${containerId}', '${key}', '')">Ikke angivet</div>
+          ${hasDefaultImg
+            ? `<div class="menu-dd-opt" onclick="selectMenuDropdown('${containerId}', '${key}', '')">
+                 <img class="menu-img" src="${gImg(MOB_MENU_DEFAULT_ID)}" alt="Ikke angivet">
+               </div>`
+            : `<div class="menu-dd-opt empty-opt" onclick="selectMenuDropdown('${containerId}', '${key}', '')">Ikke angivet</div>`
+          }
         </div>
       `;
     }
@@ -2082,6 +2502,8 @@
         document.getElementById('docImg_' + type).src = dataUrl;
         document.getElementById('docImg_' + type).style.display = 'block';
         document.getElementById('docTxt_' + type).style.display = 'none';
+        const mobDelBtn = document.getElementById('mobDelDoc_' + type);
+        if (mobDelBtn) mobDelBtn.style.display = 'flex';
         document.getElementById('deskDocImg_' + type).src = dataUrl;
         document.getElementById('deskDocImg_' + type).style.display = 'block';
         document.getElementById('deskDocTxt_' + type).style.display = 'none';
@@ -2095,6 +2517,8 @@
           document.getElementById('docImg_' + type).src = reader.result;
           document.getElementById('docImg_' + type).style.display = 'block';
           document.getElementById('docTxt_' + type).style.display = 'none';
+          const mobDelBtn = document.getElementById('mobDelDoc_' + type);
+          if (mobDelBtn) mobDelBtn.style.display = 'flex';
           document.getElementById('deskDocImg_' + type).src = reader.result;
           document.getElementById('deskDocImg_' + type).style.display = 'block';
           document.getElementById('deskDocTxt_' + type).style.display = 'none';
@@ -2113,6 +2537,8 @@
       document.getElementById('docImg_' + type).src = "";
       document.getElementById('docImg_' + type).style.display = "none";
       document.getElementById('docTxt_' + type).style.display = "block";
+      const mobDelBtn = document.getElementById('mobDelDoc_' + type);
+      if (mobDelBtn) mobDelBtn.style.display = "none";
 
       document.getElementById('deskDocImg_' + type).src = "";
       document.getElementById('deskDocImg_' + type).style.display = "none";
@@ -2174,8 +2600,8 @@
         destination: editModalState.destination || "",
         courier: editModalState.courier || "",
         tracking: document.getElementById('soldEditTracking').value,
-        payment_status: editModalState.payment || "",
-        order_status: editModalState.status || ""
+        payment: editModalState.payment || "",
+        status: editModalState.status || ""
       };
 
       const docUploads = {};
@@ -2186,8 +2612,9 @@
 
       const itemsUpdates = currentBundleItems.map(it => ({
         rowIndex: it._rowIndex,
-        price: formatDanishPrice(it.price),
-        ...sharedData
+        sold_id: it.sold_id,
+        active_id: it.active_id,
+        price: formatDanishPrice(it.price)
       }));
 
       try {
@@ -2196,6 +2623,7 @@
           body: JSON.stringify({
             action: "updateSoldOrder",
             order_id: currentBundleItems[0].order_id,
+            shared: sharedData,
             items: itemsUpdates,
             docUploads: docUploads
           })
