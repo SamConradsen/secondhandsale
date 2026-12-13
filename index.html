@@ -12,8 +12,8 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: #111 var(--bg-image) no-repeat center center fixed;
-      background-size: cover; color: #eee; padding: 20px;
-      padding-top: 85px;
+      background-size: cover; color: #eee; padding: 0 20px 20px 20px;
+      padding-top: 64px;
     }
 
     header {
@@ -83,7 +83,7 @@
     .mobile-icon-btn svg { width: 16px; height: 16px; stroke: #fff; }
 
     .grid {
-      display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; margin-top: 15px;
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; margin-top: 0;
     }
     @media (max-width: 1450px) { .grid { grid-template-columns: repeat(6, 1fr); } }
     @media (max-width: 1250px) { .grid { grid-template-columns: repeat(5, 1fr); } }
@@ -91,7 +91,7 @@
     @media (max-width: 650px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 8px; } }
 
     @media (max-width: 768px) {
-      body { padding: 10px; padding-top: 55px; }
+      body { padding: 0 10px 16px 10px; padding-top: 56px; }
       header { padding: 6px 10px; height: 50px; }
       .desktop-title { display: none; }
       .mobile-title { display: block; font-size: 12px; font-weight: 700; color: #fff; line-height: 1.1; }
@@ -314,7 +314,7 @@
        MOBIL-SPECIFIKT LAYOUT FOR 'MARKER SOM SOLGT' MODAL
        ======================================================== */
     @media (max-width: 768px) {
-      body { padding: 0; padding-top: 50px; }
+      body { padding: 0 10px 16px 10px; padding-top: 56px; }
       #saleModal { padding: 0; }
       #saleModal .modal-card {
         width: 389px !important; height: 690px !important; 
@@ -1130,7 +1130,13 @@
         <div class="selected-card">
           <button type="button" class="selected-remove" onclick="toggleSelectSaleItem('${item.active_id}')">&times;</button>
           <img src="${item.image_id ? gImg(item.image_id) : ''}" alt="">
-          <input type="text" value="${item.price}" onchange="updateSaleItemPrice('${item.active_id}', this.value)">
+          <input
+            type="text"
+            value="${item.price}"
+            onfocus="handlePriceFocus(this)"
+            onblur="handlePriceBlur('${item.active_id}', this)"
+            onchange="updateSaleItemPrice('${item.active_id}', this.value)"
+          >
         </div>
       `).join('');
 
@@ -1142,6 +1148,26 @@
       });
       document.getElementById('saleOrderTotalText').innerText = `${total.toFixed(2).replace(".", ",")} kr.`;
       setTimeout(updateCarouselButtons, 50);
+    }
+
+    function handlePriceFocus(input) {
+      const val = input.value.trim();
+      if (val === "0,00 kr." || val === "0,00" || val === "0") {
+        input.value = "";
+      }
+    }
+
+    function handlePriceBlur(id, input) {
+      const raw = input.value.trim();
+      if (!raw) {
+        const item = selectedSaleItems.get(String(id));
+        if (item) {
+          item.price = "0,00 kr.";
+          renderSelectedStrip();
+        }
+        return;
+      }
+      updateSaleItemPrice(id, raw);
     }
 
     function updateCarouselButtons() {
