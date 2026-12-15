@@ -1682,7 +1682,7 @@
         const matchesSub = selectedSubs.length === 0 || selectedSubs.includes(item.subcategory);
         let matchesQuery = true;
         if (q) {
-          const searchable = `${item.title} ${item.brand} ${item.size} ${item.weight || ''} ${item.category} ${item.subcategory} #${item.active_id}`.toLowerCase();
+          const searchable = `${item.title} ${item.brand} ${item.size} ${item.weight || ''} ${item.subcategory} #${item.active_id}`.toLowerCase();
           matchesQuery = searchable.includes(q);
         }
         return matchesCat && matchesSub && matchesQuery;
