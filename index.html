@@ -7,7 +7,7 @@
   <style>
     :root {
       --bg-image: url('https://lh3.googleusercontent.com/d/1OCMi6ercH1tisFW6oVOidKwVX1rNS_Hn');
-    } 
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -108,7 +108,7 @@
     }
     .image-container { position: relative; width: 100%; aspect-ratio: 3 / 4; background: #000; overflow: hidden; }
     .image-container > img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(80%); cursor: zoom-in; }
-    
+
     .card-btn {
       position: absolute; top: 2px; width: 25px; height: 25px; border: none;
       display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; z-index: 10; background: transparent;
@@ -117,13 +117,36 @@
     .btn-edit { left: 2px; }
     .btn-sell { right: 2px; }
 
+    /* Vægt-boks i nederste højre hjørne af item card-billedet:
+       70% opaque #00086A, 40% opaque #FFFFFF tekst, AvantGarde Bk BT (book), font-size 11px,
+       3px større end teksten i alle retninger (3px padding rundt om tekstboks), 0px margin højre/bund */
+    .card-weight-badge {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      margin: 0;
+      padding: 3px;
+      background: rgba(0, 8, 106, 0.70);
+      color: rgba(255, 255, 255, 0.40);
+      font-family: "AvantGarde Bk BT", "AvantGarde LT Book", "Avant Garde", sans-serif;
+      font-weight: 400;
+      font-size: 11px;
+      line-height: 1;
+      z-index: 10;
+      pointer-events: none;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     .info-box {
       background: #ffffff; color: #222; padding: 10px; font-size: 11px;
       display: flex; flex-direction: column; gap: 6px; flex-grow: 1; justify-content: space-between;
     }
     .info-title { font-weight: 700; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .info-meta { color: #666; font-size: 10px; display: flex; justify-content: space-between; }
-    
+
     .platform-grid {
       display: grid; grid-template-columns: repeat(6, 1fr); gap: 0;
       margin-top: 4px; width: 100%; background: #fff;
@@ -145,30 +168,409 @@
       align-items: center; justify-content: center; padding: 10px; overflow-y: auto;
     }
     .modal.show { display: flex; }
-    
+
     /* ========================================================
-       DESKTOP "MARKER SOLGT" MODAL (Præcise mål efter mockup, 17px padding hele vejen rundt)
+       TILFØJ NY VARE & REDIGER VARE MODALS (552 x 413 px, 23px padding -> 506px indholdsbredde)
+       Alle elementer (undtagen Annuller & Gem vare) har 1px solid border;
+       størrelserne i specifikationen er indeni denne border (content-box).
+       ======================================================== */
+    .item-modal-card {
+      box-sizing: content-box;
+      background: #fff;
+      color: #222;
+      width: 506px;
+      padding: 23px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.8);
+      display: flex;
+      flex-direction: column;
+      margin: auto;
+      border-radius: 0;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .item-modal-title {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      color: #111;
+      line-height: 1.15;
+      margin: 0 0 13px 0;
+      padding: 0;
+      width: 506px;
+    }
+    .item-modal-form {
+      width: 506px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top-sektion: Billede (125x165 indeni 1px border) + Kategori (200x165 indeni 1px border) + Underkategori (163x165 indeni 1px border) */
+    .item-top-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      width: 506px;
+      margin-bottom: 10px;
+    }
+
+    .item-img-box {
+      box-sizing: content-box;
+      position: relative;
+      width: 125px;
+      height: 165px;
+      border: 1px solid #b5b5b5;
+      background: #f5f5f5;
+      flex-shrink: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .item-img-box img.preview-photo {
+      width: 125px;
+      height: 165px;
+      object-fit: cover;
+      display: block;
+    }
+    .item-img-placeholder {
+      font-size: 11px;
+      color: #555;
+      text-align: center;
+      padding: 6px;
+      user-select: none;
+    }
+    .item-img-remove {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 16px;
+      height: 16px;
+      background: rgba(17, 17, 17, 0.85);
+      color: #ff4d4d;
+      border: none;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 5;
+      padding: 0;
+    }
+    .item-img-box.has-image .item-img-remove {
+      display: flex;
+    }
+
+    .item-cat-col {
+      box-sizing: content-box;
+      width: 200px;
+      height: 165px;
+      border: 1px solid #b5b5b5;
+      background: #fff;
+      overflow-y: auto;
+      flex-shrink: 0;
+    }
+    .item-sub-col {
+      box-sizing: content-box;
+      width: 163px;
+      height: 165px;
+      border: 1px solid #b5b5b5;
+      background: #fff;
+      overflow-y: auto;
+      flex-shrink: 0;
+    }
+    .picker-row-cat {
+      font-size: 10.5px;
+      padding: 3px 6px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #222;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .picker-row-cat:hover { background: #f1f5f9; }
+    .picker-row-cat.active { font-weight: 700; color: #0062FF; background: #eff6ff; }
+    .picker-row-cat .cnt { color: #999; font-size: 9.5px; margin-left: 3px; }
+    .picker-row-cat .arr { color: #888; font-size: 10px; }
+
+    .picker-row-sub {
+      font-size: 10.5px;
+      padding: 4px 6px;
+      cursor: pointer;
+      color: #444;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .picker-row-sub:hover { background: #f1f5f9; }
+    .picker-row-sub.active { background: #0062FF; color: #fff; font-weight: 600; }
+    .picker-row-sub.active .cnt { color: #dbeafe; }
+    .picker-row-sub .cnt { color: #999; font-size: 9.5px; margin-left: 3px; }
+
+    /* Mellem-række: Titel (285x37), Mærke (134x37), Størrelse (69x37) indeni 1px border */
+    .item-meta-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      width: 506px;
+      margin-bottom: 10px;
+    }
+    .item-field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+    .item-field-group label {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #222;
+      line-height: 1.1;
+    }
+    .item-border-input {
+      box-sizing: content-box;
+      height: 37px;
+      border: 1px solid #b5b5b5;
+      background: #fff;
+      color: #111;
+      font-size: 12px;
+      padding: 0 8px;
+      outline: none;
+      font-family: inherit;
+    }
+    .item-border-input:focus { border-color: #0062FF; }
+    .item-border-input::placeholder { color: #a3a3a3; }
+
+    .input-title-box { width: 269px; } /* 269 + 8 + 8 = 285px indvendig bredde */
+    .input-brand-box { width: 118px; } /* 118 + 8 + 8 = 134px indvendig bredde */
+    .input-size-box  { width: 53px; }  /* 53 + 8 + 8 = 69px indvendig bredde */
+
+    /* Nederste data-række: 6 platform-knapper (50x50 indeni 1px border = 52x52, 6px mellemrum mellem borders)
+       + Vægt-felt (144x37 indeni 1px border = 146x37) */
+    .item-bottom-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      width: 506px;
+      margin-bottom: 18px;
+    }
+    .item-platforms-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .item-plat-btn {
+      box-sizing: content-box;
+      width: 50px;
+      height: 50px;
+      border: 1px solid #b5b5b5;
+      padding: 0;
+      background: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      opacity: 0.30;
+      transition: opacity 0.15s, border-color 0.15s;
+    }
+    .item-plat-btn.active {
+      opacity: 1;
+      border-color: #666;
+    }
+    .item-plat-btn img {
+      width: 50px;
+      height: 50px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .item-weight-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      width: 146px;
+      flex-shrink: 0;
+    }
+    .item-weight-group label {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #222;
+      line-height: 1.1;
+    }
+    .weight-input-wrap {
+      box-sizing: content-box;
+      position: relative;
+      width: 128px; /* 128 + 9 + 9 = 144px indvendig bredde */
+      height: 37px;
+      padding: 0 9px;
+      border: 1px solid #b5b5b5;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      cursor: text;
+    }
+    .weight-input-wrap:focus-within { border-color: #0062FF; }
+    .weight-raw-input {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: transparent;
+      color: #111;
+      font-size: 12px;
+      outline: none;
+      font-family: inherit;
+    }
+    .weight-raw-input::placeholder { color: #a3a3a3; }
+    .weight-formatted-display {
+      width: 100%;
+      font-size: 12px;
+      color: #111;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      user-select: none;
+    }
+    .weight-formatted-display strong {
+      font-weight: 700;
+    }
+
+    /* Footer-knapper (uden border, 90x26px) */
+    .item-modal-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 506px;
+    }
+    .item-btn-cancel {
+      width: 90px;
+      height: 26px;
+      background: #e5e5e5;
+      color: #111;
+      border: none;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .item-btn-save {
+      width: 90px;
+      height: 26px;
+      background: #0062FF;
+      color: #fff;
+      border: none;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Midlertidig mobil-kompatibel tilpasning for "Tilføj ny vare" og "Rediger vare" */
+    @media (max-width: 768px) {
+      .item-modal-card {
+        box-sizing: border-box;
+        width: 100% !important;
+        max-width: 390px !important;
+        padding: 16px !important;
+      }
+      .item-modal-title,
+      .item-modal-form,
+      .item-top-row,
+      .item-meta-row,
+      .item-bottom-row,
+      .item-modal-actions {
+        width: 100% !important;
+      }
+      .item-top-row {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .item-img-box {
+        width: 100px;
+        height: 132px;
+      }
+      .item-img-box img.preview-photo {
+        width: 100px;
+        height: 132px;
+      }
+      .item-cat-col,
+      .item-sub-col {
+        flex: 1;
+        min-width: 115px;
+        width: auto;
+        height: 132px;
+      }
+      .item-meta-row {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .item-field-group { flex: 1 1 100%; }
+      .item-field-group.brand-grp { flex: 1 1 55%; }
+      .item-field-group.size-grp { flex: 1 1 35%; }
+      .item-border-input {
+        box-sizing: border-box;
+        width: 100% !important;
+        height: 36px;
+      }
+      .item-bottom-row {
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .item-platforms-row {
+        gap: 5px;
+        flex-wrap: wrap;
+      }
+      .item-plat-btn {
+        width: 42px;
+        height: 42px;
+      }
+      .item-plat-btn img {
+        width: 42px;
+        height: 42px;
+      }
+      .item-weight-group {
+        width: 100%;
+      }
+      .weight-input-wrap {
+        box-sizing: border-box;
+        width: 100% !important;
+        height: 36px;
+      }
+    }
+
+    /* ========================================================
+       DESKTOP "MARKER SOLGT" MODAL (Uændret)
        ======================================================== */
     .modal-card {
       background: #fff; color: #222; padding: 17px;
-      width: 620px !important; height: 565px !important; 
-      min-width: 620px !important; min-height: 565px !important; 
+      width: 620px !important; height: 565px !important;
+      min-width: 620px !important; min-height: 565px !important;
       max-width: 620px !important; max-height: 565px !important;
       box-shadow: 0 12px 35px rgba(0,0,0,0.8);
       display: flex; flex-direction: column; margin: auto;
       border-radius: 0; position: relative; overflow: hidden;
       flex-shrink: 0;
     }
-    .modal-title { 
+    .modal-title {
       font-family: "AvantGarde LT Book", "Avant Garde", sans-serif;
-      font-weight: bold; 
-      font-size: 20px !important; /* Fastlåst, ren og skarp titelstørrelse uden overflow/scaling */
+      font-weight: bold;
+      font-size: 20px !important;
       color: #111;
-      margin-bottom: 8px; 
-      line-height: 1.1 !important; 
-      border: none; 
+      margin-bottom: 8px;
+      line-height: 1.1 !important;
+      border: none;
       padding: 0;
-      width: 100%; 
+      width: 100%;
       flex-shrink: 0;
     }
     #saleForm {
@@ -180,7 +582,6 @@
       min-height: 0;
     }
 
-    /* Kategori-grid */
     .bundle-picker-box {
       display: grid; grid-template-columns: 185px 150px 241px; gap: 5px;
       background: transparent; border: none; padding: 0; margin: 0 auto;
@@ -204,8 +605,7 @@
     .modal-item-row.selected { border-color: #0062FF; background: #eff6ff; }
     .modal-item-left { display: flex; align-items: center; gap: 6px; font-size: 10.5px; overflow: hidden; flex: 1; }
     .modal-item-left img { width: 28px; height: 36px; object-fit: cover; background: #000; flex-shrink: 0; }
-    
-    /* Midter-sektion med præcis 10px afstand til kategori-grid */
+
     .mid-section-row {
       display: flex; justify-content: center; align-items: center; gap: 8px;
       width: 100%; height: 115px; flex-shrink: 0; margin: 10px 0 0 0;
@@ -219,8 +619,7 @@
     }
     .carousel-arrow.disabled { opacity: 0.25; pointer-events: none; }
     .carousel-arrow img { width: 100%; height: 100%; object-fit: contain; }
-    
-    /* Desktop: plads til seks fulde varekort uden sidelæns scrolling */
+
     .selected-strip {
       display: flex; gap: 5px; overflow-x: auto; padding: 4px; background: #fff; border: 1px solid #ccc;
       width: 395px; height: 115px; align-items: center; scrollbar-width: none;
@@ -247,7 +646,7 @@
     }
     .form-group-custom { display: flex; flex-direction: column; gap: 2px; width: 100%; }
     .form-group-custom label { font-size: 11px; font-weight: 600; color: #333; line-height: 1.1; }
-    
+
     .date-box-wrap { position: relative; width: 105px; height: 32px; display: flex; align-items: center; border: 1px solid #CCCCCC; background: #fff; }
     .date-box-wrap input { width: 100%; height: 100%; border: none; background: transparent; padding: 0 4px 0 28px; font-size: 10.5px; outline: none; }
     .calendar-icon-btn {
@@ -264,7 +663,6 @@
       font-weight: bold; font-size: 11px; color: #111;
     }
 
-    /* Formular-sektion med præcist 25px mellemrum mellem rækkerne og inputfelter låst på 193x28px */
     .form-grid-section {
       display: flex; flex-direction: column; gap: 25px; width: 378px; margin: 0 auto; flex-shrink: 0;
     }
@@ -299,7 +697,6 @@
       height: 28px; width: 193px; padding: 4px 8px; border: 1px solid #ccc; font-size: 11px; background: #fff; outline: none;
     }
 
-    /* Footer */
     .modal-footer-row {
       display: flex; justify-content: space-between; align-items: center; width: 100%; height: 22px; flex-shrink: 0; margin: 0;
     }
@@ -310,16 +707,12 @@
     .footer-btn-right { background: #0062FF; color: #fff; }
     .footer-help-text { font-size: 11px; color: #444; text-align: center; flex: 1; }
 
-    /* ========================================================
-       MOBIL-SPECIFIKT LAYOUT FOR 'MARKER SOM SOLGT' MODAL
-       ======================================================== */
     @media (max-width: 768px) {
-      body { padding: 0 10px 16px 10px; padding-top: 56px; }
       #saleModal { padding: 0; }
       #saleModal .modal-card {
-        width: 389px !important; height: 690px !important; 
-        min-width: 389px !important; min-height: 690px !important; 
-        max-width: 100vw !important; max-height: 100vh !important; 
+        width: 389px !important; height: 690px !important;
+        min-width: 389px !important; min-height: 690px !important;
+        max-width: 100vw !important; max-height: 100vh !important;
         padding: 17px; border-radius: 0;
       }
       #saleModal .modal-title { font-size: 20px; margin-bottom: 10px; width: 100%; }
@@ -330,7 +723,7 @@
       #saleModal #colCategories { width: 220px; height: 135px; border: 1px solid #333; padding: 2px; background: #fff; }
       #saleModal #colSubcategories { width: 119px; height: 135px; border: 1px solid #333; padding: 2px; background: #fff; }
       #saleModal #colItems { width: 100%; height: 128px; margin-top: 10px; border: 1px solid #333; padding: 2px; background: #fff; }
-      
+
       #saleModal .mid-section-row { width: 100%; margin: 10px 0 30px 0; gap: 0; justify-content: space-between; }
       #saleModal .carousel-outer-wrap { width: 230px; height: 115px; }
       #saleModal .selected-strip { width: 190px; height: 115px; gap: 5px; }
@@ -385,7 +778,7 @@
       <button class="nav-btn btn-upload" onclick="openUploadModal()">+ Upload</button>
       <a class="nav-btn" href="sold.html">Solgte &rarr;</a>
       <a class="nav-btn" href="purchased.html">Købte &rarr;</a>
-      
+
       <div class="mobile-action-icons">
         <button class="mobile-icon-btn" onclick="toggleMobileSearch(event)" title="Søg">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
@@ -408,56 +801,102 @@
 
   <div class="grid" id="itemsContainer">Indlæser aktive varer...</div>
 
-  <!-- UPLOAD MODAL -->
+  <!-- TILFØJ NY VARE MODAL -->
   <div class="modal" id="uploadModal" onclick="if(event.target === this) closeModal('uploadModal')">
-    <div class="modal-card" style="height: auto !important; width: 600px !important; min-width:600px !important; max-width:600px !important;">
-      <div class="modal-title" style="font-size: 16px; width: 100%;">Upload ny vare</div>
-      <form id="uploadForm" onsubmit="handleUploadSubmit(event)" style="width:100%;">
-        <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:15px;">
-          <div style="display:flex; gap:10px;">
-            <div class="form-group-custom" style="flex:1;"><label>Titel:</label><input type="text" id="upTitle" required placeholder="Varens titel" style="height:28px; padding:4px 8px; border:1px solid #ccc;"></div>
-            <div class="form-group-custom" style="flex:1;"><label>Mærke:</label><input type="text" id="upBrand" placeholder="Mærke" style="height:28px; padding:4px 8px; border:1px solid #ccc;"></div>
+    <div class="item-modal-card">
+      <div class="item-modal-title">Tilføj ny vare</div>
+      <form id="uploadForm" class="item-modal-form" onsubmit="handleUploadSubmit(event)">
+        <div class="item-top-row">
+          <div class="item-img-box" id="upImgBox" onclick="triggerItemImageFile('upImage')">
+            <button type="button" class="item-img-remove" title="Fjern billede" onclick="clearItemModalImage(event, 'up')">&times;</button>
+            <img id="upImgPreview" class="preview-photo" src="" alt="" style="display:none;">
+            <span id="upImgPlaceholder" class="item-img-placeholder">Intet billede</span>
+            <input type="file" id="upImage" accept="image/*" style="display:none;" onchange="handleItemImageChange('up', this)">
           </div>
-          <div style="display:flex; gap:10px;">
-            <div class="form-group-custom" style="flex:1;"><label>Kategori:</label><select id="upCategory" onchange="populateSubcategories('upCategory', 'upSubcategory')" required style="height:28px; padding:4px 8px; border:1px solid #ccc; background:#fff;"></select></div>
-            <div class="form-group-custom" style="flex:1;"><label>Underkategori:</label><select id="upSubcategory" required style="height:28px; padding:4px 8px; border:1px solid #ccc; background:#fff;"></select></div>
+          <div class="item-cat-col" id="upPickerCats"></div>
+          <div class="item-sub-col" id="upPickerSubs"></div>
+        </div>
+
+        <div class="item-meta-row">
+          <div class="item-field-group">
+            <label for="upTitle">Titel:</label>
+            <input type="text" id="upTitle" class="item-border-input input-title-box" required placeholder="Varens titel">
           </div>
-          <div style="display:flex; gap:10px;">
-            <div class="form-group-custom" style="flex:1;"><label>Størrelse:</label><input type="text" id="upSize" placeholder="Str." style="height:28px; padding:4px 8px; border:1px solid #ccc;"></div>
-            <div class="form-group-custom" style="flex:1;"><label>Billede:</label><input type="file" id="upImage" accept="image/*" style="padding:3px;"></div>
+          <div class="item-field-group brand-grp">
+            <label for="upBrand">Mærke:</label>
+            <input type="text" id="upBrand" class="item-border-input input-brand-box" placeholder="Varemærke">
+          </div>
+          <div class="item-field-group size-grp">
+            <label for="upSize">Størrelse:</label>
+            <input type="text" id="upSize" class="item-border-input input-size-box" placeholder="Str.">
           </div>
         </div>
-        <div style="display:flex; justify-content:flex-end; gap:10px;">
-          <button type="button" class="nav-btn" style="background:#ddd;" onclick="closeModal('uploadModal')">Annuller</button>
-          <button type="submit" id="uploadSubmitBtn" class="nav-btn btn-upload">Gem vare</button>
+
+        <div class="item-bottom-row">
+          <div class="item-platforms-row" id="upPlatformsRow"></div>
+          <div class="item-weight-group">
+            <label for="upWeightInput">Vægt:</label>
+            <div class="weight-input-wrap" id="upWeightWrap" onclick="focusWeightField('up')">
+              <input type="text" id="upWeightInput" class="weight-raw-input" placeholder="0.000g" onblur="formatWeightField('up')" onkeydown="if(event.key==='Enter'){event.preventDefault();formatWeightField('up');}">
+              <div id="upWeightDisplay" class="weight-formatted-display" style="display:none;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="item-modal-actions">
+          <button type="button" class="item-btn-cancel" onclick="closeModal('uploadModal')">Annuller</button>
+          <button type="submit" id="uploadSubmitBtn" class="item-btn-save">Gem vare</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- EDIT ACTIVE MODAL -->
+  <!-- REDIGER VARE MODAL -->
   <div class="modal" id="editActiveModal" onclick="if(event.target === this) closeModal('editActiveModal')">
-    <div class="modal-card" style="height: auto !important; width: 600px !important; min-width:600px !important; max-width:600px !important;">
-      <div class="modal-title" style="font-size: 16px; width: 100%;">Rediger aktiv vare</div>
-      <form id="editActiveForm" onsubmit="handleEditActiveSubmit(event)" style="width:100%;">
+    <div class="item-modal-card">
+      <div class="item-modal-title">Rediger vare</div>
+      <form id="editActiveForm" class="item-modal-form" onsubmit="handleEditActiveSubmit(event)">
         <input type="hidden" id="editActiveId">
-        <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:15px;">
-          <div style="display:flex; gap:10px;">
-            <div class="form-group-custom" style="flex:1;"><label>Titel:</label><input type="text" id="editActTitle" required style="height:28px; padding:4px 8px; border:1px solid #ccc;"></div>
-            <div class="form-group-custom" style="flex:1;"><label>Mærke:</label><input type="text" id="editActBrand" style="height:28px; padding:4px 8px; border:1px solid #ccc;"></div>
+        <div class="item-top-row">
+          <div class="item-img-box" id="editActImgBox" onclick="triggerItemImageFile('editActImage')">
+            <button type="button" class="item-img-remove" title="Fjern billede" onclick="clearItemModalImage(event, 'editAct')">&times;</button>
+            <img id="editActImgPreview" class="preview-photo" src="" alt="" style="display:none;">
+            <span id="editActImgPlaceholder" class="item-img-placeholder">Intet billede</span>
+            <input type="file" id="editActImage" accept="image/*" style="display:none;" onchange="handleItemImageChange('editAct', this)">
           </div>
-          <div style="display:flex; gap:10px;">
-            <div class="form-group-custom" style="flex:1;"><label>Kategori:</label><select id="editActCategory" onchange="populateSubcategories('editActCategory', 'editActSubcategory')" required style="height:28px; padding:4px 8px; border:1px solid #ccc; background:#fff;"></select></div>
-            <div class="form-group-custom" style="flex:1;"><label>Underkategori:</label><select id="editActSubcategory" required style="height:28px; padding:4px 8px; border:1px solid #ccc; background:#fff;"></select></div>
+          <div class="item-cat-col" id="editActPickerCats"></div>
+          <div class="item-sub-col" id="editActPickerSubs"></div>
+        </div>
+
+        <div class="item-meta-row">
+          <div class="item-field-group">
+            <label for="editActTitle">Titel:</label>
+            <input type="text" id="editActTitle" class="item-border-input input-title-box" required placeholder="Varens titel">
           </div>
-          <div style="display:flex; gap:10px;">
-            <div class="form-group-custom" style="flex:1;"><label>Størrelse:</label><input type="text" id="editActSize" style="height:28px; padding:4px 8px; border:1px solid #ccc;"></div>
-            <div class="form-group-custom" style="flex:1;"><label>Nyt billede:</label><input type="file" id="editActImage" accept="image/*" style="padding:3px;"></div>
+          <div class="item-field-group brand-grp">
+            <label for="editActBrand">Mærke:</label>
+            <input type="text" id="editActBrand" class="item-border-input input-brand-box" placeholder="Varemærke">
+          </div>
+          <div class="item-field-group size-grp">
+            <label for="editActSize">Størrelse:</label>
+            <input type="text" id="editActSize" class="item-border-input input-size-box" placeholder="Str.">
           </div>
         </div>
-        <div style="display:flex; justify-content:flex-end; gap:10px;">
-          <button type="button" class="nav-btn" style="background:#ddd;" onclick="closeModal('editActiveModal')">Annuller</button>
-          <button type="submit" id="editActSubmitBtn" class="nav-btn btn-upload">Gem ændringer</button>
+
+        <div class="item-bottom-row">
+          <div class="item-platforms-row" id="editActPlatformsRow"></div>
+          <div class="item-weight-group">
+            <label for="editActWeightInput">Vægt:</label>
+            <div class="weight-input-wrap" id="editActWeightWrap" onclick="focusWeightField('editAct')">
+              <input type="text" id="editActWeightInput" class="weight-raw-input" placeholder="0g" onblur="formatWeightField('editAct')" onkeydown="if(event.key==='Enter'){event.preventDefault();formatWeightField('editAct');}">
+              <div id="editActWeightDisplay" class="weight-formatted-display" style="display:none;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="item-modal-actions">
+          <button type="button" class="item-btn-cancel" onclick="closeModal('editActiveModal')">Annuller</button>
+          <button type="submit" id="editActSubmitBtn" class="item-btn-save">Gem vare</button>
         </div>
       </form>
     </div>
@@ -468,7 +907,7 @@
     <div class="modal-card">
       <div class="modal-title">Marker solgt</div>
       <form id="saleForm" onsubmit="handleSaleSubmit(event)">
-        
+
         <div class="bundle-picker-box">
           <div class="modal-col" id="colCategories"></div>
           <div class="modal-col" id="colSubcategories"></div>
@@ -674,6 +1113,180 @@
       return [];
     }
 
+    // State for "Tilføj ny vare" and "Rediger vare" modals
+    const itemModalState = {
+      up: {
+        cat: categoriesData[0].name,
+        sub: categoriesData[0].subs[0],
+        platforms: { vinted_up: false, tradera_up: false, tise_up: false, bought_up: false, dba_up: false, facebook_up: false },
+        imageBase64: "",
+        imageCleared: false
+      },
+      editAct: {
+        cat: categoriesData[0].name,
+        sub: "",
+        platforms: { vinted_up: false, tradera_up: false, tise_up: false, bought_up: false, dba_up: false, facebook_up: false },
+        imageBase64: "",
+        imageCleared: false
+      }
+    };
+
+    function normalizeWeightString(rawVal) {
+      const s = String(rawVal || "").trim();
+      if (!s) return "";
+      const cleaned = s.replace(/\s*g\s*$/i, "").trim();
+      if (!cleaned) return "";
+      return `${cleaned}g`;
+    }
+
+    function setWeightFieldValue(prefix, rawVal) {
+      const inputEl = document.getElementById(`${prefix}WeightInput`);
+      const dispEl = document.getElementById(`${prefix}WeightDisplay`);
+      const formatted = normalizeWeightString(rawVal);
+
+      if (!formatted) {
+        inputEl.value = "";
+        inputEl.style.display = "block";
+        dispEl.style.display = "none";
+        dispEl.innerHTML = "";
+        return;
+      }
+
+      inputEl.value = formatted;
+      const numPart = formatted.slice(0, -1);
+      dispEl.innerHTML = `${escapeHtml(numPart)}<strong>g</strong>`;
+      inputEl.style.display = "none";
+      dispEl.style.display = "block";
+    }
+
+    function focusWeightField(prefix) {
+      const inputEl = document.getElementById(`${prefix}WeightInput`);
+      const dispEl = document.getElementById(`${prefix}WeightDisplay`);
+      dispEl.style.display = "none";
+      inputEl.style.display = "block";
+      inputEl.focus();
+    }
+
+    function formatWeightField(prefix) {
+      const inputEl = document.getElementById(`${prefix}WeightInput`);
+      const formatted = normalizeWeightString(inputEl.value);
+      setWeightFieldValue(prefix, formatted);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderItemModalPicker(prefix) {
+      const st = itemModalState[prefix];
+      const catEl = document.getElementById(`${prefix}PickerCats`);
+      const subEl = document.getElementById(`${prefix}PickerSubs`);
+
+      catEl.innerHTML = categoriesData.map(cat => {
+        const isAct = String(st.cat || '').toLowerCase() === cat.name.toLowerCase();
+        const cnt = activeItems.filter(i => String(i.category || '').trim().toLowerCase() === cat.name.toLowerCase()).length;
+        return `
+          <div class="picker-row-cat ${isAct ? 'active' : ''}" onclick="selectItemModalCat('${prefix}', '${cat.name.replace(/'/g, "\\'")}')">
+            <span>${escapeHtml(cat.name)} <span class="cnt">(${cnt})</span></span>
+            <span class="arr">&rsaquo;</span>
+          </div>
+        `;
+      }).join('');
+
+      const activeCatObj = categoriesData.find(c => c.name.toLowerCase() === String(st.cat || '').toLowerCase()) || categoriesData[0];
+      subEl.innerHTML = activeCatObj.subs.map(sub => {
+        const isActSub = String(st.sub || '').toLowerCase() === sub.toLowerCase();
+        const cnt = activeItems.filter(i =>
+          String(i.category || '').trim().toLowerCase() === activeCatObj.name.toLowerCase() &&
+          String(i.subcategory || '').trim().toLowerCase() === sub.toLowerCase()
+        ).length;
+        return `
+          <div class="picker-row-sub ${isActSub ? 'active' : ''}" onclick="selectItemModalSub('${prefix}', '${sub.replace(/'/g, "\\'")}')">
+            ${escapeHtml(sub)} <span class="cnt">(${cnt})</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectItemModalCat(prefix, catName) {
+      const st = itemModalState[prefix];
+      st.cat = catName;
+      const catObj = categoriesData.find(c => c.name === catName);
+      st.sub = (catObj && catObj.subs && catObj.subs.length > 0) ? catObj.subs[0] : "";
+      renderItemModalPicker(prefix);
+    }
+
+    function selectItemModalSub(prefix, subName) {
+      itemModalState[prefix].sub = subName;
+      renderItemModalPicker(prefix);
+    }
+
+    function renderItemModalPlatforms(prefix) {
+      const st = itemModalState[prefix];
+      const rowEl = document.getElementById(`${prefix}PlatformsRow`);
+      rowEl.innerHTML = platformMeta.map(p => {
+        const isActive = Boolean(st.platforms[p.key]);
+        return `
+          <button type="button" class="item-plat-btn ${isActive ? 'active' : ''}" title="${p.name}" onclick="toggleItemModalPlatform('${prefix}', '${p.key}')">
+            <img src="https://lh3.googleusercontent.com/d/${p.id}" alt="${p.name}">
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleItemModalPlatform(prefix, key) {
+      const st = itemModalState[prefix];
+      st.platforms[key] = !st.platforms[key];
+      renderItemModalPlatforms(prefix);
+    }
+
+    function setItemModalImageView(prefix, imgUrl, hasImg) {
+      const box = document.getElementById(`${prefix}ImgBox`);
+      const prev = document.getElementById(`${prefix}ImgPreview`);
+      const ph = document.getElementById(`${prefix}ImgPlaceholder`);
+
+      if (hasImg && imgUrl) {
+        prev.src = imgUrl;
+        prev.style.display = "block";
+        ph.style.display = "none";
+        box.classList.add("has-image");
+      } else {
+        prev.src = "";
+        prev.style.display = "none";
+        ph.style.display = "block";
+        box.classList.remove("has-image");
+      }
+    }
+
+    function triggerItemImageFile(inputId) {
+      const inp = document.getElementById(inputId);
+      if (inp) inp.click();
+    }
+
+    function clearItemModalImage(e, prefix) {
+      e.stopPropagation();
+      const st = itemModalState[prefix];
+      const fileInp = document.getElementById(prefix === 'up' ? 'upImage' : 'editActImage');
+      if (fileInp) fileInp.value = "";
+      st.imageBase64 = "";
+      st.imageCleared = true;
+      setItemModalImageView(prefix, "", false);
+    }
+
+    async function handleItemImageChange(prefix, inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      const st = itemModalState[prefix];
+      if (!file) return;
+      const b64 = await fileToBase64(file);
+      st.imageBase64 = b64;
+      st.imageCleared = false;
+      setItemModalImageView(prefix, b64, true);
+    }
+
     let selectedSaleItems = new Map();
     let saleModalState = { platform: "", destination: "", courier: "" };
     let selectedModalCat = "";
@@ -698,7 +1311,7 @@
       e.stopPropagation();
       const catPanel = document.getElementById('categoryDropdownPanel');
       if (catPanel) catPanel.classList.remove('show');
-      
+
       const drop = document.getElementById('mobileSearchDropdown');
       drop.classList.toggle('show');
       if (drop.classList.contains('show')) {
@@ -760,49 +1373,55 @@
       });
     }
 
-    function populateCategories(catSelectId, subSelectId) {
-      const catSel = document.getElementById(catSelectId);
-      catSel.innerHTML = categoriesData.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
-      populateSubcategories(catSelectId, subSelectId);
-    }
-
-    function populateSubcategories(catSelectId, subSelectId) {
-      const catVal = document.getElementById(catSelectId).value;
-      const catObj = categoriesData.find(c => c.name === catVal) || categoriesData[0];
-      const subSel = document.getElementById(subSelectId);
-      subSel.innerHTML = catObj.subs.map(s => `<option value="${s}">${s}</option>`).join('');
-    }
-
     function openUploadModal() {
-      populateCategories('upCategory', 'upSubcategory');
       document.getElementById('uploadForm').reset();
-      populateSubcategories('upCategory', 'upSubcategory');
+      itemModalState.up = {
+        cat: categoriesData[0].name,
+        sub: categoriesData[0].subs[0],
+        platforms: { vinted_up: false, tradera_up: false, tise_up: false, bought_up: false, dba_up: false, facebook_up: false },
+        imageBase64: "",
+        imageCleared: false
+      };
+      setItemModalImageView('up', "", false);
+      setWeightFieldValue('up', "");
+      renderItemModalPicker('up');
+      renderItemModalPlatforms('up');
       document.getElementById('uploadModal').classList.add('show');
     }
 
     async function handleUploadSubmit(e) {
       e.preventDefault();
+      formatWeightField('up');
       const btn = document.getElementById('uploadSubmitBtn');
       btn.disabled = true;
-      btn.innerText = 'Uploader...';
+      btn.innerText = 'Gemmer...';
 
-      const imageBase64 = await fileToBase64(document.getElementById('upImage').files[0]);
+      const st = itemModalState.up;
+      const weightVal = normalizeWeightString(document.getElementById('upWeightInput').value);
+
       const payload = {
         action: 'uploadActive',
         form: {
           title: document.getElementById('upTitle').value,
           brand: document.getElementById('upBrand').value,
-          category: document.getElementById('upCategory').value,
-          subcategory: document.getElementById('upSubcategory').value,
-          size: document.getElementById('upSize').value
+          category: st.cat,
+          subcategory: st.sub,
+          size: document.getElementById('upSize').value,
+          weight: weightVal,
+          vinted_up: Boolean(st.platforms.vinted_up),
+          tradera_up: Boolean(st.platforms.tradera_up),
+          tise_up: Boolean(st.platforms.tise_up),
+          bought_up: Boolean(st.platforms.bought_up),
+          dba_up: Boolean(st.platforms.dba_up),
+          facebook_up: Boolean(st.platforms.facebook_up)
         },
-        image: imageBase64
+        image: st.imageBase64 || ""
       };
 
       try {
         await fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify(payload) });
         closeModal('uploadModal');
-        loadItems();
+        await loadItems();
       } catch (err) {
         alert("Fejl ved upload: " + err.message);
       } finally {
@@ -814,49 +1433,80 @@
     function openEditActiveModal(id) {
       const item = activeItems.find(i => String(i.active_id) === String(id));
       if (!item) return;
+
+      document.getElementById('editActiveForm').reset();
       document.getElementById('editActiveId').value = item.active_id;
       document.getElementById('editActTitle').value = item.title || '';
       document.getElementById('editActBrand').value = item.brand || '';
       document.getElementById('editActSize').value = item.size || '';
-      populateCategories('editActCategory', 'editActSubcategory');
-      if (item.category) {
-        document.getElementById('editActCategory').value = item.category;
-        populateSubcategories('editActCategory', 'editActSubcategory');
-      }
-      if (item.subcategory) document.getElementById('editActSubcategory').value = item.subcategory;
-      document.getElementById('editActImage').value = '';
+
+      const catName = item.category || categoriesData[0].name;
+      const catObj = categoriesData.find(c => c.name.toLowerCase() === String(catName).toLowerCase()) || categoriesData[0];
+      const subName = item.subcategory || "";
+
+      itemModalState.editAct = {
+        cat: catObj.name,
+        sub: subName,
+        platforms: {
+          vinted_up: Boolean(item.vinted_up === true || String(item.vinted_up).toUpperCase() === "TRUE"),
+          tradera_up: Boolean(item.tradera_up === true || String(item.tradera_up).toUpperCase() === "TRUE"),
+          tise_up: Boolean(item.tise_up === true || String(item.tise_up).toUpperCase() === "TRUE"),
+          bought_up: Boolean(item.bought_up === true || String(item.bought_up).toUpperCase() === "TRUE"),
+          dba_up: Boolean(item.dba_up === true || String(item.dba_up).toUpperCase() === "TRUE"),
+          facebook_up: Boolean(item.facebook_up === true || String(item.facebook_up).toUpperCase() === "TRUE")
+        },
+        imageBase64: "",
+        imageCleared: false
+      };
+
+      const existingImgUrl = item.image_id ? gImg(item.image_id) : "";
+      setItemModalImageView('editAct', existingImgUrl, Boolean(existingImgUrl));
+      setWeightFieldValue('editAct', item.weight || "");
+      renderItemModalPicker('editAct');
+      renderItemModalPlatforms('editAct');
       document.getElementById('editActiveModal').classList.add('show');
     }
 
     async function handleEditActiveSubmit(e) {
       e.preventDefault();
+      formatWeightField('editAct');
       const btn = document.getElementById('editActSubmitBtn');
       btn.disabled = true;
       btn.innerText = 'Gemmer...';
 
-      const imageBase64 = await fileToBase64(document.getElementById('editActImage').files[0]);
+      const st = itemModalState.editAct;
+      const weightVal = normalizeWeightString(document.getElementById('editActWeightInput').value);
+
       const payload = {
         action: 'updateActiveItem',
         active_id: document.getElementById('editActiveId').value,
         form: {
           title: document.getElementById('editActTitle').value,
           brand: document.getElementById('editActBrand').value,
-          category: document.getElementById('editActCategory').value,
-          subcategory: document.getElementById('editActSubcategory').value,
-          size: document.getElementById('editActSize').value
+          category: st.cat,
+          subcategory: st.sub,
+          size: document.getElementById('editActSize').value,
+          weight: weightVal,
+          vinted_up: Boolean(st.platforms.vinted_up),
+          tradera_up: Boolean(st.platforms.tradera_up),
+          tise_up: Boolean(st.platforms.tise_up),
+          bought_up: Boolean(st.platforms.bought_up),
+          dba_up: Boolean(st.platforms.dba_up),
+          facebook_up: Boolean(st.platforms.facebook_up)
         },
-        image: imageBase64
+        image: st.imageBase64 || "",
+        clearImage: Boolean(st.imageCleared && !st.imageBase64)
       };
 
       try {
         await fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify(payload) });
         closeModal('editActiveModal');
-        loadItems();
+        await loadItems();
       } catch (err) {
         alert("Fejl ved opdatering: " + err.message);
       } finally {
         btn.disabled = false;
-        btn.innerText = 'Gem ændringer';
+        btn.innerText = 'Gem vare';
       }
     }
 
@@ -966,7 +1616,7 @@
         const matchesSub = selectedSubs.length === 0 || selectedSubs.includes(item.subcategory);
         let matchesQuery = true;
         if (q) {
-          const searchable = `${item.title} ${item.brand} ${item.size} ${item.category} ${item.subcategory} #${item.active_id}`.toLowerCase();
+          const searchable = `${item.title} ${item.brand} ${item.size} ${item.weight || ''} ${item.category} ${item.subcategory} #${item.active_id}`.toLowerCase();
           matchesQuery = searchable.includes(q);
         }
         return matchesCat && matchesSub && matchesQuery;
@@ -982,6 +1632,7 @@
       }
       container.innerHTML = items.map(item => {
         const imgSource = item.image_id ? gImg(item.image_id) : '';
+        const weightText = normalizeWeightString(item.weight);
         return `
           <div class="item-card">
             <div class="image-container">
@@ -991,14 +1642,15 @@
               <button class="card-btn btn-sell" title="Marker som solgt" onclick="openSaleModalFor(${item.active_id})">
                 <img src="${gImg(SOLD_ICON_ID)}" alt="Solgt">
               </button>
-              ${imgSource ? `<img src="${imgSource}" alt="${item.title}" onclick="openLightbox('${imgSource}')">` : '<div style="color:#777; text-align:center; padding-top:100px;">Mangler</div>'}
+              ${imgSource ? `<img src="${imgSource}" alt="${escapeHtml(item.title)}" onclick="openLightbox('${imgSource}')">` : '<div style="color:#777; text-align:center; padding-top:100px;">Mangler</div>'}
+              ${weightText ? `<div class="card-weight-badge">${escapeHtml(weightText)}</div>` : ''}
             </div>
             <div class="info-box">
               <div>
-                <div class="info-title">${item.title}</div>
+                <div class="info-title">${escapeHtml(item.title)}</div>
                 <div class="info-meta">
-                  <span>${item.brand || ''}</span>
-                  <span>Str. ${item.size || '-'}</span>
+                  <span>${escapeHtml(item.brand || '')}</span>
+                  <span>Str. ${escapeHtml(item.size || '-')}</span>
                   <span>#${item.active_id}</span>
                 </div>
               </div>
@@ -1176,7 +1828,7 @@
       const prevBtn = document.getElementById('carouselPrevBtn');
       const nextBtn = document.getElementById('carouselNextBtn');
       const hasOverflow = strip.scrollWidth > strip.clientWidth + 2;
-      
+
       if (prevBtn) {
         if (strip.scrollLeft > 2 && hasOverflow) prevBtn.classList.remove('disabled');
         else prevBtn.classList.add('disabled');
