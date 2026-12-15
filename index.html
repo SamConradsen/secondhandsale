@@ -240,16 +240,16 @@
       padding: 6px;
       user-select: none;
     }
-    .item-img-remove {
+.item-img-remove {
       position: absolute;
-      top: 0;
-      right: 0;
-      width: 16px;
-      height: 16px;
-      background: rgba(17, 17, 17, 0.85);
+      top: 2px;
+      right: 2px;
+      width: 18px;
+      height: 18px;
+      background: transparent;
       color: #ff4d4d;
       border: none;
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 700;
       line-height: 1;
       display: none;
@@ -258,6 +258,7 @@
       cursor: pointer;
       z-index: 5;
       padding: 0;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.85));
     }
     .item-img-box.has-image .item-img-remove {
       display: flex;
@@ -1421,7 +1422,7 @@
       try {
         await fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify(payload) });
         closeModal('uploadModal');
-        await loadItems();
+        await loadItems(true);
       } catch (err) {
         alert("Fejl ved upload: " + err.message);
       } finally {
@@ -1474,34 +1475,48 @@
       btn.disabled = true;
       btn.innerText = 'Gemmer...';
 
+      const itemId = document.getElementById('editActiveId').value;
       const st = itemModalState.editAct;
       const weightVal = normalizeWeightString(document.getElementById('editActWeightInput').value);
 
+      const formValues = {
+        title: document.getElementById('editActTitle').value,
+        brand: document.getElementById('editActBrand').value,
+        category: st.cat,
+        subcategory: st.sub,
+        size: document.getElementById('editActSize').value,
+        weight: weightVal,
+        vinted_up: Boolean(st.platforms.vinted_up),
+        tradera_up: Boolean(st.platforms.tradera_up),
+        tise_up: Boolean(st.platforms.tise_up),
+        bought_up: Boolean(st.platforms.bought_up),
+        dba_up: Boolean(st.platforms.dba_up),
+        facebook_up: Boolean(st.platforms.facebook_up)
+      };
+
       const payload = {
         action: 'updateActiveItem',
-        active_id: document.getElementById('editActiveId').value,
-        form: {
-          title: document.getElementById('editActTitle').value,
-          brand: document.getElementById('editActBrand').value,
-          category: st.cat,
-          subcategory: st.sub,
-          size: document.getElementById('editActSize').value,
-          weight: weightVal,
-          vinted_up: Boolean(st.platforms.vinted_up),
-          tradera_up: Boolean(st.platforms.tradera_up),
-          tise_up: Boolean(st.platforms.tise_up),
-          bought_up: Boolean(st.platforms.bought_up),
-          dba_up: Boolean(st.platforms.dba_up),
-          facebook_up: Boolean(st.platforms.facebook_up)
-        },
+        active_id: itemId,
+        form: formValues,
         image: st.imageBase64 || "",
         clearImage: Boolean(st.imageCleared && !st.imageBase64)
       };
 
       try {
         await fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify(payload) });
+
+        // Opdater lokal vare med det samme, så ændringer som vægt er synlige med det samme
+        const localIdx = activeItems.findIndex(i => String(i.active_id) === String(itemId));
+        if (localIdx !== -1) {
+          activeItems[localIdx] = {
+            ...activeItems[localIdx],
+            ...formValues,
+            ...(st.imageCleared && !st.imageBase64 ? { image_id: "" } : {})
+          };
+        }
+
         closeModal('editActiveModal');
-        await loadItems();
+        await loadItems(true);
       } catch (err) {
         alert("Fejl ved opdatering: " + err.message);
       } finally {
@@ -1536,13 +1551,64 @@
       if (parts.length === 3) document.getElementById(inputId).value = `${parts[2]}/${parts[1]}/${parts[0]}`;
     }
 
-    async function loadItems() {
+    async function loadItems(preserveFilter = false) {
+      const prevCats = preserveFilter
+        ? Array.from(document.querySelectorAll('.cat-cb:checked')).map(cb => cb.value)
+        : [];
+      const prevSubs = preserveFilter
+        ? Array.from(document.querySelectorAll('.sub-cb:checked')).map(cb => ({
+            category: cb.dataset.category,
+            value: cb.value
+          }))
+        : [];
+      const prevOpenPanels = preserveFilter
+        ? Array.from(document.querySelectorAll('.sub-panel.show')).map(p => p.id)
+        : [];
+      const prevSearch = preserveFilter ? document.getElementById('searchInput').value : '';
+
       try {
         const res = await fetch(SCRIPT_URL + "?action=active", { redirect: "follow" });
         const text = await res.text();
         activeItems = sortItemsByCategoryOrder(JSON.parse(text));
         buildCategoryMenu();
-        renderGrid(activeItems);
+
+        if (preserveFilter) {
+          document.getElementById('searchInput').value = prevSearch;
+          const mobileSearch = document.getElementById('mobileSearchInput');
+          if (mobileSearch) mobileSearch.value = prevSearch;
+
+          document.querySelectorAll('.cat-cb').forEach(cb => {
+            if (prevCats.includes(cb.value)) cb.checked = true;
+          });
+
+          const panelsToOpen = new Set(prevOpenPanels);
+          document.querySelectorAll('.sub-cb').forEach(cb => {
+            const match = prevSubs.some(
+              s => s.category === cb.dataset.category && s.value === cb.value
+            );
+            if (match) {
+              cb.checked = true;
+              const subPanel = cb.closest('.sub-panel');
+              if (subPanel && subPanel.id) {
+                panelsToOpen.add(subPanel.id);
+              }
+            }
+          });
+
+          panelsToOpen.forEach(panelId => {
+            const subPanel = document.getElementById(panelId);
+            if (subPanel) {
+              subPanel.classList.add('show');
+              const idx = panelId.replace('subPanel_', '');
+              const arrow = document.getElementById(`arrow_${idx}`);
+              if (arrow) arrow.innerText = '▲';
+            }
+          });
+
+          filterGrid();
+        } else {
+          renderGrid(activeItems);
+        }
       } catch (err) {
         document.getElementById('itemsContainer').innerHTML = '<p>Fejl ved indlæsning af varer.</p>';
       }
@@ -1950,7 +2016,7 @@
       btn.disabled = false;
       btn.innerText = 'Gem ordre';
       closeModal('saleModal');
-      loadItems();
+      await loadItems(true);
     }
 
     function fileToBase64(file) {
