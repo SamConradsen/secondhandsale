@@ -288,18 +288,19 @@
       align-items: flex-end;
     }
     .card-status-badge img {
-      width: 65px;
-      height: 39px;
+      width: 70%;
+      height: auto;
       margin-left: 0px;
       margin-bottom: 0px;
       object-fit: contain;
       display: block;
       filter: drop-shadow(0 1px 2px rgba(0,0,0,0.65));
     }
+
     @media (max-width: 768px) {
       .card-status-badge img {
-        width: 49px;
-        height: 27px;
+        width: 70%;
+        height: auto;
         margin-left: 0px;
         margin-bottom: 0px;
       }
@@ -2062,20 +2063,28 @@
 
     /* [65x39] ikoner til desktop item card status-badge */
     const PURCHASE_STATUS_OPTIONS = [
-      { value: "Purchased", iconId: "1hCQKC6yd2z0ipMh8PBbuNd706xra7Gvy" },
-      { value: "Shipped", iconId: "1RYmDA6ocn5b8PHSyVJ-x4QrnStlCsWST" },
-      { value: "Readyforpickup", iconId: "1VzXK6OFHyWx1ZQXUi20YRAsY4PqGQ41I" },
-      { value: "Received", iconId: "1uvN3oM4dI5Ej-Jn-zE3A3d6vOfKlzuP2" },
-      { value: "Complete", iconId: "1_7eGWjSIAHADKlFhnlXt9mW4JPRPNKcg" }
+      { value: "Purchased", iconId: "1550cKuumPKufi-ZBaAJ5Hhkc-YyY3lqg" },
+      { value: "Shipped", iconId: "11n2EXKS5bUnvN6NpdCfCZyJ38DZ9JgA5" },
+      { value: "Readyforpickup", iconId: "1_ym4ZqkFj_pYBw2In8CKEzXEzKJGSgEk" },
+      { value: "Received", iconId: "11wEsDBdZ6B9dngDx0kaeYvu9hbM1Rphm" },
+      { value: "Complete", iconId: "1UKUY7WnQRQhIE_i9aBIrPKeBZDeG-Mxt" },
+      { value: "Returned", iconId: "1RFUWPaPXq2UpERYgekSHueRsC6kwHzxN" },
+      { value: "Suspended", iconId: "1ubibZ8FM_mg6-Q6TZDtgHay18GdxVDzB" },
+      { value: "Cancelled", iconId: "1yxklKP44I0R31-zVEyZsWG6hNFPJ1FB_" },
+      { value: "Parcel lost", iconId: "19Ksi5NB3eV-mL1SR9eylPa8YnTyzz2lv" }
     ];
 
     /* [49x27] ikoner til mobil item card status-badge */
     const MOB_CARD_STATUS_OPTIONS = [
-      { value: "Purchased", iconId: "1EQHN6suplcipKVbYPOrydDZcwmb3zw3F" },
-      { value: "Shipped", iconId: "1GSr5tgGmY2NQ_TfTkQC5O_YmG5WSOBbH" },
-      { value: "Readyforpickup", iconId: "1Y6m0PsNoDGsPS5Ox8wV7MJwCW5vlvwGf" },
-      { value: "Received", iconId: "1jhD6w6XKdYV-RJIZZV-PZwBNldvvB4hh" },
-      { value: "Complete", iconId: "1Q5ixz7ZxhgieQde5esh8ltiGAiLRxV-f" }
+      { value: "Purchased", iconId: "1550cKuumPKufi-ZBaAJ5Hhkc-YyY3lqg" },
+      { value: "Shipped", iconId: "11n2EXKS5bUnvN6NpdCfCZyJ38DZ9JgA5" },
+      { value: "Readyforpickup", iconId: "1_ym4ZqkFj_pYBw2In8CKEzXEzKJGSgEk" },
+      { value: "Received", iconId: "11wEsDBdZ6B9dngDx0kaeYvu9hbM1Rphm" },
+      { value: "Complete", iconId: "1UKUY7WnQRQhIE_i9aBIrPKeBZDeG-Mxt" },
+      { value: "Returned", iconId: "1RFUWPaPXq2UpERYgekSHueRsC6kwHzxN" },
+      { value: "Suspended", iconId: "1ubibZ8FM_mg6-Q6TZDtgHay18GdxVDzB" },
+      { value: "Cancelled", iconId: "1yxklKP44I0R31-zVEyZsWG6hNFPJ1FB_" },
+      { value: "Parcel lost", iconId: "19Ksi5NB3eV-mL1SR9eylPa8YnTyzz2lv" }
     ];
 
     /* [285x37] menu-faner til Desktop Ordrestatus dropdown */
@@ -2084,7 +2093,11 @@
       { value: "Shipped", iconId: "1LqQ3hoBDVqgCt53HoqinRqR-sKZ2WnKS" },
       { value: "Readyforpickup", iconId: "10wI8YEPka0F_JPZUtmukZPljNo08M-EL" },
       { value: "Received", iconId: "1m0bw3j9CU9oyYx4ameJJc34uWXC31wnr" },
-      { value: "Complete", iconId: "1WlG5Zja2wKr4knJ-z2R14KXAzoWyjgT4" }
+      { value: "Complete", iconId: "1WlG5Zja2wKr4knJ-z2R14KXAzoWyjgT4" },
+      { value: "Returned", iconId: "1hv8mTjiZbV054n7D__dIIwXxLFjwcAeF" },
+      { value: "Suspended", iconId: "1KkNm3rEo4HHD35mlhyw5XvdYe2QOs4d5" },
+      { value: "Cancelled", iconId: "1Rai2t8S4vunUR0ovqp0kGOOpVFg5CmZw" },
+      { value: "Parcel lost", iconId: "1SDS_rHhfnDUiWwZ6E8yyxy3gqV_512m1" }
     ];
 
     /* [185x26] menu-faner til Mobil Ordrestatus dropdown */
@@ -2093,7 +2106,11 @@
       { value: "Shipped", iconId: "1H2xkouZNKqJAN_6KWX7dRef5hVh1zhSx" },
       { value: "Readyforpickup", iconId: "1bBuD1rUL6tYfFuFWnrK4ApxAgQ9EHvdd" },
       { value: "Received", iconId: "1MqmxjRz7fPHEpvhi10R0EDOtCAQacKFp" },
-      { value: "Complete", iconId: "1XjhbiwIQN273-oA7dIu3k1n9l1m-GOZv" }
+      { value: "Complete", iconId: "1XjhbiwIQN273-oA7dIu3k1n9l1m-GOZv" },
+      { value: "Returned", iconId: "1eBV3pmMtnZFpO7MM9ZQB-VrRmJv30PvX" },
+      { value: "Suspended", iconId: "1e8hCOBLLNvD7IPA7my7vByBeDicprH2u" },
+      { value: "Cancelled", iconId: "1k2uzdw-v3BPLvPXOHsgYZ4198POl7YBm" },
+      { value: "Parcel lost", iconId: "1euq5GY477EadMKRLK6iOdb4tauD18Zvj" }
     ];
 
     const BUNDLE_COLORS = ["#4594F5", "#0062FF", "#0225A6", "#2A69FA", "#0046EB"];
