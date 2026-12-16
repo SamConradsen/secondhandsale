@@ -117,9 +117,6 @@
     .btn-edit { left: 2px; }
     .btn-sell { right: 2px; }
 
-    /* Vægt-boks i nederste højre hjørne af item card-billedet:
-       70% opaque #00086A, 40% opaque #FFFFFF tekst, AvantGarde Bk BT (book), font-size 11px,
-       3px større end teksten i alle retninger (3px padding rundt om tekstboks), 0px margin højre/bund */
     .card-weight-badge {
       position: absolute;
       right: 0;
@@ -170,9 +167,7 @@
     .modal.show { display: flex; }
 
     /* ========================================================
-       TILFØJ NY VARE & REDIGER VARE MODALS (552 x 413 px, 23px padding -> 506px indholdsbredde)
-       Alle elementer (undtagen Annuller & Gem vare) har 1px solid border;
-       størrelserne i specifikationen er indeni denne border (content-box).
+       DESKTOP: TILFØJ NY VARE & REDIGER VARE MODALS (552 x 413 px, 23px padding)
        ======================================================== */
     .item-modal-card {
       box-sizing: content-box;
@@ -204,7 +199,6 @@
       flex-direction: column;
     }
 
-    /* Top-sektion: Billede (125x165 indeni 1px border) + Kategori (200x165 indeni 1px border) + Underkategori (163x165 indeni 1px border) */
     .item-top-row {
       display: flex;
       align-items: flex-start;
@@ -240,7 +234,7 @@
       padding: 6px;
       user-select: none;
     }
-.item-img-remove {
+    .item-img-remove {
       position: absolute;
       top: 2px;
       right: 2px;
@@ -313,7 +307,6 @@
     .picker-row-sub.active .cnt { color: #dbeafe; }
     .picker-row-sub .cnt { color: #999; font-size: 9.5px; margin-left: 3px; }
 
-    /* Mellem-række: Titel (285x37), Mærke (134x37), Størrelse (69x37) indeni 1px border */
     .item-meta-row {
       display: flex;
       align-items: flex-end;
@@ -347,12 +340,10 @@
     .item-border-input:focus { border-color: #0062FF; }
     .item-border-input::placeholder { color: #a3a3a3; }
 
-    .input-title-box { width: 269px; } /* 269 + 8 + 8 = 285px indvendig bredde */
-    .input-brand-box { width: 118px; } /* 118 + 8 + 8 = 134px indvendig bredde */
-    .input-size-box  { width: 53px; }  /* 53 + 8 + 8 = 69px indvendig bredde */
+    .input-title-box { width: 269px; }
+    .input-brand-box { width: 118px; }
+    .input-size-box  { width: 53px; }
 
-    /* Nederste data-række: 6 platform-knapper (50x50 indeni 1px border = 52x52, 6px mellemrum mellem borders)
-       + Vægt-felt (144x37 indeni 1px border = 146x37) */
     .item-bottom-row {
       display: flex;
       align-items: flex-end;
@@ -408,7 +399,7 @@
     .weight-input-wrap {
       box-sizing: content-box;
       position: relative;
-      width: 128px; /* 128 + 9 + 9 = 144px indvendig bredde */
+      width: 128px;
       height: 37px;
       padding: 0 9px;
       border: 1px solid #b5b5b5;
@@ -442,7 +433,6 @@
       font-weight: 700;
     }
 
-    /* Footer-knapper (uden border, 90x26px) */
     .item-modal-actions {
       display: flex;
       justify-content: space-between;
@@ -476,76 +466,223 @@
       justify-content: center;
     }
 
-    /* Midlertidig mobil-kompatibel tilpasning for "Tilføj ny vare" og "Rediger vare" */
+    /* ========================================================
+       MOBIL: TILFØJ NY VARE & REDIGER VARE MODALS (389 x 416 px, 20px ydre padding)
+       ======================================================== */
     @media (max-width: 768px) {
-      .item-modal-card {
-        box-sizing: border-box;
+      #uploadModal, #editActiveModal {
+        padding: 0 6px;
+      }
+      #uploadModal .item-modal-card,
+      #editActiveModal .item-modal-card {
+        box-sizing: border-box !important;
+        width: 389px !important;
+        max-width: 100% !important;
+        min-height: 416px !important;
+        padding: 20px !important;
+        margin: auto !important;
+      }
+      #uploadModal .item-modal-title,
+      #editActiveModal .item-modal-title,
+      #uploadModal .item-modal-form,
+      #editActiveModal .item-modal-form {
         width: 100% !important;
-        max-width: 390px !important;
-        padding: 16px !important;
       }
-      .item-modal-title,
-      .item-modal-form,
-      .item-top-row,
-      .item-meta-row,
-      .item-bottom-row,
-      .item-modal-actions {
+      #uploadModal .item-modal-title,
+      #editActiveModal .item-modal-title {
+        font-size: 20px !important;
+        line-height: 1.15 !important;
+        margin: 0 0 12px 0 !important;
+      }
+
+      /* Top-sektion: 121x157 billede til venstre + 10px mellemrum + højre felter */
+      #uploadModal .item-top-row,
+      #editActiveModal .item-top-row {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        align-items: flex-start !important;
+        gap: 10px !important;
         width: 100% !important;
+        margin-bottom: 12px !important;
       }
-      .item-top-row {
-        flex-wrap: wrap;
-        gap: 8px;
+      #uploadModal .item-img-box,
+      #editActiveModal .item-img-box {
+        box-sizing: border-box !important;
+        width: 121px !important;
+        height: 157px !important;
+        flex-shrink: 0 !important;
       }
-      .item-img-box {
-        width: 100px;
-        height: 132px;
+      #uploadModal .item-img-box img.preview-photo,
+      #editActiveModal .item-img-box img.preview-photo {
+        width: 100% !important;
+        height: 100% !important;
       }
-      .item-img-box img.preview-photo {
-        width: 100px;
-        height: 132px;
-      }
-      .item-cat-col,
-      .item-sub-col {
+
+      /* Højre blok ved siden af billedet */
+      #uploadModal .mobile-right-fields,
+      #editActiveModal .mobile-right-fields {
         flex: 1;
-        min-width: 115px;
-        width: auto;
-        height: 132px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
       }
-      .item-meta-row {
-        flex-wrap: wrap;
-        gap: 8px;
-      }
-      .item-field-group { flex: 1 1 100%; }
-      .item-field-group.brand-grp { flex: 1 1 55%; }
-      .item-field-group.size-grp { flex: 1 1 35%; }
-      .item-border-input {
-        box-sizing: border-box;
+      #uploadModal .item-meta-row,
+      #editActiveModal .item-meta-row {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 6px !important;
         width: 100% !important;
-        height: 36px;
+        margin-bottom: 0 !important;
       }
-      .item-bottom-row {
-        flex-wrap: wrap;
-        gap: 12px;
+      #uploadModal .item-field-group.title-grp,
+      #editActiveModal .item-field-group.title-grp {
+        flex: 0 0 100% !important;
+        width: 100% !important;
+        gap: 2px !important;
       }
-      .item-platforms-row {
-        gap: 5px;
-        flex-wrap: wrap;
+      #uploadModal .input-title-box,
+      #editActiveModal .input-title-box {
+        box-sizing: border-box !important;
+        width: 214px !important;
+        max-width: 100% !important;
+        height: 26px !important;
+        padding: 0 6px !important;
+        font-size: 11px !important;
       }
-      .item-plat-btn {
-        width: 42px;
-        height: 42px;
-      }
-      .item-plat-btn img {
-        width: 42px;
-        height: 42px;
-      }
-      .item-weight-group {
+
+      #uploadModal .mobile-sub-split,
+      #editActiveModal .mobile-sub-split {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 0;
         width: 100%;
       }
-      .weight-input-wrap {
-        box-sizing: border-box;
+      #uploadModal .mobile-brand-plat-col,
+      #editActiveModal .mobile-brand-plat-col {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        flex: 1;
+        min-width: 0;
+      }
+      #uploadModal .item-field-group.brand-grp,
+      #editActiveModal .item-field-group.brand-grp {
+        width: 139px !important;
+        gap: 2px !important;
+      }
+      #uploadModal .input-brand-box,
+      #editActiveModal .input-brand-box {
+        box-sizing: border-box !important;
+        width: 139px !important;
+        height: 26px !important;
+        padding: 0 6px !important;
+        font-size: 11px !important;
+      }
+
+      /* 2x3 platformikoner på 30 x 30 px med 20px mellemrum på venstre og højre side */
+      #uploadModal .item-platforms-row,
+      #editActiveModal .item-platforms-row {
+        display: grid !important;
+        grid-template-columns: repeat(3, 30px) !important;
+        gap: 6px !important;
+        width: auto !important;
+        margin-left: 20px !important;
+        margin-right: 20px !important;
+      }
+      #uploadModal .item-plat-btn,
+      #editActiveModal .item-plat-btn {
+        box-sizing: border-box !important;
+        width: 30px !important;
+        height: 30px !important;
+      }
+      #uploadModal .item-plat-btn img,
+      #editActiveModal .item-plat-btn img {
         width: 100% !important;
-        height: 36px;
+        height: 100% !important;
+      }
+
+      /* Højre kolonne med Størrelse (68x26) og Vægt (68x26) */
+      #uploadModal .mobile-size-weight-col,
+      #editActiveModal .mobile-size-weight-col {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        width: 68px;
+        flex-shrink: 0;
+      }
+      #uploadModal .item-field-group.size-grp,
+      #editActiveModal .item-field-group.size-grp {
+        width: 68px !important;
+        gap: 2px !important;
+      }
+      #uploadModal .input-size-box,
+      #editActiveModal .input-size-box {
+        box-sizing: border-box !important;
+        width: 68px !important;
+        height: 26px !important;
+        padding: 0 5px !important;
+        font-size: 11px !important;
+      }
+      #uploadModal .item-weight-group,
+      #editActiveModal .item-weight-group {
+        width: 68px !important;
+        gap: 2px !important;
+      }
+      #uploadModal .weight-input-wrap,
+      #editActiveModal .weight-input-wrap {
+        box-sizing: border-box !important;
+        width: 68px !important;
+        height: 26px !important;
+        padding: 0 5px !important;
+      }
+      #uploadModal .weight-raw-input,
+      #editActiveModal .weight-raw-input,
+      #uploadModal .weight-formatted-display,
+      #editActiveModal .weight-formatted-display {
+        font-size: 11px !important;
+      }
+
+      /* Kategori (182x143) og Underkategori (153x143) på egen række under top-sektionen */
+      #uploadModal .mobile-cat-sub-row,
+      #editActiveModal .mobile-cat-sub-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        width: 100%;
+        margin-bottom: 15px;
+      }
+      #uploadModal .item-cat-col,
+      #editActiveModal .item-cat-col {
+        box-sizing: border-box !important;
+        width: 182px !important;
+        height: 143px !important;
+        flex-shrink: 0;
+      }
+      #uploadModal .item-sub-col,
+      #editActiveModal .item-sub-col {
+        box-sizing: border-box !important;
+        width: 153px !important;
+        height: 143px !important;
+        flex-shrink: 0;
+      }
+
+      /* Bundknapper: 80 x 22 px */
+      #uploadModal .item-modal-actions,
+      #editActiveModal .item-modal-actions {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        width: 100% !important;
+      }
+      #uploadModal .item-btn-cancel,
+      #editActiveModal .item-btn-cancel,
+      #uploadModal .item-btn-save,
+      #editActiveModal .item-btn-save {
+        width: 80px !important;
+        height: 22px !important;
+        font-size: 11px !important;
       }
     }
 
@@ -814,34 +951,44 @@
             <span id="upImgPlaceholder" class="item-img-placeholder">Intet billede</span>
             <input type="file" id="upImage" accept="image/*" style="display:none;" onchange="handleItemImageChange('up', this)">
           </div>
-          <div class="item-cat-col" id="upPickerCats"></div>
-          <div class="item-sub-col" id="upPickerSubs"></div>
-        </div>
 
-        <div class="item-meta-row">
-          <div class="item-field-group">
-            <label for="upTitle">Titel:</label>
-            <input type="text" id="upTitle" class="item-border-input input-title-box" required placeholder="Varens titel">
-          </div>
-          <div class="item-field-group brand-grp">
-            <label for="upBrand">Mærke:</label>
-            <input type="text" id="upBrand" class="item-border-input input-brand-box" placeholder="Varemærke">
-          </div>
-          <div class="item-field-group size-grp">
-            <label for="upSize">Størrelse:</label>
-            <input type="text" id="upSize" class="item-border-input input-size-box" placeholder="Str.">
-          </div>
-        </div>
+          <div class="mobile-right-fields">
+            <div class="item-meta-row">
+              <div class="item-field-group title-grp">
+                <label for="upTitle">Titel:</label>
+                <input type="text" id="upTitle" class="item-border-input input-title-box" required placeholder="Varens titel">
+              </div>
+            </div>
 
-        <div class="item-bottom-row">
-          <div class="item-platforms-row" id="upPlatformsRow"></div>
-          <div class="item-weight-group">
-            <label for="upWeightInput">Vægt:</label>
-            <div class="weight-input-wrap" id="upWeightWrap" onclick="focusWeightField('up')">
-              <input type="text" id="upWeightInput" class="weight-raw-input" placeholder="0.000g" onblur="formatWeightField('up')" onkeydown="if(event.key==='Enter'){event.preventDefault();formatWeightField('up');}">
-              <div id="upWeightDisplay" class="weight-formatted-display" style="display:none;"></div>
+            <div class="mobile-sub-split">
+              <div class="mobile-brand-plat-col">
+                <div class="item-field-group brand-grp">
+                  <label for="upBrand">Mærke:</label>
+                  <input type="text" id="upBrand" class="item-border-input input-brand-box" placeholder="Varemærke">
+                </div>
+                <div class="item-platforms-row" id="upPlatformsRow"></div>
+              </div>
+
+              <div class="mobile-size-weight-col">
+                <div class="item-field-group size-grp">
+                  <label for="upSize">Størrelse:</label>
+                  <input type="text" id="upSize" class="item-border-input input-size-box" placeholder="Str.">
+                </div>
+                <div class="item-weight-group">
+                  <label for="upWeightInput">Vægt:</label>
+                  <div class="weight-input-wrap" id="upWeightWrap" onclick="focusWeightField('up')">
+                    <input type="text" id="upWeightInput" class="weight-raw-input" placeholder="0g" onblur="formatWeightField('up')" onkeydown="if(event.key==='Enter'){event.preventDefault();formatWeightField('up');}">
+                    <div id="upWeightDisplay" class="weight-formatted-display" style="display:none;"></div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
+        </div>
+
+        <div class="mobile-cat-sub-row">
+          <div class="item-cat-col" id="upPickerCats"></div>
+          <div class="item-sub-col" id="upPickerSubs"></div>
         </div>
 
         <div class="item-modal-actions">
@@ -865,34 +1012,44 @@
             <span id="editActImgPlaceholder" class="item-img-placeholder">Intet billede</span>
             <input type="file" id="editActImage" accept="image/*" style="display:none;" onchange="handleItemImageChange('editAct', this)">
           </div>
-          <div class="item-cat-col" id="editActPickerCats"></div>
-          <div class="item-sub-col" id="editActPickerSubs"></div>
-        </div>
 
-        <div class="item-meta-row">
-          <div class="item-field-group">
-            <label for="editActTitle">Titel:</label>
-            <input type="text" id="editActTitle" class="item-border-input input-title-box" required placeholder="Varens titel">
-          </div>
-          <div class="item-field-group brand-grp">
-            <label for="editActBrand">Mærke:</label>
-            <input type="text" id="editActBrand" class="item-border-input input-brand-box" placeholder="Varemærke">
-          </div>
-          <div class="item-field-group size-grp">
-            <label for="editActSize">Størrelse:</label>
-            <input type="text" id="editActSize" class="item-border-input input-size-box" placeholder="Str.">
-          </div>
-        </div>
+          <div class="mobile-right-fields">
+            <div class="item-meta-row">
+              <div class="item-field-group title-grp">
+                <label for="editActTitle">Titel:</label>
+                <input type="text" id="editActTitle" class="item-border-input input-title-box" required placeholder="Varens titel">
+              </div>
+            </div>
 
-        <div class="item-bottom-row">
-          <div class="item-platforms-row" id="editActPlatformsRow"></div>
-          <div class="item-weight-group">
-            <label for="editActWeightInput">Vægt:</label>
-            <div class="weight-input-wrap" id="editActWeightWrap" onclick="focusWeightField('editAct')">
-              <input type="text" id="editActWeightInput" class="weight-raw-input" placeholder="0g" onblur="formatWeightField('editAct')" onkeydown="if(event.key==='Enter'){event.preventDefault();formatWeightField('editAct');}">
-              <div id="editActWeightDisplay" class="weight-formatted-display" style="display:none;"></div>
+            <div class="mobile-sub-split">
+              <div class="mobile-brand-plat-col">
+                <div class="item-field-group brand-grp">
+                  <label for="editActBrand">Mærke:</label>
+                  <input type="text" id="editActBrand" class="item-border-input input-brand-box" placeholder="Varemærke">
+                </div>
+                <div class="item-platforms-row" id="editActPlatformsRow"></div>
+              </div>
+
+              <div class="mobile-size-weight-col">
+                <div class="item-field-group size-grp">
+                  <label for="editActSize">Størrelse:</label>
+                  <input type="text" id="editActSize" class="item-border-input input-size-box" placeholder="Str.">
+                </div>
+                <div class="item-weight-group">
+                  <label for="editActWeightInput">Vægt:</label>
+                  <div class="weight-input-wrap" id="editActWeightWrap" onclick="focusWeightField('editAct')">
+                    <input type="text" id="editActWeightInput" class="weight-raw-input" placeholder="0g" onblur="formatWeightField('editAct')" onkeydown="if(event.key==='Enter'){event.preventDefault();formatWeightField('editAct');}">
+                    <div id="editActWeightDisplay" class="weight-formatted-display" style="display:none;"></div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
+        </div>
+
+        <div class="mobile-cat-sub-row">
+          <div class="item-cat-col" id="editActPickerCats"></div>
+          <div class="item-sub-col" id="editActPickerSubs"></div>
         </div>
 
         <div class="item-modal-actions">
@@ -1114,7 +1271,6 @@
       return [];
     }
 
-    // State for "Tilføj ny vare" and "Rediger vare" modals
     const itemModalState = {
       up: {
         cat: categoriesData[0].name,
@@ -1505,7 +1661,6 @@
       try {
         await fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify(payload) });
 
-        // Opdater lokal vare med det samme, så ændringer som vægt er synlige med det samme
         const localIdx = activeItems.findIndex(i => String(i.active_id) === String(itemId));
         if (localIdx !== -1) {
           activeItems[localIdx] = {
