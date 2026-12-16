@@ -1083,14 +1083,47 @@
         margin-left: 5px;
         gap: 2px;
       }
-      #saleModal .menu-dd,
-      #saleModal .menu-dd-btn,
-      #saleModal .menu-dd-btn img.menu-img,
-      #saleModal .menu-dd-opt,
-      #saleModal .menu-dd-opt img.menu-img {
-        box-sizing: border-box !important;
-        width: 133px !important;
-      }
+/* Menuens ydre ramme */
+#saleModal .menu-dd,
+#saleModal .menu-dd-btn,
+#saleModal .menu-dd-list {
+  box-sizing: border-box !important;
+  width: 133px !important;
+  min-width: 133px !important;
+  max-width: 133px !important;
+}
+
+#saleModal .menu-dd,
+#saleModal .menu-dd-btn {
+  height: 28px !important;
+}
+
+#saleModal .menu-dd-list {
+  height: auto !important;
+  max-height: 250px;
+  overflow-y: auto;
+  position: absolute !important;
+  top: auto !important;
+  bottom: 100% !important;
+  left: 0 !important;
+  margin-bottom: 2px !important;
+}
+
+/* Billederne */
+#saleModal .menu-dd-btn img.menu-img,
+#saleModal .menu-dd-opt img.menu-img {
+  box-sizing: border-box !important;
+  width: 131px !important;
+  height: 26px !important;
+}
+
+/* Rækkerne i den åbne menu */
+#saleModal .menu-dd-opt {
+  box-sizing: border-box !important;
+  width: 133px !important;
+  min-width: 133px !important;
+  max-width: 133px !important;
+}
       #saleModal .menu-dd,
       #saleModal .menu-dd-btn,
       #saleModal .menu-dd-opt {
