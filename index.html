@@ -846,39 +846,296 @@
     .footer-help-text { font-size: 11px; color: #444; text-align: center; flex: 1; }
 
     @media (max-width: 768px) {
-      #saleModal { padding: 0; }
+      /* Mobiludgave af "Marker solgt": præcis 385 x 632 px på iPhone 17 */
+      #saleModal {
+        padding: 0 !important;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+
       #saleModal .modal-card {
-        width: 389px !important; height: 690px !important;
-        min-width: 389px !important; min-height: 690px !important;
-        max-width: 100vw !important; max-height: 100vh !important;
-        padding: 17px; border-radius: 0;
+        box-sizing: border-box !important;
+        position: relative !important;
+        width: 385px !important;
+        min-width: 385px !important;
+        max-width: 385px !important;
+        height: 632px !important;
+        min-height: 632px !important;
+        max-height: 632px !important;
+        padding: 0 !important;
+        margin: 0 auto !important;
+        overflow: hidden !important;
+        flex: 0 0 385px !important;
       }
-      #saleModal .modal-title { font-size: 20px; margin-bottom: 10px; width: 100%; }
-      #saleModal #saleForm { width: 100%; }
-      #saleModal .bundle-picker-box {
-        display: flex; flex-wrap: wrap; justify-content: space-between; align-content: flex-start; height: auto; margin-bottom: 10px; width: 100%;
+
+      #saleModal .modal-title {
+        position: absolute;
+        left: 5px;
+        top: 8px;
+        width: 375px;
+        height: 26px;
+        margin: 0;
+        padding: 0;
+        font-size: 20px !important;
+        line-height: 24px !important;
       }
-      #saleModal #colCategories { width: 220px; height: 135px; border: 1px solid #333; padding: 2px; background: #fff; }
-      #saleModal #colSubcategories { width: 119px; height: 135px; border: 1px solid #333; padding: 2px; background: #fff; }
-      #saleModal #colItems { width: 100%; height: 128px; margin-top: 10px; border: 1px solid #333; padding: 2px; background: #fff; }
 
-      #saleModal .mid-section-row { width: 100%; margin: 10px 0 30px 0; gap: 0; justify-content: space-between; }
-      #saleModal .carousel-outer-wrap { width: 230px; height: 115px; }
-      #saleModal .selected-strip { width: 190px; height: 115px; gap: 5px; }
-      #saleModal .right-date-total-box { width: 105px; gap: 8px; }
-
-      #saleModal .form-grid-section { gap: 15px; margin-bottom: 10px; width: 100%; }
-      #saleModal .form-grid-row { width: 100%; align-items: flex-end; height: 32px; }
-      #saleModal .col-menu-side { width: 140px; }
-      #saleModal .col-icon-side { width: 40px; padding-left: 8px; padding-right: 4px; justify-content: center; height: 28px; }
-      #saleModal .col-icon-side img { width: 25px; height: 25px; }
-      #saleModal .col-input-side { width: 169px; }
-
-      #saleModal .menu-dd, #saleModal .menu-dd-btn, #saleModal .menu-dd-btn img.menu-img, #saleModal .menu-dd-opt, #saleModal .menu-dd-opt img.menu-img {
-        width: 140px !important;
+      /* Gør de to eksisterende wrappers gennemsigtige, så deres elementer
+         kan placeres i den ønskede mobile rækkefølge uden at ændre HTML/JS. */
+      #saleModal #saleForm {
+        position: static;
+        display: block;
+        width: 375px !important;
+        height: 100%;
+        margin: 0 5px;
+        padding: 0;
       }
-      #saleModal .col-input-side input { width: 169px !important; }
-      #saleModal .modal-footer-row { width: 100%; margin-top: auto; }
+      #saleModal .bundle-picker-box,
+      #saleModal .mid-section-row {
+        display: contents !important;
+      }
+
+      /* Kategorier: 200 + 5 + 170 = 375 px */
+      #saleModal #colCategories,
+      #saleModal #colSubcategories {
+        position: absolute;
+        top: 42px;
+        height: 145px;
+        box-sizing: border-box !important;
+        border: 1px solid #ccc !important;
+        padding: 3px !important;
+        background: #fff;
+        overflow-y: auto;
+      }
+      #saleModal #colCategories {
+        left: 5px;
+        width: 200px !important;
+      }
+      #saleModal #colSubcategories {
+        left: 210px;
+        width: 170px !important;
+      }
+
+      /* Varevælger + dato/total */
+      #saleModal #colItems {
+        position: absolute;
+        left: 5px;
+        top: 192px;
+        width: 280px !important;
+        height: 120px !important;
+        box-sizing: border-box !important;
+        margin: 0 !important;
+        padding: 3px !important;
+        border: 1px solid #ccc !important;
+        background: #fff;
+        overflow-y: auto;
+      }
+      #saleModal .modal-item-row {
+        min-height: 51px;
+        margin-bottom: 3px;
+        padding: 3px 5px;
+      }
+      #saleModal .modal-item-left img {
+        width: 32px;
+        height: 42px;
+      }
+
+      #saleModal .right-date-total-box {
+        position: absolute;
+        left: 290px;
+        top: 192px;
+        width: 90px !important;
+        height: 120px !important;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 16px;
+      }
+      #saleModal .form-group-custom {
+        width: 90px;
+        gap: 2px;
+      }
+      #saleModal .form-group-custom label {
+        font-size: 11px;
+        line-height: 12px;
+      }
+      #saleModal .date-box-wrap,
+      #saleModal .total-box-wrap {
+        box-sizing: border-box !important;
+        width: 90px !important;
+        height: 28px !important;
+      }
+      #saleModal .date-box-wrap input {
+        padding: 0 2px 0 25px;
+        font-size: 9px;
+      }
+      #saleModal .calendar-icon-btn,
+      #saleModal .calendar-icon-btn img {
+        width: 18px;
+        height: 18px;
+      }
+      #saleModal .total-box-wrap {
+        gap: 3px;
+        padding: 0 4px;
+        font-size: 10px;
+        white-space: nowrap;
+      }
+
+      /* Karrusel: 20 px pil + 5 px luft + 320 px kortfelt + 5 px luft + pil */
+      #saleModal .carousel-outer-wrap {
+        position: absolute;
+        left: 5px;
+        top: 327px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        box-sizing: border-box;
+        width: 375px !important;
+        height: 121px !important;
+        margin: 0;
+        padding: 0;
+      }
+      #saleModal .carousel-arrow {
+        flex: 0 0 20px;
+        width: 20px !important;
+        height: 22px !important;
+      }
+      #saleModal .selected-strip {
+        box-sizing: border-box !important;
+        display: flex;
+        align-items: center;
+        flex: 0 0 320px;
+        width: 320px !important;
+        height: 121px !important;
+        gap: 5px;
+        padding: 0;
+        border: 0;
+        overflow-x: auto;
+        overflow-y: hidden;
+      }
+      #saleModal .selected-card {
+        box-sizing: border-box !important;
+        flex: 0 0 69px;
+        width: 69px !important;
+        height: 121px !important;
+        border: 0;
+      }
+      #saleModal .selected-card img {
+        box-sizing: border-box;
+        display: block;
+        width: 69px !important;
+        height: 92px !important;
+        object-fit: cover;
+      }
+      #saleModal .selected-card input {
+        box-sizing: border-box !important;
+        width: 69px !important;
+        height: 29px !important;
+        flex: 0 0 29px;
+        border: 1px solid #ccc !important;
+        padding: 1px;
+        font-size: 10px;
+      }
+
+      /* Tre formularrækker: menu 133, ikon 25, input 202 px */
+      #saleModal .form-grid-section {
+        position: absolute;
+        left: 5px;
+        top: 452px;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        width: 375px !important;
+        height: 126px;
+        margin: 0;
+        padding: 0;
+      }
+      #saleModal .form-grid-row {
+        display: flex;
+        align-items: flex-end;
+        flex: 0 0 42px;
+        width: 375px !important;
+        height: 42px !important;
+        gap: 0;
+        margin: 0;
+      }
+      #saleModal .col-menu-side {
+        flex: 0 0 133px;
+        width: 133px !important;
+        gap: 2px;
+      }
+      #saleModal .col-icon-side {
+        flex: 0 0 25px;
+        width: 25px !important;
+        height: 28px;
+        margin-left: 10px;
+        padding: 0;
+        justify-content: center;
+      }
+      #saleModal .col-icon-side img {
+        width: 25px !important;
+        height: 25px !important;
+      }
+      #saleModal .col-input-side {
+        flex: 0 0 202px;
+        width: 202px !important;
+        margin-left: 5px;
+        gap: 2px;
+      }
+      #saleModal .menu-dd,
+      #saleModal .menu-dd-btn,
+      #saleModal .menu-dd-btn img.menu-img,
+      #saleModal .menu-dd-opt,
+      #saleModal .menu-dd-opt img.menu-img {
+        box-sizing: border-box !important;
+        width: 133px !important;
+      }
+      #saleModal .menu-dd,
+      #saleModal .menu-dd-btn,
+      #saleModal .menu-dd-opt {
+        height: 28px !important;
+      }
+      #saleModal .menu-dd-btn img.menu-toggle-icon {
+        width: 17px !important;
+        height: 13px !important;
+        top: 7px;
+        right: 3px;
+      }
+      #saleModal .col-input-side input {
+        box-sizing: border-box !important;
+        width: 202px !important;
+        height: 28px !important;
+        padding: 3px 6px;
+        font-size: 10px;
+      }
+
+      /* Footer ligger 12 px fra modalens bund */
+      #saleModal .modal-footer-row {
+        position: absolute;
+        left: 5px;
+        top: 598px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-sizing: border-box;
+        width: 375px !important;
+        height: 22px !important;
+        margin: 0;
+      }
+      #saleModal .footer-btn-left,
+      #saleModal .footer-btn-right {
+        box-sizing: border-box;
+        flex: 0 0 80px;
+        width: 80px !important;
+        height: 22px !important;
+        font-size: 11px;
+      }
+      #saleModal .footer-help-text {
+        flex: 1;
+        font-size: 9px;
+        white-space: nowrap;
+      }
     }
 
     .lightbox-overlay {
