@@ -117,6 +117,9 @@
     .btn-edit { left: 2px; }
     .btn-sell { right: 2px; }
 
+    /* Vægt-boks i nederste højre hjørne af item card-billedet:
+       70% opaque #00086A, 40% opaque #FFFFFF tekst, AvantGarde Bk BT (book), font-size 11px,
+       3px større end teksten i alle retninger (3px padding rundt om tekstboks), 0px margin højre/bund */
     .card-weight-badge {
       position: absolute;
       right: 0;
@@ -167,7 +170,9 @@
     .modal.show { display: flex; }
 
     /* ========================================================
-       DESKTOP: TILFØJ NY VARE & REDIGER VARE MODALS (552 x 413 px, 23px padding)
+       TILFØJ NY VARE & REDIGER VARE MODALS (552 x 413 px, 23px padding -> 506px indholdsbredde)
+       Alle elementer (undtagen Annuller & Gem vare) har 1px solid border;
+       størrelserne i specifikationen er indeni denne border (content-box).
        ======================================================== */
     .item-modal-card {
       box-sizing: content-box;
@@ -199,6 +204,7 @@
       flex-direction: column;
     }
 
+    /* Top-sektion: Billede (125x165 indeni 1px border) + Kategori (200x165 indeni 1px border) + Underkategori (163x165 indeni 1px border) */
     .item-top-row {
       display: flex;
       align-items: flex-start;
@@ -307,6 +313,7 @@
     .picker-row-sub.active .cnt { color: #dbeafe; }
     .picker-row-sub .cnt { color: #999; font-size: 9.5px; margin-left: 3px; }
 
+    /* Mellem-række: Titel (285x37), Mærke (134x37), Størrelse (69x37) indeni 1px border */
     .item-meta-row {
       display: flex;
       align-items: flex-end;
@@ -340,10 +347,17 @@
     .item-border-input:focus { border-color: #0062FF; }
     .item-border-input::placeholder { color: #a3a3a3; }
 
-    .input-title-box { width: 269px; }
-    .input-brand-box { width: 118px; }
-    .input-size-box  { width: 53px; }
+    .input-title-box { width: 269px; } /* 269 + 8 + 8 = 285px indvendig bredde */
+    .input-brand-box { width: 118px; } /* 118 + 8 + 8 = 134px indvendig bredde */
+    .input-size-box  { width: 53px; }  /* 53 + 8 + 8 = 69px indvendig bredde */
 
+    /* Skjult på desktop: mobil-ikoner til brand og vægt */
+    .mobile-field-icon {
+      display: none;
+    }
+
+    /* Nederste data-række: 6 platform-knapper (50x50 indeni 1px border = 52x52, 6px mellemrum mellem borders)
+       + Vægt-felt (144x37 indeni 1px border = 146x37) */
     .item-bottom-row {
       display: flex;
       align-items: flex-end;
@@ -399,7 +413,7 @@
     .weight-input-wrap {
       box-sizing: content-box;
       position: relative;
-      width: 128px;
+      width: 128px; /* 128 + 9 + 9 = 144px indvendig bredde */
       height: 37px;
       padding: 0 9px;
       border: 1px solid #b5b5b5;
@@ -433,6 +447,7 @@
       font-weight: 700;
     }
 
+    /* Footer-knapper (uden border, 90x26px) */
     .item-modal-actions {
       display: flex;
       justify-content: space-between;
@@ -466,223 +481,316 @@
       justify-content: center;
     }
 
+    /* På desktop lader vi wrapper-elementerne være transparente for flex-layoutet */
+    @media (min-width: 769px) {
+      #uploadModal .item-top-row,
+      #editActiveModal .item-top-row,
+      #uploadModal .item-meta-row,
+      #editActiveModal .item-meta-row,
+      #uploadModal .item-bottom-row,
+      #editActiveModal .item-bottom-row {
+        display: flex;
+      }
+      #uploadModal .brand-input-row,
+      #editActiveModal .brand-input-row,
+      #uploadModal .weight-input-row,
+      #editActiveModal .weight-input-row {
+        display: contents;
+      }
+    }
+
     /* ========================================================
-       MOBIL: TILFØJ NY VARE & REDIGER VARE MODALS (389 x 416 px, 20px ydre padding)
+       MOBIL "TILFØJ NY VARE" & "REDIGER VARE" (Præcis 380 × 430 px)
+       Indvendig bredde: 350 px (venstre/højre margin: 15 px)
+       Desktop-layoutet ovenfor er 100% uændret.
        ======================================================== */
     @media (max-width: 768px) {
-      #uploadModal, #editActiveModal {
-        padding: 0 6px;
-      }
-      #uploadModal .item-modal-card,
-      #editActiveModal .item-modal-card {
-        box-sizing: border-box !important;
-        width: 389px !important;
-        max-width: 100% !important;
-        min-height: 416px !important;
-        padding: 20px !important;
-        margin: auto !important;
-      }
-      #uploadModal .item-modal-title,
-      #editActiveModal .item-modal-title,
-      #uploadModal .item-modal-form,
-      #editActiveModal .item-modal-form {
-        width: 100% !important;
-      }
-      #uploadModal .item-modal-title,
-      #editActiveModal .item-modal-title {
-        font-size: 20px !important;
-        line-height: 1.15 !important;
-        margin: 0 0 12px 0 !important;
+      #uploadModal,
+      #editActiveModal {
+        padding: 10px;
+        align-items: center;
+        justify-content: center;
       }
 
-      /* Top-sektion: 121x157 billede til venstre + 10px mellemrum + højre felter */
-      #uploadModal .item-top-row,
-      #editActiveModal .item-top-row {
-        display: flex !important;
-        flex-wrap: nowrap !important;
-        align-items: flex-start !important;
-        gap: 10px !important;
-        width: 100% !important;
-        margin-bottom: 12px !important;
+      #uploadModal .item-modal-card,
+      #editActiveModal .item-modal-card {
+        box-sizing: border-box;
+        width: 380px !important;
+        height: 430px !important;
+        padding: 20px 15px 15px 15px !important;
+        margin: auto;
+        overflow: hidden;
       }
+
+      #uploadModal .item-modal-title,
+      #editActiveModal .item-modal-title {
+        width: 350px !important;
+        height: 20px !important;
+        margin: 0 0 10px 0 !important;
+        padding: 0 !important;
+        font-family: "AvantGarde Bk BT", "AvantGarde LT Book", "Avant Garde", sans-serif;
+        font-weight: 600;
+        font-size: 16pt;
+        line-height: 20px;
+        color: #111;
+      }
+
+      #uploadModal .item-modal-form,
+      #editActiveModal .item-modal-form {
+        display: grid;
+        grid-template-columns: 102px 29px 214px;
+        grid-template-rows: 134px 130px 44px 22px;
+        column-gap: 5px;
+        row-gap: 0;
+        width: 350px !important;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* Flad wrapper-bokse ud i mobil-grid'et */
+      #uploadModal .item-top-row,
+      #editActiveModal .item-top-row,
+      #uploadModal .item-meta-row,
+      #editActiveModal .item-meta-row,
+      #uploadModal .item-bottom-row,
+      #editActiveModal .item-bottom-row {
+        display: contents;
+      }
+
+      /* TOP-SECTION (højde: 134px) */
       #uploadModal .item-img-box,
       #editActiveModal .item-img-box {
-        box-sizing: border-box !important;
-        width: 121px !important;
-        height: 157px !important;
-        flex-shrink: 0 !important;
+        grid-column: 1 / 2;
+        grid-row: 1;
+        box-sizing: border-box;
+        width: 102px;
+        height: 134px;
+        border: 1px solid #b5b5b5;
       }
       #uploadModal .item-img-box img.preview-photo,
       #editActiveModal .item-img-box img.preview-photo {
-        width: 100% !important;
-        height: 100% !important;
+        width: 100px;
+        height: 132px;
+      }
+      #uploadModal .item-img-remove,
+      #editActiveModal .item-img-remove {
+        width: 11px;
+        height: 11px;
+        font-size: 11px;
+        top: 2px;
+        right: 2px;
       }
 
-      /* Højre blok ved siden af billedet */
-      #uploadModal .mobile-right-fields,
-      #editActiveModal .mobile-right-fields {
-        flex: 1;
-        min-width: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
+      #uploadModal .item-cat-col,
+      #editActiveModal .item-cat-col {
+        grid-column: 2 / 4;
+        grid-row: 1;
+        box-sizing: border-box;
+        width: 243px;
+        height: 134px;
+        border: 1px solid #b5b5b5;
       }
-      #uploadModal .item-meta-row,
-      #editActiveModal .item-meta-row {
-        display: flex !important;
-        flex-wrap: wrap !important;
-        gap: 6px !important;
-        width: 100% !important;
-        margin-bottom: 0 !important;
+
+      /* SUBCAT & FORM-SECTION (højde: 130px, 10px top-gap fra top-section) */
+      #uploadModal .item-sub-col,
+      #editActiveModal .item-sub-col {
+        grid-column: 1 / 3;
+        grid-row: 2;
+        box-sizing: border-box;
+        width: 131px;
+        height: 130px;
+        margin-top: 10px;
+        border: 1px solid #b5b5b5;
       }
+
+      /* Titel (kol 3, øverst i række 2) */
       #uploadModal .item-field-group.title-grp,
       #editActiveModal .item-field-group.title-grp {
-        flex: 0 0 100% !important;
-        width: 100% !important;
-        gap: 2px !important;
+        grid-column: 3 / 4;
+        grid-row: 2;
+        width: 214px;
+        margin-top: 10px;
+        align-self: start;
+        gap: 2px;
+      }
+      #uploadModal .item-field-group.title-grp label,
+      #editActiveModal .item-field-group.title-grp label {
+        font-size: 10px;
+        line-height: 12px;
       }
       #uploadModal .input-title-box,
       #editActiveModal .input-title-box {
-        box-sizing: border-box !important;
+        box-sizing: border-box;
         width: 214px !important;
-        max-width: 100% !important;
-        height: 26px !important;
-        padding: 0 6px !important;
-        font-size: 11px !important;
+        height: 28px !important;
+        font-size: 11px;
+        padding: 0 7px;
       }
 
-      #uploadModal .mobile-sub-split,
-      #editActiveModal .mobile-sub-split {
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 0;
-        width: 100%;
-      }
-      #uploadModal .mobile-brand-plat-col,
-      #editActiveModal .mobile-brand-plat-col {
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-        flex: 1;
-        min-width: 0;
-      }
+      /* Mærke-sektion (kol 3, midt i række 2) */
       #uploadModal .item-field-group.brand-grp,
       #editActiveModal .item-field-group.brand-grp {
-        width: 139px !important;
-        gap: 2px !important;
+        grid-column: 3 / 4;
+        grid-row: 2;
+        width: 214px;
+        margin-top: 57px;
+        align-self: start;
+        gap: 2px;
+      }
+      #uploadModal .item-field-group.brand-grp label,
+      #editActiveModal .item-field-group.brand-grp label {
+        font-size: 10px;
+        line-height: 12px;
+        margin-left: 30px;
+      }
+      #uploadModal .brand-input-row,
+      #editActiveModal .brand-input-row {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        width: 214px;
+        height: 28px;
       }
       #uploadModal .input-brand-box,
       #editActiveModal .input-brand-box {
-        box-sizing: border-box !important;
-        width: 139px !important;
-        height: 26px !important;
-        padding: 0 6px !important;
-        font-size: 11px !important;
-      }
-
-      /* 2x3 platformikoner på 30 x 30 px med 20px mellemrum på venstre og højre side */
-      #uploadModal .item-platforms-row,
-      #editActiveModal .item-platforms-row {
-        display: grid !important;
-        grid-template-columns: repeat(3, 30px) !important;
-        gap: 6px !important;
-        width: auto !important;
-        margin-left: 20px !important;
-        margin-right: 20px !important;
-      }
-      #uploadModal .item-plat-btn,
-      #editActiveModal .item-plat-btn {
-        box-sizing: border-box !important;
-        width: 30px !important;
-        height: 30px !important;
-      }
-      #uploadModal .item-plat-btn img,
-      #editActiveModal .item-plat-btn img {
-        width: 100% !important;
-        height: 100% !important;
-      }
-
-      /* Højre kolonne med Størrelse (68x26) og Vægt (68x26) */
-      #uploadModal .mobile-size-weight-col,
-      #editActiveModal .mobile-size-weight-col {
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-        width: 68px;
+        box-sizing: border-box;
+        width: 184px !important;
+        height: 28px !important;
+        font-size: 11px;
+        padding: 0 7px;
         flex-shrink: 0;
       }
+
+      /* Størrelse (kol 3, nederst venstre i række 2) */
       #uploadModal .item-field-group.size-grp,
       #editActiveModal .item-field-group.size-grp {
-        width: 68px !important;
-        gap: 2px !important;
+        grid-column: 3 / 4;
+        grid-row: 2;
+        width: 90px;
+        margin-top: 99px;
+        align-self: start;
+        justify-self: start;
+        gap: 2px;
+      }
+      #uploadModal .item-field-group.size-grp label,
+      #editActiveModal .item-field-group.size-grp label {
+        font-size: 10px;
+        line-height: 12px;
       }
       #uploadModal .input-size-box,
       #editActiveModal .input-size-box {
-        box-sizing: border-box !important;
-        width: 68px !important;
-        height: 26px !important;
-        padding: 0 5px !important;
-        font-size: 11px !important;
+        box-sizing: border-box;
+        width: 90px !important;
+        height: 28px !important;
+        font-size: 11px;
+        padding: 0 7px;
       }
+
+      /* Vægt (kol 3, nederst højre i række 2) */
       #uploadModal .item-weight-group,
       #editActiveModal .item-weight-group {
-        width: 68px !important;
-        gap: 2px !important;
+        grid-column: 3 / 4;
+        grid-row: 2;
+        width: 114px;
+        margin-top: 99px;
+        align-self: start;
+        justify-self: end;
+        gap: 2px;
+      }
+      #uploadModal .item-weight-group label,
+      #editActiveModal .item-weight-group label {
+        font-size: 10px;
+        line-height: 12px;
+        margin-left: 30px;
+      }
+      #uploadModal .weight-input-row,
+      #editActiveModal .weight-input-row {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        width: 114px;
+        height: 28px;
       }
       #uploadModal .weight-input-wrap,
       #editActiveModal .weight-input-wrap {
-        box-sizing: border-box !important;
-        width: 68px !important;
-        height: 26px !important;
-        padding: 0 5px !important;
+        box-sizing: border-box;
+        width: 84px !important;
+        height: 28px !important;
+        padding: 0 7px;
+        flex-shrink: 0;
       }
       #uploadModal .weight-raw-input,
       #editActiveModal .weight-raw-input,
       #uploadModal .weight-formatted-display,
       #editActiveModal .weight-formatted-display {
-        font-size: 11px !important;
+        font-size: 11px;
       }
 
-      /* Kategori (182x143) og Underkategori (153x143) på egen række under top-sektionen */
-      #uploadModal .mobile-cat-sub-row,
-      #editActiveModal .mobile-cat-sub-row {
+      /* Mobil-ikoner (25×25 px) */
+      #uploadModal .mobile-field-icon,
+      #editActiveModal .mobile-field-icon {
+        display: block;
+        width: 25px;
+        height: 25px;
+        object-fit: contain;
+        flex-shrink: 0;
+      }
+
+      /* PLATFORM-SECTION (højde: 44px, 15px gap fra subCat & form-section, centreret 289px) */
+      #uploadModal .item-platforms-row,
+      #editActiveModal .item-platforms-row {
+        grid-column: 1 / 4;
+        grid-row: 3;
         display: flex;
-        align-items: flex-start;
-        gap: 10px;
-        width: 100%;
-        margin-bottom: 15px;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        width: 289px;
+        height: 44px;
+        margin: 25px auto 0 auto;
       }
-      #uploadModal .item-cat-col,
-      #editActiveModal .item-cat-col {
-        box-sizing: border-box !important;
-        width: 182px !important;
-        height: 143px !important;
+      #uploadModal .item-plat-btn,
+      #editActiveModal .item-plat-btn {
+        box-sizing: border-box;
+        width: 44px;
+        height: 44px;
+        border: 1px solid #b5b5b5;
         flex-shrink: 0;
       }
-      #uploadModal .item-sub-col,
-      #editActiveModal .item-sub-col {
-        box-sizing: border-box !important;
-        width: 153px !important;
-        height: 143px !important;
-        flex-shrink: 0;
+      #uploadModal .item-plat-btn img,
+      #editActiveModal .item-plat-btn img {
+        width: 42px;
+        height: 42px;
       }
 
-      /* Bundknapper: 80 x 22 px */
+      /* FOOTER (højde: 22px, 10px gap fra platform-section) */
       #uploadModal .item-modal-actions,
       #editActiveModal .item-modal-actions {
-        display: flex !important;
-        justify-content: space-between !important;
-        align-items: center !important;
-        width: 100% !important;
+        grid-column: 1 / 4;
+        grid-row: 4;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 350px !important;
+        height: 22px !important;
+        margin-top: 35px;
       }
       #uploadModal .item-btn-cancel,
       #editActiveModal .item-btn-cancel,
       #uploadModal .item-btn-save,
       #editActiveModal .item-btn-save {
-        width: 80px !important;
-        height: 22px !important;
-        font-size: 11px !important;
+        width: 90px;
+        height: 22px;
+        font-size: 11px;
+      }
+
+      /* Skaler ned proportionelt hvis en skærm er smallere end 400px */
+      @media (max-width: 399px) {
+        #uploadModal .item-modal-card,
+        #editActiveModal .item-modal-card {
+          transform: scale(0.92);
+          transform-origin: center center;
+        }
       }
     }
 
@@ -845,330 +953,316 @@
     .footer-btn-right { background: #0062FF; color: #fff; }
     .footer-help-text { font-size: 11px; color: #444; text-align: center; flex: 1; }
 
+    /* Mobil-layout til "Marker solgt" – opbygget efter mobilmockuppet.
+       Desktop-reglerne ovenfor er bevidst uberørte. */
     @media (max-width: 768px) {
-      /* Mobiludgave af "Marker solgt": præcis 385 x 632 px på iPhone 17 */
       #saleModal {
-        padding: 0 !important;
-        align-items: center;
-        justify-content: center;
-        overflow: hidden;
+        padding: 8px;
+        align-items: flex-start;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
       }
 
       #saleModal .modal-card {
-        box-sizing: border-box !important;
-        position: relative !important;
-        width: 385px !important;
-        min-width: 385px !important;
-        max-width: 385px !important;
-        height: 632px !important;
-        min-height: 632px !important;
-        max-height: 632px !important;
-        padding: 0 !important;
-        margin: 0 auto !important;
-        overflow: hidden !important;
-        flex: 0 0 385px !important;
+        box-sizing: border-box;
+        width: min(620px, calc(100vw - 16px)) !important;
+        min-width: 0 !important;
+        max-width: 620px !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: calc(100dvh - 16px) !important;
+        padding: 10px;
+        margin: 0 auto;
+        overflow-x: hidden;
+        overflow-y: auto;
       }
 
       #saleModal .modal-title {
-        position: absolute;
-        left: 5px;
-        top: 8px;
-        width: 375px;
-        height: 26px;
-        margin: 0;
-        padding: 0;
-        font-size: 20px !important;
-        line-height: 24px !important;
+        width: 100%;
+        font-size: clamp(25px, 5vw, 36px) !important;
+        line-height: 1.08 !important;
+        margin: 0 0 12px;
       }
 
-      /* Gør de to eksisterende wrappers gennemsigtige, så deres elementer
-         kan placeres i den ønskede mobile rækkefølge uden at ændre HTML/JS. */
+      /* Gør de to oprindelige rækker til indhold i ét grid, så
+         varelisten kan ligge ved siden af dato og ordretotal. */
       #saleModal #saleForm {
-        position: static;
-        display: block;
-        width: 375px !important;
-        height: 100%;
-        margin: 0 5px;
-        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-areas:
+          "cats cats subs subs"
+          "items items items date"
+          "carousel carousel carousel carousel"
+          "details details details details"
+          "footer footer footer footer";
+        column-gap: 6px;
+        row-gap: 10px;
+        width: 100%;
+        min-height: 0;
+        flex: none;
+        justify-content: initial;
       }
+
       #saleModal .bundle-picker-box,
-      #saleModal .mid-section-row {
-        display: contents !important;
+      #saleModal .mid-section-row,
+      #saleModal .carousel-outer-wrap {
+        display: contents;
       }
 
-      /* Kategorier: 200 + 5 + 170 = 375 px */
-      #saleModal #colCategories,
-      #saleModal #colSubcategories {
-        position: absolute;
-        top: 42px;
-        height: 145px;
-        box-sizing: border-box !important;
-        border: 1px solid #ccc !important;
-        padding: 3px !important;
-        background: #fff;
-        overflow-y: auto;
-      }
       #saleModal #colCategories {
-        left: 5px;
-        width: 200px !important;
-      }
-      #saleModal #colSubcategories {
-        left: 210px;
-        width: 170px !important;
+        grid-area: cats;
+        width: 100%;
+        height: clamp(190px, 22vw, 225px);
+        min-width: 0;
+        border: 1px solid #b5b5b5;
+        padding: 3px;
+        background: #fff;
       }
 
-      /* Varevælger + dato/total */
-      #saleModal #colItems {
-        position: absolute;
-        left: 5px;
-        top: 192px;
-        width: 280px !important;
-        height: 120px !important;
-        box-sizing: border-box !important;
-        margin: 0 !important;
-        padding: 3px !important;
-        border: 1px solid #ccc !important;
+      #saleModal #colSubcategories {
+        grid-area: subs;
+        width: 100%;
+        height: clamp(190px, 22vw, 225px);
+        min-width: 0;
+        border: 1px solid #b5b5b5;
+        padding: 3px;
         background: #fff;
-        overflow-y: auto;
       }
+
+      #saleModal .modal-cat-header {
+        font-size: clamp(10px, 1.8vw, 14px);
+        padding: 4px 5px;
+      }
+
+      #saleModal .modal-sub-item {
+        font-size: clamp(10px, 1.8vw, 14px);
+        padding: 6px 6px;
+      }
+
+      #saleModal #colItems {
+        grid-area: items;
+        width: 100%;
+        height: clamp(145px, 18vw, 185px);
+        min-width: 0;
+        margin: 0;
+        border: 1px solid #b5b5b5;
+        padding: 4px;
+        background: #fff;
+      }
+
       #saleModal .modal-item-row {
-        min-height: 51px;
-        margin-bottom: 3px;
-        padding: 3px 5px;
+        min-height: 58px;
+        padding: 4px 6px;
+        margin-bottom: 5px;
       }
+
+      #saleModal .modal-item-left {
+        gap: 8px;
+        font-size: clamp(10px, 1.8vw, 14px);
+      }
+
       #saleModal .modal-item-left img {
-        width: 32px;
-        height: 42px;
+        width: 42px;
+        height: 54px;
+      }
+
+      #saleModal .modal-item-left span {
+        font-size: 11px;
       }
 
       #saleModal .right-date-total-box {
-        position: absolute;
-        left: 290px;
-        top: 192px;
-        width: 90px !important;
-        height: 120px !important;
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-start;
-        gap: 16px;
+        grid-area: date;
+        width: 100%;
+        height: auto;
+        min-width: 0;
+        align-self: center;
+        gap: 22px;
       }
-      #saleModal .form-group-custom {
-        width: 90px;
-        gap: 2px;
-      }
+
       #saleModal .form-group-custom label {
-        font-size: 11px;
-        line-height: 12px;
+        font-size: clamp(11px, 1.8vw, 15px);
       }
+
       #saleModal .date-box-wrap,
       #saleModal .total-box-wrap {
-        box-sizing: border-box !important;
-        width: 90px !important;
-        height: 28px !important;
+        width: 100%;
+        height: 40px;
+        min-width: 0;
       }
+
       #saleModal .date-box-wrap input {
-        padding: 0 2px 0 25px;
-        font-size: 9px;
+        min-width: 0;
+        padding-left: 29px;
+        font-size: clamp(10px, 1.7vw, 13px);
       }
+
       #saleModal .calendar-icon-btn,
       #saleModal .calendar-icon-btn img {
-        width: 18px;
-        height: 18px;
+        width: 23px;
+        height: 23px;
       }
+
       #saleModal .total-box-wrap {
-        gap: 3px;
-        padding: 0 4px;
-        font-size: 10px;
+        gap: 5px;
+        padding: 0 7px;
+        font-size: clamp(11px, 1.8vw, 15px);
         white-space: nowrap;
       }
 
-      /* Karrusel: 20 px pil + 5 px luft + 320 px kortfelt + 5 px luft + pil */
       #saleModal .carousel-outer-wrap {
-        position: absolute;
-        left: 5px;
-        top: 327px;
+        grid-area: carousel;
         display: flex;
         align-items: center;
+        width: 100%;
+        height: clamp(155px, 20vw, 190px);
+        min-width: 0;
         gap: 5px;
-        box-sizing: border-box;
-        width: 375px !important;
-        height: 121px !important;
-        margin: 0;
-        padding: 0;
-      }
-      #saleModal .carousel-arrow {
-        flex: 0 0 20px;
-        width: 20px !important;
-        height: 22px !important;
-      }
-      #saleModal .selected-strip {
-        box-sizing: border-box !important;
-        display: flex;
-        align-items: center;
-        flex: 0 0 320px;
-        width: 320px !important;
-        height: 121px !important;
-        gap: 5px;
-        padding: 0;
-        border: 0;
-        overflow-x: auto;
-        overflow-y: hidden;
-      }
-      #saleModal .selected-card {
-        box-sizing: border-box !important;
-        flex: 0 0 69px;
-        width: 69px !important;
-        height: 121px !important;
-        border: 0;
-      }
-      #saleModal .selected-card img {
-        box-sizing: border-box;
-        display: block;
-        width: 69px !important;
-        height: 92px !important;
-        object-fit: cover;
-      }
-      #saleModal .selected-card input {
-        box-sizing: border-box !important;
-        width: 69px !important;
-        height: 29px !important;
-        flex: 0 0 29px;
-        border: 1px solid #ccc !important;
-        padding: 1px;
-        font-size: 10px;
       }
 
-      /* Tre formularrækker: menu 133, ikon 25, input 202 px */
+      #saleModal .carousel-arrow {
+        width: 30px;
+        height: 42px;
+      }
+
+      #saleModal .selected-strip {
+        flex: 1;
+        min-width: 0;
+        width: auto;
+        height: 100%;
+        gap: 7px;
+        padding: 4px;
+      }
+
+      #saleModal .selected-card {
+        width: clamp(76px, 12vw, 108px);
+        height: calc(100% - 2px);
+      }
+
+      #saleModal .selected-card img {
+        width: 100%;
+        height: calc(100% - 40px);
+        object-fit: cover;
+      }
+
+      #saleModal .selected-card input {
+        width: 100%;
+        height: 39px;
+        font-size: clamp(10px, 1.7vw, 14px);
+      }
+
+      #saleModal .selected-remove {
+        top: 2px;
+        right: 4px;
+        font-size: 17px;
+      }
+
       #saleModal .form-grid-section {
-        position: absolute;
-        left: 5px;
-        top: 452px;
+        grid-area: details;
         display: flex;
         flex-direction: column;
-        gap: 0;
-        width: 375px !important;
-        height: 126px;
+        gap: 12px;
+        width: 100%;
         margin: 0;
-        padding: 0;
       }
+
       #saleModal .form-grid-row {
-        display: flex;
-        align-items: flex-end;
-        flex: 0 0 42px;
-        width: 375px !important;
-        height: 42px !important;
-        gap: 0;
-        margin: 0;
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) 40px minmax(0, 1.6fr);
+        align-items: end;
+        gap: 5px;
+        width: 100%;
+        height: auto;
+        min-height: 56px;
       }
-      #saleModal .col-menu-side {
-        flex: 0 0 133px;
-        width: 133px !important;
-        gap: 2px;
+
+      #saleModal .col-menu-side,
+      #saleModal .col-input-side {
+        width: 100%;
+        min-width: 0;
       }
+
       #saleModal .col-icon-side {
-        flex: 0 0 25px;
-        width: 25px !important;
-        height: 28px;
-        margin-left: 10px;
+        width: 40px;
+        height: 30px;
+        min-width: 0;
         padding: 0;
         justify-content: center;
       }
+
       #saleModal .col-icon-side img {
-        width: 25px !important;
-        height: 25px !important;
+        width: 30px;
+        height: 30px;
       }
-      #saleModal .col-input-side {
-        flex: 0 0 202px;
-        width: 202px !important;
-        margin-left: 5px;
-        gap: 2px;
-      }
-/* Menuens ydre ramme */
-#saleModal .menu-dd,
-#saleModal .menu-dd-btn,
-#saleModal .menu-dd-list {
-  box-sizing: border-box !important;
-  width: 133px !important;
-  min-width: 133px !important;
-  max-width: 133px !important;
-}
 
-#saleModal .menu-dd,
-#saleModal .menu-dd-btn {
-  height: 28px !important;
-}
-
-#saleModal .menu-dd-list {
-  height: auto !important;
-  max-height: 250px;
-  overflow-y: auto;
-  position: absolute !important;
-  top: auto !important;
-  bottom: 100% !important;
-  left: 0 !important;
-  margin-bottom: 2px !important;
-}
-
-/* Billederne */
-#saleModal .menu-dd-btn img.menu-img,
-#saleModal .menu-dd-opt img.menu-img {
-  box-sizing: border-box !important;
-  width: 131px !important;
-  height: 26px !important;
-}
-
-/* Rækkerne i den åbne menu */
-#saleModal .menu-dd-opt {
-  box-sizing: border-box !important;
-  width: 133px !important;
-  min-width: 133px !important;
-  max-width: 133px !important;
-}
       #saleModal .menu-dd,
       #saleModal .menu-dd-btn,
-      #saleModal .menu-dd-opt {
-        height: 28px !important;
-      }
-      #saleModal .menu-dd-btn img.menu-toggle-icon {
-        width: 17px !important;
-        height: 13px !important;
-        top: 7px;
-        right: 3px;
-      }
-      #saleModal .col-input-side input {
-        box-sizing: border-box !important;
-        width: 202px !important;
-        height: 28px !important;
-        padding: 3px 6px;
-        font-size: 10px;
+      #saleModal .menu-dd-btn img.menu-img,
+      #saleModal .menu-dd-opt,
+      #saleModal .menu-dd-opt img.menu-img {
+        width: 100% !important;
+        min-width: 0;
       }
 
-      /* Footer ligger 12 px fra modalens bund */
-      #saleModal .modal-footer-row {
-        position: absolute;
-        left: 5px;
-        top: 598px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        box-sizing: border-box;
-        width: 375px !important;
-        height: 22px !important;
-        margin: 0;
+      #saleModal .menu-dd,
+      #saleModal .menu-dd-btn,
+      #saleModal .menu-dd-opt,
+      #saleModal .menu-dd-btn img.menu-img,
+      #saleModal .menu-dd-opt img.menu-img {
+        height: 40px;
       }
+
+      #saleModal .menu-dd-btn img.menu-toggle-icon {
+        top: 11px;
+        right: 4px;
+      }
+
+      #saleModal .col-input-side input {
+        box-sizing: border-box;
+        width: 100% !important;
+        height: 40px;
+        font-size: 14px;
+      }
+
+      #saleModal .modal-footer-row {
+        grid-area: footer;
+        display: flex;
+        gap: 8px;
+        width: 100%;
+        height: auto;
+        min-height: 38px;
+        margin: 2px 0 0;
+      }
+
       #saleModal .footer-btn-left,
       #saleModal .footer-btn-right {
-        box-sizing: border-box;
-        flex: 0 0 80px;
-        width: 80px !important;
-        height: 22px !important;
-        font-size: 11px;
+        width: clamp(78px, 15vw, 105px);
+        height: 36px;
+        flex: 0 0 auto;
+        font-size: 13px;
       }
+
       #saleModal .footer-help-text {
-        flex: 1;
-        font-size: 9px;
-        white-space: nowrap;
+        min-width: 0;
+        font-size: clamp(9px, 1.6vw, 13px);
+        line-height: 1.25;
       }
+    }
+
+    /* Smalle telefoner: bevar samme rækkefølge og undgå vandret overflow. */
+    @media (max-width: 420px) {
+      #saleModal .modal-card { padding: 8px; }
+      #saleModal #saleForm { column-gap: 4px; row-gap: 8px; }
+      #saleModal .modal-cat-header { font-size: 9.5px; padding: 4px 3px; }
+      #saleModal .modal-sub-item { font-size: 9.5px; padding: 5px 3px; }
+      #saleModal .right-date-total-box { gap: 14px; }
+      #saleModal .form-grid-row {
+        grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1.35fr);
+        gap: 3px;
+      }
+      #saleModal .col-icon-side { width: 32px; }
+      #saleModal .col-icon-side img { width: 27px; height: 27px; }
+      #saleModal .footer-btn-left,
+      #saleModal .footer-btn-right { width: 72px; }
     }
 
     .lightbox-overlay {
@@ -1241,44 +1335,40 @@
             <span id="upImgPlaceholder" class="item-img-placeholder">Intet billede</span>
             <input type="file" id="upImage" accept="image/*" style="display:none;" onchange="handleItemImageChange('up', this)">
           </div>
+          <div class="item-cat-col" id="upPickerCats"></div>
+          <div class="item-sub-col" id="upPickerSubs"></div>
+        </div>
 
-          <div class="mobile-right-fields">
-            <div class="item-meta-row">
-              <div class="item-field-group title-grp">
-                <label for="upTitle">Titel:</label>
-                <input type="text" id="upTitle" class="item-border-input input-title-box" required placeholder="Varens titel">
-              </div>
+        <div class="item-meta-row">
+          <div class="item-field-group title-grp">
+            <label for="upTitle">Titel:</label>
+            <input type="text" id="upTitle" class="item-border-input input-title-box" required placeholder="Varens titel">
+          </div>
+          <div class="item-field-group brand-grp">
+            <label for="upBrand">Mærke:</label>
+            <div class="brand-input-row">
+              <img class="mobile-field-icon" src="https://lh3.googleusercontent.com/d/1hGIZnJYG8hYz2Tooa0rOFn-sFvIGTB3r" alt="">
+              <input type="text" id="upBrand" class="item-border-input input-brand-box" placeholder="Varemærke">
             </div>
-
-            <div class="mobile-sub-split">
-              <div class="mobile-brand-plat-col">
-                <div class="item-field-group brand-grp">
-                  <label for="upBrand">Mærke:</label>
-                  <input type="text" id="upBrand" class="item-border-input input-brand-box" placeholder="Varemærke">
-                </div>
-                <div class="item-platforms-row" id="upPlatformsRow"></div>
-              </div>
-
-              <div class="mobile-size-weight-col">
-                <div class="item-field-group size-grp">
-                  <label for="upSize">Størrelse:</label>
-                  <input type="text" id="upSize" class="item-border-input input-size-box" placeholder="Str.">
-                </div>
-                <div class="item-weight-group">
-                  <label for="upWeightInput">Vægt:</label>
-                  <div class="weight-input-wrap" id="upWeightWrap" onclick="focusWeightField('up')">
-                    <input type="text" id="upWeightInput" class="weight-raw-input" placeholder="0g" onblur="formatWeightField('up')" onkeydown="if(event.key==='Enter'){event.preventDefault();formatWeightField('up');}">
-                    <div id="upWeightDisplay" class="weight-formatted-display" style="display:none;"></div>
-                  </div>
-                </div>
-              </div>
-            </div>
+          </div>
+          <div class="item-field-group size-grp">
+            <label for="upSize">Størrelse:</label>
+            <input type="text" id="upSize" class="item-border-input input-size-box" placeholder="Str.">
           </div>
         </div>
 
-        <div class="mobile-cat-sub-row">
-          <div class="item-cat-col" id="upPickerCats"></div>
-          <div class="item-sub-col" id="upPickerSubs"></div>
+        <div class="item-bottom-row">
+          <div class="item-platforms-row" id="upPlatformsRow"></div>
+          <div class="item-weight-group">
+            <label for="upWeightInput">Vægt:</label>
+            <div class="weight-input-row">
+              <img class="mobile-field-icon" src="https://lh3.googleusercontent.com/d/1yKfu_NmhlXiEvIjebOMKdG5nXhWA4GVJ" alt="">
+              <div class="weight-input-wrap" id="upWeightWrap" onclick="focusWeightField('up')">
+                <input type="text" id="upWeightInput" class="weight-raw-input" placeholder="0.000g" onblur="formatWeightField('up')" onkeydown="if(event.key==='Enter'){event.preventDefault();formatWeightField('up');}">
+                <div id="upWeightDisplay" class="weight-formatted-display" style="display:none;"></div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div class="item-modal-actions">
@@ -1302,44 +1392,40 @@
             <span id="editActImgPlaceholder" class="item-img-placeholder">Intet billede</span>
             <input type="file" id="editActImage" accept="image/*" style="display:none;" onchange="handleItemImageChange('editAct', this)">
           </div>
+          <div class="item-cat-col" id="editActPickerCats"></div>
+          <div class="item-sub-col" id="editActPickerSubs"></div>
+        </div>
 
-          <div class="mobile-right-fields">
-            <div class="item-meta-row">
-              <div class="item-field-group title-grp">
-                <label for="editActTitle">Titel:</label>
-                <input type="text" id="editActTitle" class="item-border-input input-title-box" required placeholder="Varens titel">
-              </div>
+        <div class="item-meta-row">
+          <div class="item-field-group title-grp">
+            <label for="editActTitle">Titel:</label>
+            <input type="text" id="editActTitle" class="item-border-input input-title-box" required placeholder="Varens titel">
+          </div>
+          <div class="item-field-group brand-grp">
+            <label for="editActBrand">Mærke:</label>
+            <div class="brand-input-row">
+              <img class="mobile-field-icon" src="https://lh3.googleusercontent.com/d/1hGIZnJYG8hYz2Tooa0rOFn-sFvIGTB3r" alt="">
+              <input type="text" id="editActBrand" class="item-border-input input-brand-box" placeholder="Varemærke">
             </div>
-
-            <div class="mobile-sub-split">
-              <div class="mobile-brand-plat-col">
-                <div class="item-field-group brand-grp">
-                  <label for="editActBrand">Mærke:</label>
-                  <input type="text" id="editActBrand" class="item-border-input input-brand-box" placeholder="Varemærke">
-                </div>
-                <div class="item-platforms-row" id="editActPlatformsRow"></div>
-              </div>
-
-              <div class="mobile-size-weight-col">
-                <div class="item-field-group size-grp">
-                  <label for="editActSize">Størrelse:</label>
-                  <input type="text" id="editActSize" class="item-border-input input-size-box" placeholder="Str.">
-                </div>
-                <div class="item-weight-group">
-                  <label for="editActWeightInput">Vægt:</label>
-                  <div class="weight-input-wrap" id="editActWeightWrap" onclick="focusWeightField('editAct')">
-                    <input type="text" id="editActWeightInput" class="weight-raw-input" placeholder="0g" onblur="formatWeightField('editAct')" onkeydown="if(event.key==='Enter'){event.preventDefault();formatWeightField('editAct');}">
-                    <div id="editActWeightDisplay" class="weight-formatted-display" style="display:none;"></div>
-                  </div>
-                </div>
-              </div>
-            </div>
+          </div>
+          <div class="item-field-group size-grp">
+            <label for="editActSize">Størrelse:</label>
+            <input type="text" id="editActSize" class="item-border-input input-size-box" placeholder="Str.">
           </div>
         </div>
 
-        <div class="mobile-cat-sub-row">
-          <div class="item-cat-col" id="editActPickerCats"></div>
-          <div class="item-sub-col" id="editActPickerSubs"></div>
+        <div class="item-bottom-row">
+          <div class="item-platforms-row" id="editActPlatformsRow"></div>
+          <div class="item-weight-group">
+            <label for="editActWeightInput">Vægt:</label>
+            <div class="weight-input-row">
+              <img class="mobile-field-icon" src="https://lh3.googleusercontent.com/d/1yKfu_NmhlXiEvIjebOMKdG5nXhWA4GVJ" alt="">
+              <div class="weight-input-wrap" id="editActWeightWrap" onclick="focusWeightField('editAct')">
+                <input type="text" id="editActWeightInput" class="weight-raw-input" placeholder="0g" onblur="formatWeightField('editAct')" onkeydown="if(event.key==='Enter'){event.preventDefault();formatWeightField('editAct');}">
+                <div id="editActWeightDisplay" class="weight-formatted-display" style="display:none;"></div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div class="item-modal-actions">
@@ -1561,6 +1647,7 @@
       return [];
     }
 
+    // State for "Tilføj ny vare" and "Rediger vare" modals
     const itemModalState = {
       up: {
         cat: categoriesData[0].name,
@@ -1951,6 +2038,7 @@
       try {
         await fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify(payload) });
 
+        // Opdater lokal vare med det samme, så ændringer som vægt er synlige med det samme
         const localIdx = activeItems.findIndex(i => String(i.active_id) === String(itemId));
         if (localIdx !== -1) {
           activeItems[localIdx] = {
