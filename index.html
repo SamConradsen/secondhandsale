@@ -1477,11 +1477,11 @@
         <div class="mid-section-row">
           <div class="carousel-outer-wrap">
             <button type="button" class="carousel-arrow" id="carouselPrevBtn" onclick="scrollCarousel(-1)">
-              <img src="https://lh3.googleusercontent.com/d/14qW_bZ95diK9ysDB8sVwo6vByW8b-S7l" alt="Forrige">
+              <img src="https://lh3.googleusercontent.com/d/1rrJ_dlf8o7FRpy1Q_1e-53NXuUZKiZWT" alt="Forrige">
             </button>
             <div class="selected-strip" id="selectedBundleStrip" onscroll="updateCarouselButtons()"></div>
             <button type="button" class="carousel-arrow" id="carouselNextBtn" onclick="scrollCarousel(1)">
-              <img src="https://lh3.googleusercontent.com/d/1t5hyzZNzJIIclEtzhxW2AsB848aoVfQB" alt="Næste">
+              <img src="https://lh3.googleusercontent.com/d/17LslwTEk7Kjujz-tX0-CsMDKoJvU_K1H" alt="Næste">
             </button>
           </div>
 
@@ -1490,7 +1490,7 @@
               <label>Salgsdato:</label>
               <div class="date-box-wrap">
                 <button type="button" class="calendar-icon-btn" onclick="openDatePicker('saleDate')">
-                  <img src="https://lh3.googleusercontent.com/d/1swUxEkBoj-TiLs_ASCU3cYQOAoHFAJ8a" alt="Kalender">
+                  <img src="https://lh3.googleusercontent.com/d/1Q7NzxKRDmTKddZ7DQMVc8Wd-OywtI37T" alt="Kalender">
                 </button>
                 <input type="text" id="saleDate" placeholder="DD/MM/ÅÅÅÅ" onblur="normalizeDateInput(this)" required>
                 <input type="date" id="saleDateHiddenPicker" class="hidden-date-picker" onchange="onDatePicked('saleDate', this)">
@@ -1516,7 +1516,7 @@
               </div>
             </div>
             <div class="col-icon-side">
-              <img id="salePlatformIcon" src="https://lh3.googleusercontent.com/d/1bTixSTAXIgVM6RUs2q8NTB1d1Wt8HA2b" alt="">
+              <img id="salePlatformIcon" src="https://lh3.googleusercontent.com/d/1mFVBFM7LK_b4GVPsayJjMuNqZUaI07uN" alt="">
             </div>
             <div class="col-input-side">
               <div class="form-group-custom">
@@ -1534,7 +1534,7 @@
               </div>
             </div>
             <div class="col-icon-side">
-              <img src="https://lh3.googleusercontent.com/d/1PSa88dIVSFeaPFeSWYqdYaz8bYDDv389" alt="">
+              <img src="https://lh3.googleusercontent.com/d/1ekRLFRbRV5MK1o9px_iws2WNZtV9Iy38" alt="">
             </div>
             <div class="col-input-side">
               <div class="form-group-custom">
@@ -1552,7 +1552,7 @@
               </div>
             </div>
             <div class="col-icon-side">
-              <img src="https://lh3.googleusercontent.com/d/1tuUznNzSqi-9vQy3uoyZjqn6AZLRB23L" alt="">
+              <img src="https://lh3.googleusercontent.com/d/10NUZqtlbVOhmIItm7ZjmkTHl-z5q4lF9" alt="">
             </div>
             <div class="col-input-side">
               <div class="form-group-custom">
@@ -1584,8 +1584,8 @@
 
     const EDIT_ICON_ID = "1dCdtQhFWGTtfWWeTPFyWqUHhQB7Vr6-G";
     const SOLD_ICON_ID = "1u35zr6GCLPrAS0JC5BKOx25HDom51nOp";
-    const OPEN_MENU_ID = "17AQif3tF6XL23nYSNxL4zp63ubAofVZT";
-    const CLOSE_MENU_ID = "1dN3751CkVUVFntQj9U20H-xHSPY-8aUL";
+    const OPEN_MENU_ID = "1u-lgXzUz_x8aK6s-KdUK9LXMiMTNfJG9";
+    const CLOSE_MENU_ID = "1751dTIcW6a6Pn1BeZ9ZExaoF0e29BCIK";
 
     const categoriesData = [
       { name: "Dresses & skirts", subs: ["Strapless dress", "Mini dress", "Tank dress", "Part sleeve dress", "Full sleeve dress", "Mini skirt", "Maxi skirt"] },
@@ -2537,7 +2537,7 @@
       const platformObj = getModalOptions('platform').find(p => p.value.toLowerCase() === String(val).trim().toLowerCase());
       const iconEl = document.getElementById('salePlatformIcon');
       if (iconEl) {
-        iconEl.src = gImg(platformObj && platformObj.userId ? platformObj.userId : "1bTixSTAXIgVM6RUs2q8NTB1d1Wt8HA2b");
+        iconEl.src = gImg(platformObj && platformObj.userId ? platformObj.userId : "1mFVBFM7LK_b4GVPsayJjMuNqZUaI07uN");
       }
     }
 
