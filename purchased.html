@@ -18,24 +18,66 @@
       background: #111 var(--bg-image) no-repeat center center fixed;
       background-size: cover; color: #eee; padding: 0 20px 20px 20px;
     }
+    /* ============================================================
+       DESKTOP TOPMENU (> 768px)
+       ============================================================ */
     header.desktop-header {
-      display: flex; justify-content: space-between; align-items: center; gap: 16px;
-      margin-bottom: 0; background: rgba(0,0,0,0.65); padding: 12px 18px;
-      backdrop-filter: blur(8px); position: relative; z-index: 60;
+      position: relative;
+      z-index: 60;
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      height: 42px;
+      padding: 5px 20px;
+      margin-bottom: 10px;
+      background: #000000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
     }
     header.desktop-header h2 {
-      white-space: nowrap; flex-shrink: 0;
+      font-family: var(--avant-font);
+      font-size: 25pt;
+      font-weight: 600;
+      line-height: 1;
+      color: #ffffff;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin: 0;
+    }
+    .desk-search-group {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      max-width: 480px;
     }
     .desk-search-wrap {
-      flex: 1; max-width: 460px; position: relative; display: flex; align-items: center;
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
     }
     .desk-search-input {
-      width: 100%; height: 32px; padding: 0 28px 0 10px;
-      background: #141416; border: 1px solid #444; color: #fff;
-      font-size: 12.5px; font-family: inherit; outline: none;
+      width: 100%;
+      height: 32px;
+      padding: 0 28px 0 10px;
+      background: #141416;
+      border: 1px solid #444;
+      color: #fff;
+      font-size: 12.5px;
+      font-family: inherit;
+      outline: none;
     }
     .desk-search-input:focus { border-color: #4287F5; }
     .desk-search-input::placeholder { color: #9a9aa2; }
+    .desk-search-icon {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      flex-shrink: 0;
+      display: block;
+    }
     .search-clear-btn {
       position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
       background: transparent; border: none; color: #aaa; font-size: 14px;
@@ -47,12 +89,12 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-shrink: 0;
     }
     .nav-btn {
-      background: #fff; color: #111; padding: 0 14px; height: 32px; border-radius: 0;
-      text-decoration: none; font-weight: 600; font-size: 13px; line-height: 1;
+      background: #fff; color: #111; padding: 0 12px; height: 32px; border-radius: 0;
+      text-decoration: none; font-weight: 600; font-size: 12px; line-height: 1;
       font-family: inherit; cursor: pointer; border: none;
       display: inline-flex; align-items: center; justify-content: center;
       white-space: nowrap;
@@ -63,13 +105,25 @@
     .nav-btn.btn-add-purchase:hover {
       background: #3371d4;
     }
-    .platform-dropdown-wrap { position: relative; display: inline-flex; align-items: center; }
-    .platform-toggle-btn {
-      background: transparent; border: 1px solid #444; padding: 2px; height: 32px;
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    .header-icon-btn {
+      width: 32px;
+      height: 32px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
-    .platform-toggle-btn:hover { border-color: #777; }
-    .platform-toggle-btn img { height: 26px; width: auto; object-fit: contain; display: block; }
+    .header-icon-btn img {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      display: block;
+    }
+    .platform-dropdown-wrap { position: relative; display: inline-flex; align-items: center; }
     .platform-dropdown-panel {
       display: none; position: absolute; top: calc(100% + 6px); right: 0; background: #1a1a1a;
       border: 1px solid #444; padding: 6px; width: max-content;
@@ -83,6 +137,77 @@
     }
     .filter-plat-btn img { height: 100%; width: auto; display: block; }
     .filter-plat-btn.off img { filter: brightness(35%) grayscale(85%); opacity: 0.6; }
+
+    /* Ramme omkring åbne menuer med 1px afstand til feltet */
+    .desk-menu-dd-list,
+    .desk-status-dd-list,
+    .mob-menu-dd-list,
+    .mob-status-dd-list {
+      border: 1px solid #888888;
+      background: #ffffff;
+      padding: 0;
+      gap: 0;
+    }
+    .desk-menu-dd-list { bottom: calc(100% + 1px); }
+    .mob-menu-dd-list  { bottom: calc(100% + 1px); }
+    .desk-status-dd-list { top: calc(100% + 1px); bottom: auto; flex-direction: column; }
+    .mob-status-dd-list  { top: calc(100% + 1px); bottom: auto; flex-direction: column; }
+
+    .desk-menu-dd-opt, .desk-status-dd-opt,
+    .mob-menu-dd-opt,  .mob-status-dd-opt {
+      border: none !important;
+      margin: 0;
+    }
+
+    /* Toggle i åben ordrestatus-menu */
+    .desk-status-dd-list.open,
+    .mob-status-dd-list.open {
+      overflow: visible;
+    }
+    .desk-status-dd-list.open,
+    .mob-status-dd-list.open {
+      position: absolute;
+    }
+    .status-extra-toggle-btn {
+      position: fixed;
+      bottom: auto;
+      top: 0;
+      right: 0;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      z-index: 1000001;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    #dd_desk_status,
+    #dd_mob_status {
+      position: relative;
+    }
+    #dd_desk_status:has(.desk-status-dd-list.open) .status-extra-toggle-btn {
+      display: inline-flex;
+      width: 28px;
+      height: 15px;
+      bottom: auto;
+      top: 0;
+      right: 0;
+    }
+    #dd_mob_status:has(.mob-status-dd-list.open) .status-extra-toggle-btn {
+      display: inline-flex;
+      width: 22px;
+      height: 11px;
+      bottom: calc(100% + 2px);
+      top: auto;
+      right: 0;
+    }
+    .status-extra-toggle-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
 
     /* ============================================================
        MOBIL TOPMENU & SØGEBAR (<= 768px)
@@ -102,10 +227,11 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        width: 100%;
-        min-height: 52px;
-        margin: 0;
-        padding: 8px 10px;
+        width: 100vw;
+        margin-left: calc(50% - 50vw);
+        height: 37px;
+        margin-bottom: 8px;
+        padding: 5px 10px;
         gap: 6px;
         background: #000000;
         color: #ffffff;
@@ -115,8 +241,8 @@
       }
       .mob-header-title {
         font-family: var(--avant-font);
-        font-size: 20px;
-        font-weight: 700;
+        font-size: 16pt;
+        font-weight: 600;
         line-height: 1;
         color: #ffffff;
         margin: 0;
@@ -126,17 +252,17 @@
       .mob-header-controls {
         display: flex;
         align-items: center;
-        gap: 6px;
+        gap: 5px;
         flex-shrink: 0;
       }
       .mob-top-btn {
-        height: 32px;
-        padding: 0 8px;
+        height: 27px;
+        padding: 0 7px;
         border: none;
         border-radius: 0;
         text-decoration: none;
         font-family: var(--avant-font);
-        font-size: 12px;
+        font-size: 11px;
         font-weight: 700;
         line-height: 1;
         white-space: nowrap;
@@ -154,11 +280,10 @@
         color: #000000;
       }
       .mob-icon-btn {
-        width: 32px;
-        height: 32px;
-        background: #1b1b1e;
-        border: 1px solid #444;
-        color: #ffffff;
+        width: 27px;
+        height: 27px;
+        background: transparent;
+        border: none;
         padding: 0;
         cursor: pointer;
         display: inline-flex;
@@ -166,40 +291,20 @@
         justify-content: center;
         flex-shrink: 0;
       }
-      .mob-icon-btn.active {
-        border-color: #4387F5;
-        background: #162642;
-      }
-      .mob-icon-btn svg {
-        width: 16px;
-        height: 16px;
+      .mob-icon-btn img {
+        width: 27px;
+        height: 27px;
+        object-fit: contain;
         display: block;
       }
       .mob-plat-wrap {
         position: relative;
-        width: 32px;
-        height: 32px;
+        width: 27px;
+        height: 27px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
-      }
-      .mob-plat-toggle-btn {
-        width: 32px;
-        height: 32px;
-        background: #1b1b1e;
-        border: 1px solid #444;
-        padding: 2px;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-      .mob-plat-toggle-btn img {
-        width: 24px;
-        height: 24px;
-        object-fit: contain;
-        display: block;
       }
       .mob-plat-panel {
         display: none;
@@ -221,7 +326,7 @@
       .mobile-search-drawer {
         display: none;
         width: 100%;
-        margin: 0;
+        margin: 0 0 8px 0;
         padding: 8px 10px;
         background: rgba(0, 0, 0, 0.85);
         border: 1px solid #333;
@@ -251,6 +356,21 @@
       .mob-search-input::placeholder {
         color: #9a9aa2;
       }
+    }
+
+    /* Filter til annullerede ordrer */
+    .cancelled-filter-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      z-index: 12;
+    }
+    .sale-price-text.is-cancelled {
+      text-decoration: line-through;
+      color: #888;
     }
 
     .grid {
@@ -996,7 +1116,7 @@
       #purchaseModal {
         padding: 10px 0;
         overflow-y: auto;
-        align-items: flex-start;
+        align-items: center;
       }
 
       .mobile-only-modal-card {
@@ -1599,32 +1719,48 @@
         cursor: not-allowed;
       }
     }
-  </style>
+  
+    /* Statusmenu-faner passer inden for én samlet ramme: ingen individuelle borders/gaps. */
+    .desk-status-dd-list { box-sizing: border-box; width: 287px; border: 1px solid #888888; padding: 0; gap: 0; }
+    .desk-status-dd-list .desk-status-dd-opt { box-sizing: border-box; width: 285px; height: 37px; flex: 0 0 37px; border: none !important; margin: 0; padding: 0; }
+    .desk-status-dd-list .desk-status-dd-opt img.desk-st-opt-img { width: 285px; height: 37px; }
+    .mob-status-dd-list { box-sizing: border-box; width: 187px; border: 1px solid #888888; padding: 0; gap: 0; }
+    .mob-status-dd-list .mob-status-dd-opt { box-sizing: border-box; width: 185px; height: 26px; flex: 0 0 26px; border: none !important; margin: 0; padding: 0; }
+    .mob-status-dd-list .mob-status-dd-opt img.mob-st-opt-img { width: 185px; height: 26px; }
+
+</style>
 </head>
 <body>
 
   <!-- DESKTOP HEADER -->
   <header class="desktop-header">
-    <h2>Købte Varer</h2>
+    <h2>Purchased articles</h2>
 
-    <div class="desk-search-wrap">
-      <input
-        type="search"
-        id="deskSearchInput"
-        class="desk-search-input"
-        placeholder="Søg i titel, sælger, brugernavn, mærke, fragt, land, platform, dato, pakkenr..."
-        oninput="handleSearchInput(this.value)"
-      >
-      <button type="button" id="deskSearchClear" class="search-clear-btn" onclick="clearSearch()" title="Ryd søgning">&times;</button>
+    <div class="desk-search-group">
+      <div class="desk-search-wrap">
+        <input
+          type="search"
+          id="deskSearchInput"
+          class="desk-search-input"
+          placeholder="Søg i titel, sælger, brugernavn, mærke, fragt, land, platform, dato, osv."
+          oninput="handleSearchInput(this.value)"
+        >
+        <button type="button" id="deskSearchClear" class="search-clear-btn" onclick="clearSearch()" title="Ryd søgning">&times;</button>
+      </div>
+      <img class="desk-search-icon" src="https://lh3.googleusercontent.com/d/1faEOwLGVnkxgLWoLzLC7JP-Hk9Kjhupa" alt="Søg">
     </div>
 
     <div class="header-actions">
-      <button class="nav-btn btn-add-purchase" onclick="openNewPurchaseModal()">+ Tilføj køb</button>
-      <a class="nav-btn" href="index.html">&#8672; Aktive varer</a>
-      <a class="nav-btn" href="sold.html">&larr; Solgte varer</a>
+      <button class="nav-btn btn-add-purchase" onclick="openNewPurchaseModal()">+ Add purchase</button>
+      <a class="nav-btn" href="index.html">&#8672; Active articles</a>
+      <a class="nav-btn" href="sold.html">&larr; Sold articles</a>
+
+      <button type="button" class="header-icon-btn" onclick="openStatsPlaceholder()" title="Statistics">
+        <img src="https://lh3.googleusercontent.com/d/1LKSeczvUvzdPz6L6t5xpoDTjD9a9LVzG" alt="Stats">
+      </button>
 
       <div class="platform-dropdown-wrap" id="platformDropdownWrap">
-        <button type="button" class="platform-toggle-btn" onclick="togglePlatformDropdown(event)" title="Vis/skjul platforme">
+        <button type="button" class="header-icon-btn" onclick="togglePlatformDropdown(event)" title="Vis/skjul platforme">
           <img src="https://lh3.googleusercontent.com/d/1l85Oai8CUQ-Ghf_RSCFv12OCtunSCYJv" alt="Vis/skjul platforme">
         </button>
         <div class="platform-dropdown-panel" id="platformDropdownPanel">
@@ -1636,21 +1772,22 @@
 
   <!-- MOBIL TOPMENU -->
   <div class="mobile-top-header">
-    <div class="mob-header-title">Købt</div>
+    <div class="mob-header-title">Purchased</div>
     <div class="mob-header-controls">
-      <button type="button" class="mob-top-btn btn-blue" onclick="openNewPurchaseModal()">+ Tilføj</button>
-      <a class="mob-top-btn btn-white" href="index.html">&#8672; Aktiv</a>
-      <a class="mob-top-btn btn-white" href="sold.html">&larr; Solgt</a>
-
       <button type="button" id="mobSearchToggleBtn" class="mob-icon-btn" onclick="toggleMobileSearch()" title="Søg">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="11" cy="11" r="7"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg>
+        <img src="https://lh3.googleusercontent.com/d/1M3OjUdvgS1kGoSfqTWEl-CAFH-IRYec5" alt="Søg">
+      </button>
+
+      <button type="button" class="mob-top-btn btn-blue" onclick="openNewPurchaseModal()">+ Add</button>
+      <a class="mob-top-btn btn-white" href="index.html">&#8672; Active</a>
+      <a class="mob-top-btn btn-white" href="sold.html">&larr; Sold</a>
+
+      <button type="button" class="mob-icon-btn" onclick="openStatsPlaceholder()" title="Statistics">
+        <img src="https://lh3.googleusercontent.com/d/1LKSeczvUvzdPz6L6t5xpoDTjD9a9LVzG" alt="Stats">
       </button>
 
       <div class="mob-plat-wrap" id="mobPlatformDropdownWrap">
-        <button type="button" class="mob-plat-toggle-btn" onclick="toggleMobPlatformDropdown(event)" title="Vis/skjul platforme">
+        <button type="button" class="mob-icon-btn" onclick="toggleMobPlatformDropdown(event)" title="Vis/skjul platforme">
           <img src="https://lh3.googleusercontent.com/d/1l85Oai8CUQ-Ghf_RSCFv12OCtunSCYJv" alt="Vis/skjul platforme">
         </button>
         <div class="mob-plat-panel" id="mobPlatformDropdownPanel">
@@ -2049,6 +2186,15 @@
     const ARROW_ICON_ID = "17LslwTEk7Kjujz-tX0-CsMDKoJvU_K1H";
     const TRACKING_ICON_ID = "10NUZqtlbVOhmIItm7ZjmkTHl-z5q4lF9";
     const NAME_ICON_ID = "1ekRLFRbRV5MK1o9px_iws2WNZtV9Iy38";
+    const FILTER_CANCELLED_ID = "11SBvoH_sPoH55xGQTjHuRzHe-3paAQ3N";
+    const TOGGLE_ACTIVE_ID = "1qrvVjnO2S40Jz30iGN_Rt6kzI-8kbVhF";
+    const TOGGLE_INACTIVE_ID = "1gngXUvbfm0XoCLd77nW4ekA-NP5Hgm0l";
+    const PURCHASE_PRIMARY_STATUSES = new Set(["purchased", "shipped", "readyforpickup", "received", "complete"]);
+    let showExtraPurchaseStatuses = false;
+
+    function openStatsPlaceholder() {
+      alert("Stats-funktionen er under opbygning.");
+    }
 
     /* Desktop dropdown-pile */
     const OPEN_MENU_ID = "1u-lgXzUz_x8aK6s-KdUK9LXMiMTNfJG9";
@@ -2060,6 +2206,7 @@
     const MOB_OPEN_MENU_ID = "1u-lgXzUz_x8aK6s-KdUK9LXMiMTNfJG9";
     const MOB_CLOSE_MENU_ID = "1751dTIcW6a6Pn1BeZ9ZExaoF0e29BCIK";
     const MOB_DEFAULT_USER_ICON_ID = "1mFVBFM7LK_b4GVPsayJjMuNqZUaI07uN";
+    
 
     /* Ordrestatus ikoner til item card, 70% af item card bredde [desktop] */
     const PURCHASE_STATUS_OPTIONS = [
@@ -2461,6 +2608,7 @@
         const origObj = ORIGIN_OPTIONS.find(d => d.value.toLowerCase() === String(item.origin || '').trim().toLowerCase());
         const statusList = mobile ? MOB_CARD_STATUS_OPTIONS : PURCHASE_STATUS_OPTIONS;
         const statusObj = statusList.find(s => s.value.toLowerCase() === String(item.status || '').trim().toLowerCase()) || statusList[0];
+        const isCancelled = String(item.status || '').trim().toLowerCase() === 'cancelled';
         const userIconId = platObj ? platObj.userIcon : DEFAULT_USER_ICON_ID;
 
         let displayTotalStr = "";
@@ -2489,6 +2637,7 @@
                 <img src="${gImg(EDIT_BUTTON_ID)}" alt="Rediger">
               </button>
               ${item.image_id ? `<img class="main-item-img" src="${gImg(item.image_id)}" alt="">` : '<div style="color:#777; text-align:center; padding-top:100px;">Mangler</div>'}
+              ${isCancelled ? `<img class="cancelled-filter-overlay" src="${gImg(FILTER_CANCELLED_ID)}" alt="Cancelled">` : ''}
               <div class="card-status-badge"><img src="${gImg(statusObj.iconId)}" alt="${statusObj.value}"></div>
               <div class="order-overlay-label ${isBundle ? 'is-bundle' : ''}" style="${isBundle ? `background:${bundleColorMap[item.id]};` : ''}">
                 KØB #${item.id}
@@ -2508,7 +2657,7 @@
                 </div>
                 <div class="date-price-row">
                   <span class="sale-date-text">${formatDanishDate(item.purchase_date)}</span>
-                  <span class="sale-price-text">${displayTotalStr}</span>
+                  <span class="sale-price-text ${isCancelled ? 'is-cancelled' : ''}">${displayTotalStr}</span>
                 </div>
                 <div class="buyer-info-block">
                   <div class="icon-text-row">
@@ -2563,10 +2712,22 @@
       renderMobileStatusDropdown(mobMenuSt);
     }
 
+    function toggleExtraPurchaseStatuses(e, isMobile) {
+      e.stopPropagation();
+      showExtraPurchaseStatuses = !showExtraPurchaseStatuses;
+      syncStatusDisplay();
+      const selector = isMobile ? '#dd_mob_status .mob-status-dd-list' : '#dd_desk_status .desk-status-dd-list';
+      const list = document.querySelector(selector);
+      if (list) { list.classList.add('open'); requestAnimationFrame(() => positionPurchaseStatusToggle(list, isMobile)); }
+    }
+
     function renderDesktopStatusDropdown(currentMenuSt) {
       const container = document.getElementById('dd_desk_status');
       if (!container) return;
       const st = currentMenuSt || DESK_STATUS_MENU_OPTIONS[currentPurchaseStatusIdx] || DESK_STATUS_MENU_OPTIONS[0];
+      const visibleOptions = DESK_STATUS_MENU_OPTIONS
+        .map((opt, idx) => ({ opt, idx }))
+        .filter(({ opt }) => showExtraPurchaseStatuses || PURCHASE_PRIMARY_STATUSES.has(opt.value.toLowerCase()));
 
       container.innerHTML = `
         <div class="desk-status-dd-btn" onclick="toggleDesktopStatusDropdown(event)">
@@ -2574,13 +2735,28 @@
           <img class="desk-st-toggle" src="${gImg(OPEN_MENU_ID)}" alt="">
         </div>
         <div class="desk-status-dd-list">
-          ${DESK_STATUS_MENU_OPTIONS.map((opt, idx) => `
+          <button type="button" class="status-extra-toggle-btn" onclick="toggleExtraPurchaseStatuses(event, false)" title="Vis/skjul ekstra statusser">
+            <img src="${gImg(showExtraPurchaseStatuses ? TOGGLE_ACTIVE_ID : TOGGLE_INACTIVE_ID)}" alt="Toggle">
+          </button>
+          ${visibleOptions.map(({ opt, idx }) => `
             <div class="desk-status-dd-opt" onclick="selectDesktopStatusDropdown(${idx})">
               <img class="desk-st-opt-img" src="${gImg(opt.iconId)}" alt="${opt.value}">
             </div>
           `).join('')}
         </div>
       `;
+    }
+
+    function positionPurchaseStatusToggle(list, mobile) {
+      if (!list || !list.classList.contains('open')) return;
+      const btn = list.querySelector('.status-extra-toggle-btn');
+      if (!btn) return;
+      const r = list.parentElement.getBoundingClientRect(); // den oprindelige statusmenu-ramme, ikke fanerne
+      const w = mobile ? 22 : 28;
+      const h = mobile ? 11 : 15;
+      btn.style.left = (r.right - w) + 'px';
+      btn.style.top = (r.top - h - 1) + 'px';
+      btn.style.right = 'auto';
     }
 
     function toggleDesktopStatusDropdown(e) {
@@ -2591,6 +2767,7 @@
       if (!list) return;
       list.classList.toggle('open');
       if (icon) icon.src = list.classList.contains('open') ? gImg(CLOSE_MENU_ID) : gImg(OPEN_MENU_ID);
+      if (list.classList.contains('open')) requestAnimationFrame(() => positionPurchaseStatusToggle(list, false));
     }
 
     function selectDesktopStatusDropdown(idx) {
@@ -2602,6 +2779,9 @@
       const container = document.getElementById('dd_mob_status');
       if (!container) return;
       const st = currentMenuSt || MOB_STATUS_MENU_OPTIONS[currentPurchaseStatusIdx] || MOB_STATUS_MENU_OPTIONS[0];
+      const visibleOptions = MOB_STATUS_MENU_OPTIONS
+        .map((opt, idx) => ({ opt, idx }))
+        .filter(({ opt }) => showExtraPurchaseStatuses || PURCHASE_PRIMARY_STATUSES.has(opt.value.toLowerCase()));
 
       container.innerHTML = `
         <div class="mob-status-dd-btn" onclick="toggleMobileStatusDropdown(event)">
@@ -2609,7 +2789,10 @@
           <img class="mob-st-toggle" src="${gImg(MOB_OPEN_MENU_ID)}" alt="">
         </div>
         <div class="mob-status-dd-list">
-          ${MOB_STATUS_MENU_OPTIONS.map((opt, idx) => `
+          <button type="button" class="status-extra-toggle-btn" onclick="toggleExtraPurchaseStatuses(event, true)" title="Vis/skjul ekstra statusser">
+            <img src="${gImg(showExtraPurchaseStatuses ? TOGGLE_ACTIVE_ID : TOGGLE_INACTIVE_ID)}" alt="Toggle">
+          </button>
+          ${visibleOptions.map(({ opt, idx }) => `
             <div class="mob-status-dd-opt" onclick="selectMobileStatusDropdown(${idx})">
               <img class="mob-st-opt-img" src="${gImg(opt.iconId)}" alt="${opt.value}">
             </div>
@@ -2626,6 +2809,7 @@
       if (!list) return;
       list.classList.toggle('open');
       if (icon) icon.src = list.classList.contains('open') ? gImg(MOB_CLOSE_MENU_ID) : gImg(MOB_OPEN_MENU_ID);
+      if (list.classList.contains('open')) requestAnimationFrame(() => positionPurchaseStatusToggle(list, true));
     }
 
     function selectMobileStatusDropdown(idx) {
@@ -2668,8 +2852,9 @@
         previewUrl: ""
       }];
       currentItemIdx = 0;
-      currentPurchaseStatusIdx = 0;
-      syncStatusDisplay();
+   currentPurchaseStatusIdx = 0;
+   showExtraPurchaseStatuses = false;
+   syncStatusDisplay();
 
       let now = new Date();
       const todayStr = `${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()}`;
@@ -2726,9 +2911,11 @@
       currentItemIdx = foundIdx >= 0 ? foundIdx : 0;
 
       const primary = matchingItems[0];
-      const existingStatusIdx = PURCHASE_STATUS_OPTIONS.findIndex(s => s.value.toLowerCase() === String(primary.status || '').trim().toLowerCase());
-      currentPurchaseStatusIdx = existingStatusIdx >= 0 ? existingStatusIdx : 0;
-      syncStatusDisplay();
+   const existingStatusIdx = PURCHASE_STATUS_OPTIONS.findIndex(s => s.value.toLowerCase() === String(primary.status || '').trim().toLowerCase());
+   currentPurchaseStatusIdx = existingStatusIdx >= 0 ? existingStatusIdx : 0;
+   const currentStatusVal = (PURCHASE_STATUS_OPTIONS[currentPurchaseStatusIdx] || PURCHASE_STATUS_OPTIONS[0]).value.toLowerCase();
+   showExtraPurchaseStatuses = !PURCHASE_PRIMARY_STATUSES.has(currentStatusVal);
+   syncStatusDisplay();
 
       const dateStr = formatDanishDate(primary.purchase_date);
       const shipPriceStr = formatDanishPrice(primary.shipping_price);
@@ -3148,6 +3335,7 @@
       const icon = document.querySelector(`#${containerId} .mob-dd-toggle`);
       list.classList.toggle('open');
       if (icon) icon.src = list.classList.contains('open') ? gImg(MOB_CLOSE_MENU_ID) : gImg(MOB_OPEN_MENU_ID);
+      if (list.classList.contains('open')) requestAnimationFrame(() => positionPurchaseStatusToggle(list, true));
     }
 
     function selectMobileDropdown(containerId, key, val) {
