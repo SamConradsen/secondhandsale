@@ -7,35 +7,76 @@
   <style>
     :root {
       --bg-image: url('https://lh3.googleusercontent.com/d/1OCMi6ercH1tisFW6oVOidKwVX1rNS_Hn');
+      --avant-font: 'AvantGarde Bk BT Demi', 'AvantGarde Bk BT', 'ITC Avant Garde Gothic', 'Century Gothic', sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: #111 var(--bg-image) no-repeat center center fixed;
       background-size: cover; color: #eee; padding: 0 20px 20px 20px;
-      padding-top: 64px;
     }
 
+    /* TOP MENU – samme opbygning som sold.html og purchased.html */
     header {
-      position: fixed; top: 0; left: 0; width: 100%;
-      display: flex; justify-content: space-between; align-items: center;
-      background: rgba(17, 17, 17, 0.92); padding: 10px 20px;
-      backdrop-filter: blur(10px); z-index: 1000;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.15); gap: 15px; flex-wrap: nowrap;
+      position: relative; z-index: 1000; width: 100vw; margin-left: calc(50% - 50vw);
+      height: 42px; padding: 5px 20px; margin-bottom: 10px; background: #000000;
+      display: grid; grid-template-columns: minmax(max-content, 27%) minmax(0, 480px) 1fr;
+      align-items: center; column-gap: 12px;
     }
-    .header-title-area h2 { font-size: 18px; white-space: nowrap; }
+    .header-title-area h2.desktop-title {
+      font-family: var(--avant-font); font-size: 25pt; font-weight: 600; line-height: 1;
+      color: #ffffff; white-space: nowrap; margin: 0;
+    }
     .mobile-title { display: none; }
-
-    header > .filter-bar-inline {
-      display: flex; gap: 10px; flex: 1; max-width: 550px; align-items: center;
+    .header-left-area { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+    .filter-bar-inline { display: flex; gap: 5px; flex: 1; max-width: 480px; align-items: center; position: relative; }
+    .filter-bar-inline input#searchInput {
+      padding: 0 10px; border: 1px solid #444; background: #141416; color: #fff;
+      font-size: 12.5px; flex: 1; min-width: 0; height: 32px; outline: none;
     }
-    header > .filter-bar-inline input#searchInput {
-      padding: 6px 10px; border: 1px solid #444; background: #222;
-      color: #fff; font-size: 12px; flex: 1; height: 32px;
+    .filter-bar-inline input#searchInput:focus { border-color: #4287F5; }
+    .desk-search-icon { width: 32px; height: 32px; object-fit: contain; flex-shrink: 0; display: block; }
+
+    .header-buttons { display: flex; align-items: center; gap: 8px; flex-shrink: 0; justify-self: end; }
+    .nav-btn {
+      background: #fff; color: #111; padding: 0 12px; border-radius: 0;
+      text-decoration: none; font-weight: 600; font-size: 12px;
+      cursor: pointer; border: none; display: inline-flex; align-items: center; justify-content: center;
+      white-space: nowrap; height: 32px; line-height: 1;
+    }
+    .nav-btn.btn-upload { background: #4287F5 !important; color: #fff !important; }
+    .header-icon-btn {
+      width: 32px; height: 32px; background: transparent; border: none; padding: 0; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .header-icon-btn img { width: 32px; height: 32px; object-fit: contain; display: block; }
+
+    .platform-dropdown-wrap { position: relative; display: inline-flex; align-items: center; }
+    .platform-dropdown-panel {
+      display: none; position: absolute; top: calc(100% + 6px); right: 0; background: #1a1a1a;
+      border: 1px solid #444; padding: 6px; width: max-content;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.9); z-index: 999;
+      flex-direction: column; gap: 4px;
+    }
+    .platform-dropdown-panel.show { display: flex; }
+    .filter-plat-btn { background: transparent; border: none; padding: 0; cursor: pointer; height: 26px; display: block; width: auto; }
+    .filter-plat-btn img { height: 100%; width: auto; display: block; }
+    .filter-plat-btn.off img { filter: brightness(35%) grayscale(85%); opacity: 0.6; }
+
+    /* Korte/lange knap-labels (desktop/mobil) */
+    .lbl-mob { display: none; }
+    @media (max-width: 768px) {
+      .lbl-desk { display: none; }
+      .lbl-mob { display: inline; }
+    }
+    /* Smal desktop: lidt mindre titel/knapper, så menuen ikke løber over */
+    @media (min-width: 769px) and (max-width: 1000px) {
+      header .desktop-title { font-size: 18pt !important; }
+      header .nav-btn, header .dropdown-toggle-btn { padding: 0 8px; }
     }
 
     .dropdown-toggle-btn {
-      background: #222; color: #fff; border: 1px solid #444; padding: 0 12px;
+      background: #141416; color: #fff; border: 1px solid #444; padding: 0 12px; font-family: inherit; font-weight: 600;
       height: 32px; cursor: pointer; font-size: 12px; display: flex; align-items: center; gap: 6px; white-space: nowrap;
     }
 
@@ -59,28 +100,24 @@
     .sub-item-row:hover { background: #1c1c1c; }
     .sub-name { flex: 1; color: #ccc; }
 
-    .header-buttons { display: flex; align-items: center; gap: 8px; }
-    .nav-btn {
-      background: #fff; color: #111; padding: 7px 14px; border-radius: 0;
-      text-decoration: none; font-weight: 600; font-size: 12px;
-      cursor: pointer; border: none; display: inline-block; white-space: nowrap;
-      height: 32px; line-height: 18px;
-    }
-    .nav-btn.btn-upload { background: #0062FF !important; color: #fff !important; }
-
+    /* MOBIL SØGESKUFFE (under menuen, med kategori-knap) */
     .mobile-search-dropdown {
-      display: none; position: fixed; top: 50px; left: 0; width: 100%;
-      background: rgba(17,17,17,0.95); padding: 8px 12px; z-index: 999; border-bottom: 1px solid #333;
+      display: none; width: 100%; margin: 0 0 8px 0; background: rgba(0,0,0,0.85);
+      padding: 8px 10px; border: 1px solid #333; position: relative; z-index: 999;
     }
-    .mobile-search-dropdown.show { display: block; }
-    .mobile-search-dropdown input { width: 100%; padding: 8px; background: #222; border: 1px solid #444; color: #fff; font-size: 12px; }
+    .mobile-search-dropdown.show { display: flex; gap: 6px; align-items: center; }
+    .mobile-search-dropdown input {
+      flex: 1; min-width: 0; height: 34px; padding: 0 10px; background: #141416;
+      border: 1px solid #4287F5; color: #fff; font-size: 13px; outline: none;
+    }
+    .mobile-search-dropdown .dropdown-toggle-btn { height: 34px; }
 
-    .mobile-action-icons { display: none; gap: 6px; align-items: center; }
+    .mobile-action-icons { display: none; gap: 5px; align-items: center; }
     .mobile-icon-btn {
-      background: #222; border: 1px solid #444; color: #fff; width: 32px; height: 32px;
-      display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 2px;
+      background: transparent; border: none; width: 27px; height: 27px;
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;
     }
-    .mobile-icon-btn svg { width: 16px; height: 16px; stroke: #fff; }
+    .mobile-icon-btn img { width: 27px; height: 27px; object-fit: contain; display: block; }
 
     .grid {
       display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; margin-top: 0;
@@ -91,15 +128,23 @@
     @media (max-width: 650px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 8px; } }
 
     @media (max-width: 768px) {
-      body { padding: 0 10px 16px 10px; padding-top: 56px; }
-      header { padding: 6px 10px; height: 50px; }
+      body { padding: 0 10px 16px 10px; }
+      header {
+        padding: 5px 10px; height: 37px; margin-bottom: 8px;
+        display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: nowrap;
+      }
       .desktop-title { display: none; }
-      .mobile-title { display: block; font-size: 12px; font-weight: 700; color: #fff; line-height: 1.1; }
+      .mobile-title { display: block; font-family: var(--avant-font); font-size: 16pt; font-weight: 600; color: #fff; line-height: 1; }
       .filter-bar-inline { display: none !important; }
-      .header-buttons { gap: 4px; }
-      .nav-btn { padding: 4px 8px; font-size: 11px; height: 28px; line-height: 18px; }
+      #desktopCatBtn { display: none; }
+      .header-buttons { gap: 5px; position: relative; }
+      .nav-btn { padding: 0 7px; font-size: 11px; font-family: var(--avant-font); font-weight: 700; height: 27px; line-height: 1; }
+      .header-icon-btn, .header-icon-btn img { width: 27px; height: 27px; }
       .mobile-action-icons { display: flex; }
-      .dropdown-panel { top: 50px; left: 0; right: 0; width: 100vw; max-height: calc(100vh - 50px); border-left: none; border-right: none; }
+      .dropdown-panel { top: 37px; left: 0; right: 0; width: 100vw; max-height: calc(100vh - 80px); border-left: none; border-right: none; }
+    }
+    @media (max-width: 400px) {
+      header .nav-btn { padding: 0 5px; }
     }
 
     .item-card {
@@ -1313,27 +1358,40 @@
 
   <header>
     <div class="header-title-area">
-      <h2 class="desktop-title">Aktive Varer</h2>
-      <span class="mobile-title">Aktive</span>
+      <h2 class="desktop-title">Active articles</h2>
+      <span class="mobile-title">Active</span>
     </div>
 
-    <div class="filter-bar-inline">
-      <input type="text" id="searchInput" placeholder="Søg i titel, mærke, størrelse, kategori, platform..." oninput="filterGrid()">
-      <button class="dropdown-toggle-btn" id="desktopCatBtn" onclick="toggleCategoryMenu(event)">Vælg kategorier &or;</button>
+    <div class="header-left-area">
+      <div class="filter-bar-inline">
+        <input type="text" id="searchInput" placeholder="Søg i titel, mærke, størrelse, kategori, platform..." oninput="filterGrid()">
+        <img class="desk-search-icon" src="https://lh3.googleusercontent.com/d/1faEOwLGVnkxgLWoLzLC7JP-Hk9Kjhupa" alt="Søg">
+      </div>
     </div>
 
     <div class="header-buttons">
-      <button class="nav-btn btn-upload" onclick="openUploadModal()">+ Upload</button>
-      <a class="nav-btn" href="sold.html">Solgte &rarr;</a>
-      <a class="nav-btn" href="purchased.html">Købte &rarr;</a>
-
       <div class="mobile-action-icons">
-        <button class="mobile-icon-btn" onclick="toggleMobileSearch(event)" title="Søg">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <button type="button" class="mobile-icon-btn" onclick="toggleMobileSearch(event)" title="Søg">
+          <img src="https://lh3.googleusercontent.com/d/1M3OjUdvgS1kGoSfqTWEl-CAFH-IRYec5" alt="Søg">
         </button>
-        <button class="mobile-icon-btn" id="mobileCatBtn" onclick="toggleCategoryMenu(event)" title="Kategorier">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+      </div>
+
+      <button type="button" class="dropdown-toggle-btn" id="desktopCatBtn" onclick="toggleCategoryMenu(event)">Vælg kategorier &or;</button>
+      <button type="button" class="nav-btn btn-upload" onclick="openUploadModal()"><span class="lbl-desk">+ Upload article</span><span class="lbl-mob">+ Upload</span></button>
+      <a class="nav-btn" href="sold.html"><span class="lbl-desk">Sold articles &rarr;</span><span class="lbl-mob">Sold &rarr;</span></a>
+      <a class="nav-btn" href="purchased.html"><span class="lbl-desk">Purchased articles &#8674;</span><span class="lbl-mob">Purchased &#8674;</span></a>
+
+      <button type="button" class="header-icon-btn" onclick="openStatsPlaceholder()" title="Statistics">
+        <img src="https://lh3.googleusercontent.com/d/1LKSeczvUvzdPz6L6t5xpoDTjD9a9LVzG" alt="Stats">
+      </button>
+
+      <div class="platform-dropdown-wrap" id="platformDropdownWrap">
+        <button type="button" class="header-icon-btn" onclick="togglePlatformDropdown(event)" title="Vis/skjul platforme">
+          <img src="https://lh3.googleusercontent.com/d/1l85Oai8CUQ-Ghf_RSCFv12OCtunSCYJv" alt="Vis/skjul platforme">
         </button>
+        <div class="platform-dropdown-panel" id="platformDropdownPanel">
+          <div id="platformFilterButtons"></div>
+        </div>
       </div>
     </div>
   </header>
@@ -1345,6 +1403,7 @@
 
   <div class="mobile-search-dropdown" id="mobileSearchDropdown">
     <input type="text" id="mobileSearchInput" placeholder="Søg i navn, mærke, størrelse, platform..." oninput="syncSearch(this.value)">
+    <button type="button" class="dropdown-toggle-btn" id="mobileCatBtn" onclick="toggleCategoryMenu(event)">Kategorier &or;</button>
   </div>
 
   <div class="grid" id="itemsContainer">Indlæser aktive varer...</div>
@@ -1581,6 +1640,10 @@
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzWrM7iN9Xwq1TFVDUmq-X8pms3F3kw1suDttXAFovz7yDSKzdCNgf3RtcEa0cJOsy4jg/exec";
     const gImg = (id) => `https://lh3.googleusercontent.com/d/${id}`;
     let activeItems = [];
+
+    function openStatsPlaceholder() {
+      alert("Stats-funktionen er under opbygning.");
+    }
 
     const EDIT_ICON_ID = "1dCdtQhFWGTtfWWeTPFyWqUHhQB7Vr6-G";
     const SOLD_ICON_ID = "1u35zr6GCLPrAS0JC5BKOx25HDom51nOp";
@@ -1881,24 +1944,22 @@
 
     function toggleCategoryMenu(event) {
       if (event) event.stopPropagation();
-      const sDrop = document.getElementById('mobileSearchDropdown');
-      if (sDrop) sDrop.classList.remove('show');
-
       const panel = document.getElementById('categoryDropdownPanel');
-      if (panel) {
-        const deskBtn = document.getElementById('desktopCatBtn');
-        if (deskBtn && deskBtn.offsetParent !== null) {
-          const rect = deskBtn.getBoundingClientRect();
-          panel.style.top = rect.bottom + 'px';
-          panel.style.left = 'auto';
-          panel.style.right = (window.innerWidth - rect.right) + 'px';
-        } else {
-          panel.style.top = '50px';
-          panel.style.left = '0';
-          panel.style.right = '0';
-        }
-        panel.classList.toggle('show');
+      if (!panel) return;
+      const deskBtn = document.getElementById('desktopCatBtn');
+      if (deskBtn && deskBtn.offsetParent !== null) {
+        const rect = deskBtn.getBoundingClientRect();
+        panel.style.top = rect.bottom + 'px';
+        panel.style.left = 'auto';
+        panel.style.right = (window.innerWidth - rect.right) + 'px';
+      } else {
+        const drawer = document.getElementById('mobileSearchDropdown');
+        const anchor = (drawer && drawer.classList.contains('show')) ? drawer : document.querySelector('header');
+        panel.style.top = anchor.getBoundingClientRect().bottom + 'px';
+        panel.style.left = '0';
+        panel.style.right = '0';
       }
+      panel.classList.toggle('show');
     }
 
     function syncSearch(val) {
@@ -2178,7 +2239,7 @@
         const panel = document.getElementById('categoryDropdownPanel');
         if (panel) panel.classList.remove('show');
       }
-      if (!event.target.closest('.mobile-search-dropdown') && !event.target.closest('.mobile-icon-btn')) {
+      if (!event.target.closest('.mobile-search-dropdown') && !event.target.closest('.mobile-icon-btn') && !event.target.closest('.dropdown-panel')) {
         const sDrop = document.getElementById('mobileSearchDropdown');
         if (sDrop) sDrop.classList.remove('show');
       }
@@ -2231,6 +2292,42 @@
       if (arrow) arrow.innerText = panel && panel.classList.contains('show') ? '▲' : '▼';
     }
 
+    // Vis/skjul platforme: en vare skjules kun, hvis ALLE de platforme den ligger på er slået fra.
+    // Varer uden nogen platform vises altid.
+    let activePlatformFilters = new Set();
+
+    function renderPlatformFilterPanel() {
+      const container = document.getElementById('platformFilterButtons');
+      if (!container) return;
+      container.innerHTML = platformMeta.map(p => {
+        const isOn = activePlatformFilters.has(p.key);
+        return `
+          <button type="button" class="filter-plat-btn ${isOn ? '' : 'off'}" title="${p.name}" onclick="togglePlatformFilter('${p.key}')">
+            <img src="${gImg(p.id)}" alt="${p.name}">
+          </button>
+        `;
+      }).join('');
+    }
+
+    function togglePlatformFilter(key) {
+      if (activePlatformFilters.has(key)) activePlatformFilters.delete(key);
+      else activePlatformFilters.add(key);
+      renderPlatformFilterPanel();
+      filterGrid();
+    }
+
+    function togglePlatformDropdown(e) {
+      e.stopPropagation();
+      document.getElementById('platformDropdownPanel').classList.toggle('show');
+    }
+
+    window.addEventListener('click', (e) => {
+      if (!e.target.closest('#platformDropdownWrap')) {
+        const panel = document.getElementById('platformDropdownPanel');
+        if (panel) panel.classList.remove('show');
+      }
+    });
+
     function filterGrid() {
       const q = document.getElementById('searchInput').value.toLowerCase();
       const selectedCats = Array.from(document.querySelectorAll('.cat-cb:checked')).map(cb => cb.value);
@@ -2244,7 +2341,9 @@
           const searchable = `${item.title} ${item.brand} ${item.size} ${item.weight || ''} ${item.subcategory} #${item.active_id}`.toLowerCase();
           matchesQuery = searchable.includes(q);
         }
-        return matchesCat && matchesSub && matchesQuery;
+        const itemPlats = platformMeta.filter(p => item[p.key]);
+        const matchesPlat = itemPlats.length === 0 || itemPlats.some(p => activePlatformFilters.has(p.key));
+        return matchesCat && matchesSub && matchesQuery && matchesPlat;
       });
       renderGrid(sortItemsByCategoryOrder(filtered));
     }
@@ -2587,6 +2686,8 @@
       });
     }
 
+    activePlatformFilters = new Set(platformMeta.map(p => p.key));
+    renderPlatformFilterPanel();
     window.onload = loadItems;
   </script>
 </body>
