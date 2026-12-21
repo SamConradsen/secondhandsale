@@ -12,9 +12,11 @@
       --right-col-w: 97fr;
       --col-gap: 40.7px;
       --avant-font: 'AvantGarde Bk BT Demi', 'AvantGarde Bk BT', 'ITC Avant Garde Gothic', 'Century Gothic', sans-serif;
+      --avenir-heavy: 'Avenir Heavy', 'Avenir Next Demi Bold', 'Avenir', -apple-system, BlinkMacSystemFont, sans-serif;
+      --avenir-medium: 'Avenir Medium', 'Avenir Next Medium', 'Avenir', -apple-system, BlinkMacSystemFont, sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-   body {
+    body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: #111 var(--bg-image) no-repeat center center fixed;
       background-size: cover; color: #eee; padding: 0 20px 20px 20px;
@@ -214,7 +216,6 @@
       .mobile-action-icons { display: flex; }
     }
 
-
     /* Korte/lange knap-labels (desktop/mobil) */
     .lbl-mob { display: none; }
     @media (max-width: 768px) {
@@ -227,6 +228,60 @@
       header .nav-btn { padding: 0 8px; }
     }
 
+    /* STATS DROPDOWN */
+    #statsDropdown {
+      display: none; position: fixed; top: 48px; right: 20px; z-index: 99990;
+      background: #ffffff; border: 1px solid #000000; border-radius: 6px; color: #111111;
+      padding: 10px; max-width: calc(100vw - 20px); max-height: calc(100vh - 58px);
+      overflow: auto; box-shadow: 0 12px 35px rgba(0,0,0,0.75);
+    }
+    #statsDropdown.show { display: block; }
+    .stats-top { display: flex; justify-content: flex-end; align-items: center; margin-bottom: 10px; }
+    .stats-tabs { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; align-items: center; }
+    .stats-tab {
+      width: 80px; height: 20px; padding: 0; border-radius: 4px;
+      font-family: var(--avant-font); font-weight: 600; font-size: 15px; line-height: 20px;
+      text-align: center; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;
+    }
+    .stats-tab.is-all { background: #878787; color: #111111; border: 1px solid #000000; }
+    .stats-tab.active { outline: 2px solid #000000; outline-offset: -2px; }
+
+    .stats-grid { display: grid; grid-template-columns: 290px 535px; column-gap: 30px; align-items: start; }
+    .stats-col-left { display: flex; flex-direction: column; row-gap: 40px; }
+    .stats-col-right { display: flex; flex-direction: column; row-gap: 20px; }
+
+    .stats-table { border-collapse: collapse; table-layout: fixed; border: 1px solid #000000; font-size: 11px; line-height: 1; }
+    .stats-table th {
+      font-family: var(--avenir-heavy); font-weight: 800; background: #000000; color: #ffffff;
+      border: 1px solid #000000; height: 20px; padding: 0 5px; text-align: left;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: middle;
+    }
+    .stats-table td {
+      font-family: var(--avenir-medium); font-weight: 500; border: 1px solid #000000;
+      height: 20px; padding: 0 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; color: #111111;
+    }
+    .stats-table td.lbl { text-align: left; }
+    .stats-table td.num, .stats-table td.pct { text-align: right; }
+    .stats-table.months { width: 290px; }
+    .stats-table.months .col-month { width: 90px; }
+    .stats-table.months .col-earn { width: 102px; }
+    .stats-table.months .col-art { width: 98px; }
+    .stats-table.totals { width: 290px; }
+    .stats-table.totals .col-tlbl { width: 163px; }
+    .stats-table.totals .col-tval { width: 127px; }
+    .stats-table.totals td.lbl { background: #f2f2f2; text-align: left; }
+    .stats-table.totals td.num { background: #ffffff; text-align: right; }
+    .stats-table.media { width: 535px; }
+    .stats-table.media .col-img { width: 100px; }
+    .stats-table.media .col-o { width: 60px; }
+    .stats-table.media .col-opct { width: 75px; }
+    .stats-table.media .col-a { width: 60px; }
+    .stats-table.media .col-apct { width: 75px; }
+    .stats-table.media .col-e { width: 75px; }
+    .stats-table.media .col-epct { width: 85px; }
+    .stats-table td.img-cell { padding: 0; text-align: left; background: #ffffff; }
+    .stats-table td.img-cell img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    @media (max-width: 900px) { .stats-grid { grid-template-columns: minmax(0, 1fr); row-gap: 20px; } }
     .item-card {
       background: #1a1a1a; overflow: hidden; display: flex; flex-direction: column;
       box-shadow: 0 4px 15px rgba(0,0,0,0.6); position: relative; border: 1px solid #333;
@@ -255,23 +310,23 @@
       align-items: flex-end;
     }
     .card-status-badge img {
-  width: 60%;
-  height: auto;
-  margin-left: 0px;
-  margin-bottom: 0px;
-  object-fit: contain;
-  display: block;
-  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.65));
-}
+      width: 60%;
+      height: auto;
+      margin-left: 0px;
+      margin-bottom: 0px;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 1px 2px rgba(0,0,0,0.65));
+    }
 
-@media (max-width: 768px) {
-  .card-status-badge img {
-    width: 60%;
-    height: auto;
-    margin-left: 0px;
-    margin-bottom: 0px;
-  }
-}
+    @media (max-width: 768px) {
+      .card-status-badge img {
+        width: 60%;
+        height: auto;
+        margin-left: 0px;
+        margin-bottom: 0px;
+      }
+    }
 
     .platform-banner { width: 100%; background: #fff; display: block; line-height: 0; border-bottom: 1px solid #eee; min-height: 22px; }
     .platform-banner img { width: 100%; height: auto; display: block; }
@@ -919,8 +974,6 @@
 
       .desk-sold-dd-list-287.open {
         overflow: visible;
-      }
-      .desk-sold-dd-list-287.open {
         position: absolute;
       }
       .status-extra-toggle-btn {
@@ -1087,7 +1140,6 @@
         text-overflow: ellipsis;
       }
 
-      /* Række 1: Salgsdato (100x28 ydre) + 20px + Varens salgspris (105x28 ydre) + 20px + Ordre totalpris (115x28 ydre) = 360px */
       #soldEditModal .row-date-price {
         display: flex;
         align-items: flex-end;
@@ -1179,7 +1231,6 @@
         user-select: none;
       }
 
-      /* Række 2-5: Menu (133x28 ydre / 131x26 indre) + 40px slot [10px + 25px ikon + 5px] + Input/Menu (187x28 ydre / 185x26 indre) = 360px */
       #soldEditModal .row-menu-icon-input,
       #soldEditModal .row-two-menus {
         display: flex;
@@ -1228,7 +1279,6 @@
         display: block;
       }
 
-      /* Mobil dropdowns (133x28 ydre -> 131x26 indre, og 187x28 ydre -> 185x26 indre for Ordrestatus) */
       #soldEditModal .menu-dd {
         position: relative;
         display: block;
@@ -1348,7 +1398,6 @@
         height: 26px;
       }
 
-      /* Række 6: Tre upload-bokse 116x116 ydre (114x114 indre + 1px border) med 6px mellemrum = 360px */
       #soldEditModal .doc-upload-grid {
         display: flex;
         justify-content: space-between;
@@ -1420,7 +1469,6 @@
         display: block;
       }
 
-      /* Footer: Annuller (64x18) + hjælpetekst + Gem ordre (64x18) */
       #soldEditModal .modal-bottom-actions {
         display: flex;
         justify-content: space-between;
@@ -1532,25 +1580,24 @@
       background: rgba(0,0,0,0.5); width: 40px; height: 40px;
       display: flex; align-items: center; justify-content: center; border: none;
     }
-  
-      /* Statusmenu: faner uden individuelle rammer/mellemrum; én samlet ydre ramme. */
-      #soldEditModal .menu-dd-list {
-        box-sizing: border-box; width: 133px; border: 1px solid #888888; border-bottom: 1px solid #888888;
-        padding: 0; gap: 0;
-      }
-      #soldEditModal .menu-dd.is-185 .menu-dd-list { width: 187px; }
-      #soldEditModal .menu-dd-list .menu-dd-opt {
-        box-sizing: border-box; width: 131px; height: 26px; flex: 0 0 26px;
-        border: none !important; border-radius: 0; margin: 0; padding: 0;
-      }
-      #soldEditModal .menu-dd.is-185 .menu-dd-list .menu-dd-opt { width: 185px; height: 26px; flex-basis: 26px; }
-      #soldEditModal .menu-dd-list .menu-dd-opt img.menu-img { width: 131px; height: 26px; }
-      #soldEditModal .menu-dd.is-185 .menu-dd-list .menu-dd-opt img.menu-img { width: 185px; height: 26px; }
-      .desk-sold-dd-list-287 { box-sizing: border-box; width: 287px; border: 1px solid #888888; padding: 0; gap: 0; }
-      .desk-sold-dd-list-287 .desk-sold-dd-opt-287 { box-sizing: border-box; width: 285px; height: 37px; flex: 0 0 37px; border: none !important; margin: 0; padding: 0; }
-      .desk-sold-dd-list-287 .desk-sold-dd-opt-287 img { width: 285px; height: 37px; }
 
-</style>
+    /* Statusmenu: faner uden individuelle rammer/mellemrum; én samlet ydre ramme. */
+    #soldEditModal .menu-dd-list {
+      box-sizing: border-box; width: 133px; border: 1px solid #888888; border-bottom: 1px solid #888888;
+      padding: 0; gap: 0;
+    }
+    #soldEditModal .menu-dd.is-185 .menu-dd-list { width: 187px; }
+    #soldEditModal .menu-dd-list .menu-dd-opt {
+      box-sizing: border-box; width: 131px; height: 26px; flex: 0 0 26px;
+      border: none !important; border-radius: 0; margin: 0; padding: 0;
+    }
+    #soldEditModal .menu-dd.is-185 .menu-dd-list .menu-dd-opt { width: 185px; height: 26px; flex-basis: 26px; }
+    #soldEditModal .menu-dd-list .menu-dd-opt img.menu-img { width: 131px; height: 26px; }
+    #soldEditModal .menu-dd.is-185 .menu-dd-list .menu-dd-opt img.menu-img { width: 185px; height: 26px; }
+    .desk-sold-dd-list-287 { box-sizing: border-box; width: 287px; border: 1px solid #888888; padding: 0; gap: 0; }
+    .desk-sold-dd-list-287 .desk-sold-dd-opt-287 { box-sizing: border-box; width: 285px; height: 37px; flex: 0 0 37px; border: none !important; margin: 0; padding: 0; }
+    .desk-sold-dd-list-287 .desk-sold-dd-opt-287 img { width: 285px; height: 37px; }
+  </style>
 </head>
 <body>
 
@@ -1578,7 +1625,7 @@
       <a class="nav-btn" href="index.html"><span class="lbl-desk">&larr; Active articles</span><span class="lbl-mob">&larr; Active</span></a>
       <a class="nav-btn" href="purchased.html"><span class="lbl-desk">Purchased articles &rarr;</span><span class="lbl-mob">Purchased &rarr;</span></a>
 
-      <button type="button" class="header-icon-btn" onclick="openStatsPlaceholder()" title="Statistics">
+      <button type="button" class="header-icon-btn" id="statsToggleBtn" onclick="toggleStatsDropdown(event)" title="Statistics">
         <img src="https://lh3.googleusercontent.com/d/1LKSeczvUvzdPz6L6t5xpoDTjD9a9LVzG" alt="Stats">
       </button>
 
@@ -1920,6 +1967,11 @@
     <img id="lightboxImg" src="" alt="Forstørret billede" onclick="event.stopPropagation()">
   </div>
 
+  <div id="statsDropdown" role="dialog" aria-label="Sales statistics">
+    <div class="stats-top"><div class="stats-tabs" id="statsTabs"></div></div>
+    <div id="statsBody"></div>
+  </div>
+
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzWrM7iN9Xwq1TFVDUmq-X8pms3F3kw1suDttXAFovz7yDSKzdCNgf3RtcEa0cJOsy4jg/exec";
     const gImg = (id) => `https://lh3.googleusercontent.com/d/${id}`;
@@ -1932,9 +1984,209 @@
     const CLOSE_MENU_ID = "1751dTIcW6a6Pn1BeZ9ZExaoF0e29BCIK";
     const DEFAULT_USER_ICON_ID = "1mFVBFM7LK_b4GVPsayJjMuNqZUaI07uN";
     const MOB_MENU_DEFAULT_ID = "1P3NArZNuhVbNYalAzZmjPUg2wjMxBTss";
-    function openStatsPlaceholder() {
-      alert("Stats-funktionen er under opbygning.");
+
+    const YEAR_PALETTE = [
+      { bg: "#C5E6F7", border: "#B1DEF4" }, { bg: "#A3D5F2", border: "#8ECCF0" },
+      { bg: "#80C2EF", border: "#6CB8EC" }, { bg: "#5DADEB", border: "#48A2E9" },
+      { bg: "#3995E8", border: "#248AE6" }, { bg: "#197BE2", border: "#1670CD" },
+      { bg: "#1462C0", border: "#1258AB" }, { bg: "#0F4B9E", border: "#0D4189" },
+      { bg: "#0B367B", border: "#092D66" }, { bg: "#072458", border: "#061B43" }
+    ];
+
+    const STATS_MONTHS_EN = [
+      { m: 1, name: "January", color: "#B0C9FF" }, { m: 2, name: "February", color: "#81A9FF" },
+      { m: 3, name: "March", color: "#FFFBCA" }, { m: 4, name: "April", color: "#F9F196" },
+      { m: 5, name: "May", color: "#FFEC72" }, { m: 6, name: "June", color: "#BBE884" },
+      { m: 7, name: "July", color: "#96C65A" }, { m: 8, name: "August", color: "#74BA1D" },
+      { m: 9, name: "September", color: "#FFBD80" }, { m: 10, name: "October", color: "#FFA058" },
+      { m: 11, name: "November", color: "#FF8458" }, { m: 12, name: "December", color: "#D2E1FF" }
+    ];
+    let statsSelectedTab = null;
+
+    function statsEsc(v) {
+      return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     }
+    function cleanTextField(v) {
+      if (v == null) return '';
+      if (typeof v === 'string' || typeof v === 'number') {
+        const s = String(v).trim();
+        if (
+          !s ||
+          s === '[object Object]' ||
+          s.toUpperCase() === 'IMAGE' ||
+          s.toLowerCase().startsWith('=image(')
+        ) {
+          return '';
+        }
+        return s;
+      }
+      if (Array.isArray(v)) {
+        return v.map(cleanTextField).filter(Boolean).join(' ').trim();
+      }
+      if (typeof v === 'object') {
+        for (const k of ['value', 'name', 'label', 'text', 'title', 'note', 'result', 'display']) {
+          if (v[k] != null && typeof v[k] !== 'object') {
+            const s = cleanTextField(v[k]);
+            if (s) return s;
+          }
+        }
+        for (const val of Object.values(v)) {
+          const s = cleanTextField(val);
+          if (s) return s;
+        }
+        return '';
+      }
+      return '';
+    }
+    function statsParseDate(raw) {
+      if (raw === null || raw === undefined || raw === '') return null;
+      const str = String(raw).trim();
+      let m = str.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})/);
+      if (m) return { y: +m[3], m: +m[2] };
+      m = str.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (m) return { y: +m[1], m: +m[2] };
+      const d = new Date(str);
+      if (!isNaN(d.getTime())) return { y: d.getFullYear(), m: d.getMonth() + 1 };
+      return null;
+    }
+    function statsParsePrice(raw) {
+      let c = String(raw === null || raw === undefined ? '' : raw).replace(/kr\.?/gi, '').trim();
+      if (!c) return 0;
+      if (c.includes(',') && c.includes('.')) c = c.replace(/\./g, '').replace(',', '.');
+      else if (c.includes(',')) c = c.replace(',', '.');
+      const n = parseFloat(c);
+      return isNaN(n) ? 0 : n;
+    }
+    const statsKr = n => n.toLocaleString('da-DK', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' kr.';
+    const statsPct = (part, total) => (total > 0 ? (part / total * 100) : 0).toLocaleString('da-DK', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%';
+
+    function statsCleanField(raw, field) {
+      const s = cleanTextField(raw).toLowerCase();
+      if (s === 'image' || s.startsWith('=image(')) return '';
+      if (field === 'platform') {
+        const allowed = ['vinted', 'tradera', 'tise', 'bought', 'dba', 'marketplace'];
+        return allowed.includes(s) ? s : '';
+      }
+      return s;
+    }
+    function statsPrepare() {
+      return (allSoldItems || []).map(it => ({
+        order: String(it.order_id || ''),
+        date: statsParseDate(it.date),
+        price: statsParsePrice(it.price),
+        platform: statsCleanField(it.platform, 'platform'),
+        destination: statsCleanField(it.destination, 'destination'),
+        courier: statsCleanField(it.courier, 'courier')
+      }));
+    }
+    function statsSummary(rows) {
+      const orders = new Set(), perOrder = {};
+      let earnings = 0;
+      rows.forEach(r => {
+        orders.add(r.order);
+        perOrder[r.order] = (perOrder[r.order] || 0) + 1;
+        earnings += r.price;
+      });
+      return { orders: orders.size, articles: rows.length, earnings, bundles: Object.values(perOrder).filter(n => n > 1).length };
+    }
+
+    function renderStatsMonthsTable(rows) {
+      const body = STATS_MONTHS_EN.map(mDef => {
+        const s = statsSummary(rows.filter(r => r.date && r.date.m === mDef.m));
+        const st = `style="background:${mDef.color};color:#111111;"`;
+        return `<tr><td class="lbl" ${st}>${mDef.name}</td><td class="num" ${st}>${statsKr(s.earnings)}</td><td class="num" ${st}>${s.articles}</td></tr>`;
+      }).join('');
+      return `<table class="stats-table months"><colgroup><col class="col-month"><col class="col-earn"><col class="col-art"></colgroup><tr><th>Month</th><th>Earnings</th><th>Articles sold</th></tr>${body}</table>`;
+    }
+
+    function renderStatsTotalsTable(t) {
+      return `<table class="stats-table totals"><colgroup><col class="col-tlbl"><col class="col-tval"></colgroup>
+        <tr><th colspan="2">Total</th></tr>
+        <tr><td class="lbl">Orders</td><td class="num">${t.orders}</td></tr>
+        <tr><td class="lbl">Articles</td><td class="num">${t.articles}</td></tr>
+        <tr><td class="lbl">Earnings</td><td class="num">${statsKr(t.earnings)}</td></tr>
+        <tr><td class="lbl">Average article price</td><td class="num">${statsKr(t.articles ? t.earnings / t.articles : 0)}</td></tr>
+        <tr><td class="lbl">Bundles</td><td class="num">${t.bundles}</td></tr>
+      </table>`;
+    }
+
+    function renderStatsMediaTable(title, field, defs, rows, total) {
+      const body = defs.map(def => {
+        const subRows = rows.filter(r => r[field] === def.value.toLowerCase());
+        const s = statsSummary(subRows);
+        const st = `style="background:${def.bg};color:#111111;"`;
+        return `<tr>
+          <td class="img-cell" title="${statsEsc(def.value)}"><img src="${gImg(def.mobileId || def.menuId || def.iconId)}" alt="${statsEsc(def.value)}"></td>
+          <td class="num" ${st}>${s.orders}</td><td class="pct" ${st}>${statsPct(s.orders, total.orders)}</td>
+          <td class="num" ${st}>${s.articles}</td><td class="pct" ${st}>${statsPct(s.articles, total.articles)}</td>
+          <td class="num" ${st}>${statsKr(s.earnings)}</td><td class="pct" ${st}>${statsPct(s.earnings, total.earnings)}</td>
+        </tr>`;
+      }).join('');
+      return `<table class="stats-table media"><colgroup><col class="col-img"><col class="col-o"><col class="col-opct"><col class="col-a"><col class="col-apct"><col class="col-e"><col class="col-epct"></colgroup>
+        <tr><th>${title}</th><th>Orders</th><th>Orders%</th><th>Articles</th><th>Articles%</th><th>Earnings</th><th>Earnings%</th></tr>${body}</table>`;
+    }
+
+    function renderStats() {
+      const all = statsPrepare();
+      const years = Array.from(new Set(all.filter(r => r.date).map(r => r.date.y))).sort((a, b) => a - b);
+      if (statsSelectedTab === null || (statsSelectedTab !== 'all' && !years.includes(statsSelectedTab))) {
+        const cy = new Date().getFullYear();
+        statsSelectedTab = years.includes(cy) ? cy : (years.length ? years[years.length - 1] : 'all');
+      }
+      const yearBtns = years.map((y, idx) => {
+        const pal = YEAR_PALETTE[idx % YEAR_PALETTE.length];
+        const textColor = idx >= 6 ? '#ffffff' : '#111111';
+        const activeCls = statsSelectedTab === y ? 'active' : '';
+        return `<button type="button" class="stats-tab ${activeCls}" style="background:${pal.bg};border:1px solid ${pal.border};color:${textColor};" onclick="selectStatsTab(${y}, event)">${y}</button>`;
+      }).join('');
+      document.getElementById('statsTabs').innerHTML = yearBtns + `<button type="button" class="stats-tab is-all ${statsSelectedTab === 'all' ? 'active' : ''}" onclick="selectStatsTab('all', event)">ALL</button>`;
+      const rows = statsSelectedTab === 'all' ? all : all.filter(r => r.date && r.date.y === statsSelectedTab);
+      const t = statsSummary(rows);
+      document.getElementById('statsBody').innerHTML = `
+        <div class="stats-grid">
+          <div class="stats-col-left">${renderStatsMonthsTable(rows)}${renderStatsTotalsTable(t)}</div>
+          <div class="stats-col-right">
+            ${renderStatsMediaTable('Platform', 'platform', PLATFORM_OPTIONS, rows, t)}
+            ${renderStatsMediaTable('Destination', 'destination', DESTINATION_OPTIONS, rows, t)}
+            ${renderStatsMediaTable('Shipping', 'courier', COURIER_OPTIONS, rows, t)}
+          </div>
+        </div>`;
+    }
+
+    function selectStatsTab(tab, e) {
+      if (e) e.stopPropagation();
+      statsSelectedTab = tab;
+      renderStats();
+    }
+
+    function positionStatsDropdown() {
+      const btn = document.getElementById('statsToggleBtn');
+      const drop = document.getElementById('statsDropdown');
+      if (!btn || !drop) return;
+      const rect = btn.getBoundingClientRect();
+      drop.style.right = Math.max(10, Math.round(window.innerWidth - rect.right)) + 'px';
+      drop.style.top = Math.round(rect.bottom + 6) + 'px';
+    }
+
+    function toggleStatsDropdown(e) {
+      e.stopPropagation();
+      const drop = document.getElementById('statsDropdown');
+      const willOpen = !drop.classList.contains('show');
+      if (willOpen) { renderStats(); positionStatsDropdown(); drop.classList.add('show'); }
+      else { drop.classList.remove('show'); }
+    }
+    function closeStatsDropdown() { document.getElementById('statsDropdown').classList.remove('show'); }
+
+    window.addEventListener('click', (e) => {
+      if (!e.target.closest('#statsDropdown') && !e.target.closest('#statsToggleBtn')) closeStatsDropdown();
+    });
+    window.addEventListener('resize', () => {
+      const drop = document.getElementById('statsDropdown');
+      if (drop && drop.classList.contains('show')) positionStatsDropdown();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeStatsDropdown();
+    });
 
     const DESK_CALENDAR_ID = "1Q7NzxKRDmTKddZ7DQMVc8Wd-OywtI37T";
     const DESK_NAME_ICON_ID = "1ekRLFRbRV5MK1o9px_iws2WNZtV9Iy38";
@@ -1958,39 +2210,37 @@
     const BUNDLE_COLORS = ["#4594F5", "#0062FF", "#0225A6", "#2A69FA", "#0046EB"];
 
     const PLATFORM_OPTIONS = [
-      { value: "Vinted", showFilterId: "16yKdvKY2nHLWWuft6qhUCWksBGk2ZFGf", menuId: "1ZzkgUj2YLRYZ3J_ERPvbYEOM2nqlpmIC", deskMenuId: "1r3vEF-wO75eT8OWSXDfeYvxiK5DyNdsb", bannerId: "1Wr6E26tI1dECulHMyuvuoSk35rdOMp1l", userIcon: "1yHbFwSbgC-P44CflyhooalriyiM3qQjC", deskUserIcon: "1yHbFwSbgC-P44CflyhooalriyiM3qQjC" },
-      { value: "Tradera", showFilterId: "1wLSaFfHWdJ_8uUJOfqi524O81fqB2VFF", menuId: "1yqaIwbgG4_0M5J5GUQPX7VKL7ocILp3u", deskMenuId: "1VUhAhFl2lImAnIzDc_AboKc3CaUnitu4", bannerId: "1WH7N3H2EfcBttfwOjK24WXTvZbA_1Wb6", userIcon: "1S3Mk_tI7hpb8cZbZ3KbPozWi8epqE18v", deskUserIcon: "1S3Mk_tI7hpb8cZbZ3KbPozWi8epqE18v" },
-      { value: "Tise", showFilterId: "1hSFoj1GaP3-k4ocG1yyQt5dmRlViM1zn", menuId: "1h4iVyVcZuD4WRzaz5VV4NxCKjEkX9lgg", deskMenuId: "136dGbaaCTniDRsgQxhL2l4vjyQW2z0Y9", bannerId: "1j8cJ6JSLa1d5oJxY31ZBgZkbfjZZ0mxf", userIcon: "1cUl0yiFzspwy7QKHk6VdEfzCEU7ppYVO", deskUserIcon: "1cUl0yiFzspwy7QKHk6VdEfzCEU7ppYVO" },
-      { value: "Bought", showFilterId: "1Zbk0xPIvBc38n2dNCoDcR5gfAwSNgV_K", menuId: "1_QE0YNKW7nm1QEG0z7Uw0vaCDYVO6Ckw", deskMenuId: "1fzcLkH-DodJ5k9MRQBm0j0OiMvXbj777", bannerId: "1ESnNJYwwOdn6UIOyLe9VQctCwF_RXprD", userIcon: "1Q2VW5SMBUrth5q0Q41JSULNvQoHnK8xz", deskUserIcon: "1Q2VW5SMBUrth5q0Q41JSULNvQoHnK8xz" },
-      { value: "DBA", showFilterId: "1CUW5EaPIV74asWRjn0l2c_l6gV5Jtd9c", menuId: "1Ut24hib72dG2W1QMXKqXBPpArZZNQ_CE", deskMenuId: "12kmBB5uL5-T8n7YdodTQ-aXIxjDB70Lm", bannerId: "1GOiNOqOvTjLTMpaJKFqRC49KDaLkwfr-", userIcon: "18weOTRbp40c464Z3jDhrVMVzcsh2191T", deskUserIcon: "18weOTRbp40c464Z3jDhrVMVzcsh2191T" },
-      { value: "Marketplace", showFilterId: "1e9K_cxpLabJD3YjXTzmBMQ1yd8i14k2v", menuId: "1okWrfzi_ZtWjN-mYWSufzferFSdZ5cMY", deskMenuId: "1ywfpkJ1ofJkF2f-SwxApZRLYIlhkXYrC", bannerId: "1wiWp7ZlhdDL1-VocoJWHRZAxDKSZfo4A", userIcon: "1wHalmVEdTMCkpY_2w7sv7XGzoFcpIXwa", deskUserIcon: "1wHalmVEdTMCkpY_2w7sv7XGzoFcpIXwa" }
+      { value: "Vinted", bg: "#B7D9E1", showFilterId: "16yKdvKY2nHLWWuft6qhUCWksBGk2ZFGf", menuId: "1ZzkgUj2YLRYZ3J_ERPvbYEOM2nqlpmIC", deskMenuId: "1r3vEF-wO75eT8OWSXDfeYvxiK5DyNdsb", bannerId: "1Wr6E26tI1dECulHMyuvuoSk35rdOMp1l", userIcon: "1yHbFwSbgC-P44CflyhooalriyiM3qQjC", deskUserIcon: "1yHbFwSbgC-P44CflyhooalriyiM3qQjC" },
+      { value: "Tradera", bg: "#FCFABF", showFilterId: "1wLSaFfHWdJ_8uUJOfqi524O81fqB2VFF", menuId: "1yqaIwbgG4_0M5J5GUQPX7VKL7ocILp3u", deskMenuId: "1VUhAhFl2lImAnIzDc_AboKc3CaUnitu4", bannerId: "1WH7N3H2EfcBttfwOjK24WXTvZbA_1Wb6", userIcon: "1S3Mk_tI7hpb8cZbZ3KbPozWi8epqE18v", deskUserIcon: "1S3Mk_tI7hpb8cZbZ3KbPozWi8epqE18v" },
+      { value: "Tise", bg: "#F7C0B7", showFilterId: "1hSFoj1GaP3-k4ocG1yyQt5dmRlViM1zn", menuId: "1h4iVyVcZuD4WRzaz5VV4NxCKjEkX9lgg", deskMenuId: "136dGbaaCTniDRsgQxhL2l4vjyQW2z0Y9", bannerId: "1j8cJ6JSLa1d5oJxY31ZBgZkbfjZZ0mxf", userIcon: "1cUl0yiFzspwy7QKHk6VdEfzCEU7ppYVO", deskUserIcon: "1cUl0yiFzspwy7QKHk6VdEfzCEU7ppYVO" },
+      { value: "Bought", bg: "#DCD0FB", showFilterId: "1Zbk0xPIvBc38n2dNCoDcR5gfAwSNgV_K", menuId: "1_QE0YNKW7nm1QEG0z7Uw0vaCDYVO6Ckw", deskMenuId: "1fzcLkH-DodJ5k9MRQBm0j0OiMvXbj777", bannerId: "1ESnNJYwwOdn6UIOyLe9VQctCwF_RXprD", userIcon: "1Q2VW5SMBUrth5q0Q41JSULNvQoHnK8xz", deskUserIcon: "1Q2VW5SMBUrth5q0Q41JSULNvQoHnK8xz" },
+      { value: "DBA", bg: "#888CD4", showFilterId: "1CUW5EaPIV74asWRjn0l2c_l6gV5Jtd9c", menuId: "1Ut24hib72dG2W1QMXKqXBPpArZZNQ_CE", deskMenuId: "12kmBB5uL5-T8n7YdodTQ-aXIxjDB70Lm", bannerId: "1GOiNOqOvTjLTMpaJKFqRC49KDaLkwfr-", userIcon: "18weOTRbp40c464Z3jDhrVMVzcsh2191T", deskUserIcon: "18weOTRbp40c464Z3jDhrVMVzcsh2191T" },
+      { value: "Marketplace", bg: "#C3D2F9", showFilterId: "1e9K_cxpLabJD3YjXTzmBMQ1yd8i14k2v", menuId: "1okWrfzi_ZtWjN-mYWSufzferFSdZ5cMY", deskMenuId: "1ywfpkJ1ofJkF2f-SwxApZRLYIlhkXYrC", bannerId: "1wiWp7ZlhdDL1-VocoJWHRZAxDKSZfo4A", userIcon: "1wHalmVEdTMCkpY_2w7sv7XGzoFcpIXwa", deskUserIcon: "1wHalmVEdTMCkpY_2w7sv7XGzoFcpIXwa" }
     ];
 
     const COURIER_OPTIONS = [
-      { value: "PostNord", menuId: "1Uw_p3VSibR2E3_rhHPs4TqAOeYwAyraf", deskMenuId: "1vjGPSShbJuHODh9pISeFLkmWMqAi89b8", iconId: "1ojV18UqksGgVoB0PokePxtpwkpSYqd-V" },
-      { value: "DAO", menuId: "1ZCYrXKnFiio_PLyOOClCqvHcRVyOEvmM", deskMenuId: "1HKlG1U1nuGGVNr21I55-mj1OgQJ4sHzO", iconId: "1rJzb70Xi3KoxAkmn8IYfFBNLUHGNi3cw" },
-      { value: "GLS", menuId: "1VKrDxmLdxsbNz0j-xu1Oq6Gl19G2RgrG", deskMenuId: "1zkcxF51y3v7lQNifhcQV043ddOvtpHLz", iconId: "1H5F_l1mjQ-MHJIb3VmCkYLaAQ1Oz6CYE" },
-      { value: "Instabox", menuId: "14pkZThOOi-Jjuaw1hJ5Tl3qGUnmCtgZs", deskMenuId: "1mP47YLthlEebv6dGJ_b_x1pQbZUyj5q3", iconId: "1X6vlZGKll8fdfkHxOrJg_-Rk2IkCOUgr" },
-      { value: "Bring", menuId: "1SXyfQDsYjcTKRMpstjEczHln-pawFLZ5", deskMenuId: "1ZaC2uMIP1Vc2aaP31nvaGkhjNIN5MQU8", iconId: "18qeHR_qzNDjKrU0OvnvbY9RdA69AfcBT" },
-      { value: "Pickup", menuId: "1nQ7Q1s7qqUabkYxlPRm8A6almG0qQqT-", deskMenuId: "190RCsq3CNWgVZAkXKYKjOMsJUu4ttuzP", iconId: "1QfiKOECB0oRP8wm5nTZnpCiM2P1sYQOK" }
+      { value: "PostNord", bg: "#B0D3ED", menuId: "1Uw_p3VSibR2E3_rhHPs4TqAOeYwAyraf", deskMenuId: "1vjGPSShbJuHODh9pISeFLkmWMqAi89b8", iconId: "1ojV18UqksGgVoB0PokePxtpwkpSYqd-V" },
+      { value: "DAO", bg: "#E8A5A3", menuId: "1ZCYrXKnFiio_PLyOOClCqvHcRVyOEvmM", deskMenuId: "1HKlG1U1nuGGVNr21I55-mj1OgQJ4sHzO", iconId: "1rJzb70Xi3KoxAkmn8IYfFBNLUHGNi3cw" },
+      { value: "GLS", bg: "#8F97C4", menuId: "1VKrDxmLdxsbNz0j-xu1Oq6Gl19G2RgrG", deskMenuId: "1zkcxF51y3v7lQNifhcQV043ddOvtpHLz", iconId: "1H5F_l1mjQ-MHJIb3VmCkYLaAQ1Oz6CYE" },
+      { value: "Instabox", bg: "#F6B5C6", menuId: "14pkZThOOi-Jjuaw1hJ5Tl3qGUnmCtgZs", deskMenuId: "1mP47YLthlEebv6dGJ_b_x1pQbZUyj5q3", iconId: "1X6vlZGKll8fdfkHxOrJg_-Rk2IkCOUgr" },
+      { value: "Bring", bg: "#C2E8AA", menuId: "1SXyfQDsYjcTKRMpstjEczHln-pawFLZ5", deskMenuId: "1ZaC2uMIP1Vc2aaP31nvaGkhjNIN5MQU8", iconId: "18qeHR_qzNDjKrU0OvnvbY9RdA69AfcBT" },
+      { value: "Pickup", bg: "#F5D0BE", menuId: "1nQ7Q1s7qqUabkYxlPRm8A6almG0qQqT-", deskMenuId: "190RCsq3CNWgVZAkXKYKjOMsJUu4ttuzP", iconId: "1QfiKOECB0oRP8wm5nTZnpCiM2P1sYQOK" }
     ];
 
     const DESTINATION_OPTIONS = [
-      { value: "Danmark", menuId: "15xCwl_gATe6OJkaYCyD2ZNpKZDnHaHbK", deskMenuId: "1yuNTmTxrdpQa1ROzoNl090X7yof_DbcT", iconId: "1_a3EegvDzGzFTTRM1JfRGJXSw43DvEr-" },
-      { value: "Sverige", menuId: "1e3CczSysPLx02C5SzY_s-ScH0VmWPHex", deskMenuId: "1vOq0gxpAicUX49H1LfgeZGGFl2kEkchu", iconId: "1og1zigWnTgVRDd3kzzPvhHb5YAskizkV" },
-      { value: "Polen", menuId: "1TxwVUOW4bAV6xMMUKTWN-3kn0XXSdj4p", deskMenuId: "1yccAZP6WjruG0bhx_ogb57zgHmR_2n7v", iconId: "1j6txu5M99SBsZfZF5IEg3mzg92N72PBp" },
-      { value: "Finland", menuId: "15bWAGYOZfC5R-2QoUw7Jh9B3VV90pYBC", deskMenuId: "1DJ8xY2DZXs4AWx-P1PNo69gtQvSaeE-5", iconId: "1DhLWSTIYWP134oCnz-LrMh0K3dHpX4wH" },
-      { value: "Tyskland", menuId: "1BbNTImeNj_wNEz90xY37T0qzNxEP0POs", deskMenuId: "1awIhZbTLWtFSJbGu8LTFFcqZJx8OzKxG", iconId: "1EOX7JF4z_SWJUOZ_p7J0pX89DIpXggOZ" }
+      { value: "Danmark", bg: "#EFA4A6", menuId: "15xCwl_gATe6OJkaYCyD2ZNpKZDnHaHbK", deskMenuId: "1yuNTmTxrdpQa1ROzoNl090X7yof_DbcT", iconId: "1_a3EegvDzGzFTTRM1JfRGJXSw43DvEr-" },
+      { value: "Sverige", bg: "#9BBEE6", menuId: "1e3CczSysPLx02C5SzY_s-ScH0VmWPHex", deskMenuId: "1vOq0gxpAicUX49H1LfgeZGGFl2kEkchu", iconId: "1og1zigWnTgVRDd3kzzPvhHb5YAskizkV" },
+      { value: "Polen", bg: "#EDA5AD", menuId: "1TxwVUOW4bAV6xMMUKTWN-3kn0XXSdj4p", deskMenuId: "1yccAZP6WjruG0bhx_ogb57zgHmR_2n7v", iconId: "1j6txu5M99SBsZfZF5IEg3mzg92N72PBp" },
+      { value: "Finland", bg: "#FFFFFF", menuId: "15bWAGYOZfC5R-2QoUw7Jh9B3VV90pYBC", deskMenuId: "1DJ8xY2DZXs4AWx-P1PNo69gtQvSaeE-5", iconId: "1DhLWSTIYWP134oCnz-LrMh0K3dHpX4wH" },
+      { value: "Tyskland", bg: "#8C8E93", menuId: "1BbNTImeNj_wNEz90xY37T0qzNxEP0POs", deskMenuId: "1awIhZbTLWtFSJbGu8LTFFcqZJx8OzKxG", iconId: "1EOX7JF4z_SWJUOZ_p7J0pX89DIpXggOZ" }
     ];
 
-    /* Betalingsstatus: Paid -> On the way -> Received */
     const PAYMENT_OPTIONS = [
       { value: "Paid", menuId: "10HC57gMQ9nc_aeZf6aDLI5ZlMfjQ7dTJ", deskMenuId: "1IjLTFuQvKrv6e491zceMzzwwOSeomOgS", iconId: "1f9EJTRfw_CcSm-ZTfTTtCv5H5K77AvcE" },
       { value: "On the way", menuId: "1ySTabqSXdpfTYYvtT-xzAK4i2b1hFW8-", deskMenuId: "1H6rOCCBPNk3239WAsFAni2sOAy1PdqoK", iconId: "1gYC2SngohOS68brPc9A9puMynlTkycYG" },
       { value: "Received", menuId: "10kguwGqg12mJqkynqTcSjEANmweYvIAa", deskMenuId: "18sfsWyn47cfPTUKk_XFzHybxtLQO7Z6L", iconId: "1rSUNc0ixB8PwudkUJjFbpSjYJYEu6X6A" }
     ];
 
-    /* Ordrestatus til item card billede på sold.html (desktop [65x39] & mobil) */
     const SOLD_CARD_STATUS_OPTIONS = [
       { value: "Needs packaging", iconId: "1fDFFmCFkQo7R2FHN2gngVVXPnKjhiPTG" },
       { value: "Ready to ship", iconId: "1XAWr1-7XVzMhmMzmKgwO7cjtC4LKpyMP" },
@@ -2004,26 +2254,16 @@
       { value: "Parcel lost", iconId: "19Ksi5NB3eV-mL1SR9eylPa8YnTyzz2lv" }
     ];
 
-    /* Ordrestatus i modal */
     const STATUS_OPTIONS = [
       { value: "Needs packaging", menuId: "10NoM0TWot7B8lyBZbIJLubiXBR7ceF7x", deskMenuId: "10NoM0TWot7B8lyBZbIJLubiXBR7ceF7x", iconId: "1fDFFmCFkQo7R2FHN2gngVVXPnKjhiPTG" },
-
       { value: "Ready to ship", menuId: "1MdJhiiqq0lIkPrnT3s1kbQaMAiFkfPxh", deskMenuId: "1MdJhiiqq0lIkPrnT3s1kbQaMAiFkfPxh", iconId: "1XAWr1-7XVzMhmMzmKgwO7cjtC4LKpyMP" },
-
       { value: "Shipped", menuId: "1LqQ3hoBDVqgCt53HoqinRqR-sKZ2WnKS", deskMenuId: "1LqQ3hoBDVqgCt53HoqinRqR-sKZ2WnKS", iconId: "11n2EXKS5bUnvN6NpdCfCZyJ38DZ9JgA5" },
-
       { value: "Ready for pickup", menuId: "10wI8YEPka0F_JPZUtmukZPljNo08M-EL", deskMenuId: "10wI8YEPka0F_JPZUtmukZPljNo08M-EL", iconId: "1_ym4ZqkFj_pYBw2In8CKEzXEzKJGSgEk" },
-
       { value: "Delivered", menuId: "15-fVE8pf7lS5GbHA4ITSFSpg-gX8uG-x", deskMenuId: "15-fVE8pf7lS5GbHA4ITSFSpg-gX8uG-x", iconId: "1QZdTCBpH-Q17MFKkP4elZf0-qdFp6v_-" },
-
       { value: "Complete", menuId: "1WlG5Zja2wKr4knJ-z2R14KXAzoWyjgT4", deskMenuId: "1WlG5Zja2wKr4knJ-z2R14KXAzoWyjgT4", iconId: "1UKUY7WnQRQhIE_i9aBIrPKeBZDeG-Mxt" },
-
       { value: "Returned", menuId: "1hv8mTjiZbV054n7D__dIIwXxLFjwcAeF", deskMenuId: "1hv8mTjiZbV054n7D__dIIwXxLFjwcAeF", iconId: "1RFUWPaPXq2UpERYgekSHueRsC6kwHzxN" },
-
       { value: "Suspended", menuId: "1KkNm3rEo4HHD35mlhyw5XvdYe2QOs4d5", deskMenuId: "1KkNm3rEo4HHD35mlhyw5XvdYe2QOs4d5", iconId: "1ubibZ8FM_mg6-Q6TZDtgHay18GdxVDzB" },
-
       { value: "Cancelled", menuId: "1Rai2t8S4vunUR0ovqp0kGOOpVFg5CmZw", deskMenuId: "1Rai2t8S4vunUR0ovqp0kGOOpVFg5CmZw", iconId: "1yxklKP44I0R31-zVEyZsWG6hNFPJ1FB_" },
-
       { value: "Parcel lost", menuId: "1SDS_rHhfnDUiWwZ6E8yyxy3gqV_512m1", deskMenuId: "1SDS_rHhfnDUiWwZ6E8yyxy3gqV_512m1", iconId: "19Ksi5NB3eV-mL1SR9eylPa8YnTyzz2lv" }
     ];
 
@@ -2244,7 +2484,19 @@
       try {
         const res = await fetch(SCRIPT_URL + "?action=sold", { redirect: "follow" });
         const text = await res.text();
-        allSoldItems = JSON.parse(text);
+        const rawSold = JSON.parse(text);
+        allSoldItems = (Array.isArray(rawSold) ? rawSold : []).map(item => ({
+          ...item,
+          platform: cleanTextField(item.platform),
+          courier: cleanTextField(item.courier),
+          destination: cleanTextField(item.destination),
+          payment: cleanTextField(getRawPayment(item)),
+          status: cleanTextField(getRawStatus(item)),
+          username: cleanTextField(item.username),
+          name: cleanTextField(item.name),
+          tracking: cleanTextField(item.tracking),
+          title: cleanTextField(item.title)
+        }));
         renderSoldGrid(allSoldItems);
       } catch (err) {
         document.getElementById('soldContainer').innerHTML = '<p>Fejl ved indlæsning: ' + err.message + '</p>';
@@ -2343,11 +2595,11 @@
               <div>
                 <div class="shipping-route-row">
                   <div class="shipping-badge-wrap">
-                    ${courierObj ? `<img src="${gImg(courierObj.iconId)}" alt="">` : `<span>${item.courier || '-'}</span>`}
+                    ${courierObj ? `<img src="${gImg(courierObj.iconId)}" alt="">` : `<span>${cleanTextField(item.courier) || '-'}</span>`}
                   </div>
                   <img class="arrow-sep-img" src="${gImg(ARROW_ICON_ID)}" alt="">
                   <div class="shipping-badge-wrap">
-                    ${destObj ? `<img src="${gImg(destObj.iconId)}" alt="">` : `<span>${item.destination || '-'}</span>`}
+                    ${destObj ? `<img src="${gImg(destObj.iconId)}" alt="">` : `<span>${cleanTextField(item.destination) || '-'}</span>`}
                   </div>
                 </div>
                 <div class="tracking-row">
@@ -2371,10 +2623,10 @@
       if (currentBundleIndex < 0) currentBundleIndex = 0;
 
       editPendingDocs = { packaging: "", label: "", receipt: "" };
-   editClearedDocs = { packaging: false, label: false, receipt: false };
-   const currentStatusVal = String(normalizeStatusValue(getRawStatus(clicked)) || "").trim().toLowerCase();
-   showExtraSoldStatuses = Boolean(currentStatusVal) && !SOLD_PRIMARY_STATUSES.has(currentStatusVal);
-   populateEditModal();
+      editClearedDocs = { packaging: false, label: false, receipt: false };
+      const currentStatusVal = String(normalizeStatusValue(getRawStatus(clicked)) || "").trim().toLowerCase();
+      showExtraSoldStatuses = Boolean(currentStatusVal) && !SOLD_PRIMARY_STATUSES.has(currentStatusVal);
+      populateEditModal();
       document.getElementById('soldEditModal').classList.add('show');
     }
 
@@ -2535,19 +2787,19 @@
       }
     }
 
-function toggleExtraSoldStatuses(e, isMobile) {
-   e.stopPropagation();
-   showExtraSoldStatuses = !showExtraSoldStatuses;
-   const item = currentBundleItems[currentBundleIndex];
-   const currentVal = editModalState.status || (item ? normalizeStatusValue(getRawStatus(item)) : "");
-   renderMenuDropdown('dd_status', 'status', STATUS_OPTIONS, currentVal);
-   renderDeskMenuDropdown('dd_desk_status', 'status', STATUS_OPTIONS, currentVal);
-   const list = document.querySelector(isMobile ? '#dd_status .menu-dd-list' : '#dd_desk_status .desk-sold-dd-list-287');
-   if (list) {
-     list.classList.add('open');
-     requestAnimationFrame(() => positionSoldStatusToggle(list, isMobile));
-   }
- }
+    function toggleExtraSoldStatuses(e, isMobile) {
+      e.stopPropagation();
+      showExtraSoldStatuses = !showExtraSoldStatuses;
+      const item = currentBundleItems[currentBundleIndex];
+      const currentVal = editModalState.status || (item ? normalizeStatusValue(getRawStatus(item)) : "");
+      renderMenuDropdown('dd_status', 'status', STATUS_OPTIONS, currentVal);
+      renderDeskMenuDropdown('dd_desk_status', 'status', STATUS_OPTIONS, currentVal);
+      const list = document.querySelector(isMobile ? '#dd_status .menu-dd-list' : '#dd_desk_status .desk-sold-dd-list-287');
+      if (list) {
+        list.classList.add('open');
+        requestAnimationFrame(() => positionSoldStatusToggle(list, isMobile));
+      }
+    }
 
     function renderMenuDropdown(containerId, key, options, selectedVal) {
       const container = document.getElementById(containerId);
@@ -2575,18 +2827,18 @@ function toggleExtraSoldStatuses(e, isMobile) {
           <img class="menu-toggle-icon" src="${gImg(OPEN_MENU_ID)}" alt="Åbn menu">
         </div>
         <div class="menu-dd-list">
-       ${key === 'status' ? `
-         <button type="button" class="status-extra-toggle-btn" style="order:9999;" onclick="toggleExtraSoldStatuses(event, true)" title="Vis/skjul ekstra statusser">
-           <img src="${gImg(showExtraSoldStatuses ? TOGGLE_ACTIVE_ID : TOGGLE_INACTIVE_ID)}" alt="Toggle">
-         </button>
-       ` : ''}
-       ${options
-         .filter(opt => key !== 'status' || showExtraSoldStatuses || SOLD_PRIMARY_STATUSES.has(opt.value.toLowerCase()))
-         .map(opt => `
-         <div class="menu-dd-opt" onclick="selectMenuDropdown('${containerId}', '${key}', '${opt.value}')">
-           <img class="menu-img" src="${gImg(opt.menuId)}" alt="${opt.value}">
-         </div>
-       `).join('')}
+          ${key === 'status' ? `
+            <button type="button" class="status-extra-toggle-btn" style="order:9999;" onclick="toggleExtraSoldStatuses(event, true)" title="Vis/skjul ekstra statusser">
+              <img src="${gImg(showExtraSoldStatuses ? TOGGLE_ACTIVE_ID : TOGGLE_INACTIVE_ID)}" alt="Toggle">
+            </button>
+          ` : ''}
+          ${options
+            .filter(opt => key !== 'status' || showExtraSoldStatuses || SOLD_PRIMARY_STATUSES.has(opt.value.toLowerCase()))
+            .map(opt => `
+            <div class="menu-dd-opt" onclick="selectMenuDropdown('${containerId}', '${key}', '${opt.value}')">
+              <img class="menu-img" src="${gImg(opt.menuId)}" alt="${opt.value}">
+            </div>
+          `).join('')}
           ${key === 'status' ? '' : (hasDefaultImg
             ? `<div class="menu-dd-opt" onclick="selectMenuDropdown('${containerId}', '${key}', '')">
                  <img class="menu-img" src="${gImg(MOB_MENU_DEFAULT_ID)}" alt="Ikke angivet">
@@ -2601,7 +2853,7 @@ function toggleExtraSoldStatuses(e, isMobile) {
       if (!list || !list.classList.contains('open')) return;
       const btn = list.querySelector('.status-extra-toggle-btn');
       if (!btn) return;
-      const r = list.parentElement.getBoundingClientRect(); // den oprindelige menu-knap/ramme, ikke den åbne faneliste
+      const r = list.parentElement.getBoundingClientRect();
       btn.style.left = (r.right - (mobile ? 22 : 28)) + 'px';
       btn.style.top = (r.bottom + 1) + 'px';
       btn.style.right = 'auto';
@@ -2661,18 +2913,18 @@ function toggleExtraSoldStatuses(e, isMobile) {
           <img class="${toggleClass}" src="${gImg(DESK_MENU_OPEN_ID)}" alt="Åbn menu">
         </div>
         <div class="${listClass}">
-       ${key === 'status' ? `
-         <button type="button" class="status-extra-toggle-btn" style="order:9999;" onclick="toggleExtraSoldStatuses(event, false)" title="Vis/skjul ekstra statusser">
-           <img src="${gImg(showExtraSoldStatuses ? TOGGLE_ACTIVE_ID : TOGGLE_INACTIVE_ID)}" alt="Toggle">
-         </button>
-       ` : ''}
-       ${options
-         .filter(opt => key !== 'status' || showExtraSoldStatuses || SOLD_PRIMARY_STATUSES.has(opt.value.toLowerCase()))
-         .map(opt => `
-         <div class="${optClass}" onclick="selectDeskMenuDropdown('${containerId}', '${key}', '${opt.value}')">
-           <img class="${optImgClass}" src="${gImg(opt.deskMenuId || opt.menuId)}" alt="${opt.value}">
-         </div>
-       `).join('')}
+          ${key === 'status' ? `
+            <button type="button" class="status-extra-toggle-btn" style="order:9999;" onclick="toggleExtraSoldStatuses(event, false)" title="Vis/skjul ekstra statusser">
+              <img src="${gImg(showExtraSoldStatuses ? TOGGLE_ACTIVE_ID : TOGGLE_INACTIVE_ID)}" alt="Toggle">
+            </button>
+          ` : ''}
+          ${options
+            .filter(opt => key !== 'status' || showExtraSoldStatuses || SOLD_PRIMARY_STATUSES.has(opt.value.toLowerCase()))
+            .map(opt => `
+            <div class="${optClass}" onclick="selectDeskMenuDropdown('${containerId}', '${key}', '${opt.value}')">
+              <img class="${optImgClass}" src="${gImg(opt.deskMenuId || opt.menuId)}" alt="${opt.value}">
+            </div>
+          `).join('')}
           ${key === 'status' ? '' : `<div class="${optClass} empty-opt" onclick="selectDeskMenuDropdown('${containerId}', '${key}', '')">Ikke angivet</div>`}
         </div>
       `;
