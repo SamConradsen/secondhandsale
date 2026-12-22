@@ -1984,6 +1984,7 @@
     const CLOSE_MENU_ID = "1751dTIcW6a6Pn1BeZ9ZExaoF0e29BCIK";
     const DEFAULT_USER_ICON_ID = "1mFVBFM7LK_b4GVPsayJjMuNqZUaI07uN";
     const MOB_MENU_DEFAULT_ID = "1P3NArZNuhVbNYalAzZmjPUg2wjMxBTss";
+    const DESK_MENU_DEFAULT_ID = MOB_MENU_DEFAULT_ID;
 
     const YEAR_PALETTE = [
       { bg: "#C5E6F7", border: "#B1DEF4" }, { bg: "#A3D5F2", border: "#8ECCF0" },
@@ -2064,11 +2065,11 @@
       const s = cleanTextField(raw).toLowerCase();
       if (s === 'image' || s.startsWith('=image(')) return '';
       if (field === 'platform') {
-        const allowed = ['vinted', 'tradera', 'tise', 'bought', 'dba', 'marketplace'];
-        return allowed.includes(s) ? s : '';
+        return ALLOWED_PLATFORMS.includes(s) ? s : '';
       }
       return s;
     }
+
     function statsPrepare() {
       return (allSoldItems || []).map(it => ({
         order: String(it.order_id || ''),
@@ -2076,7 +2077,7 @@
         price: statsParsePrice(it.price),
         platform: statsCleanField(it.platform, 'platform'),
         destination: statsCleanField(it.destination, 'destination'),
-        courier: statsCleanField(it.courier, 'courier')
+        shipping: statsCleanField(it.shipping || it.courier, 'shipping')
       }));
     }
     function statsSummary(rows) {
@@ -2111,17 +2112,22 @@
     }
 
     function renderStatsMediaTable(title, field, defs, rows, total) {
-      const body = defs.map(def => {
-        const subRows = rows.filter(r => r[field] === def.value.toLowerCase());
-        const s = statsSummary(subRows);
-        const st = `style="background:${def.bg};color:#111111;"`;
-        return `<tr>
-          <td class="img-cell" title="${statsEsc(def.value)}"><img src="${gImg(def.mobileId || def.menuId || def.iconId)}" alt="${statsEsc(def.value)}"></td>
-          <td class="num" ${st}>${s.orders}</td><td class="pct" ${st}>${statsPct(s.orders, total.orders)}</td>
-          <td class="num" ${st}>${s.articles}</td><td class="pct" ${st}>${statsPct(s.articles, total.articles)}</td>
-          <td class="num" ${st}>${statsKr(s.earnings)}</td><td class="pct" ${st}>${statsPct(s.earnings, total.earnings)}</td>
-        </tr>`;
-      }).join('');
+      const body = defs
+        .map(def => {
+          const subRows = rows.filter(r => r[field] === def.value.toLowerCase());
+          const s = statsSummary(subRows);
+          return { def, s };
+        })
+        .filter(({ s }) => s.orders > 0 || s.articles > 0)
+        .map(({ def, s }) => {
+          const st = `style="background:${def.bg};color:#111111;"`;
+          return `<tr>
+            <td class="img-cell" title="${statsEsc(def.value)}"><img src="${gImg(def.menuId || def.iconId)}" alt="${statsEsc(def.value)}"></td>
+            <td class="num" ${st}>${s.orders}</td><td class="pct" ${st}>${statsPct(s.orders, total.orders)}</td>
+            <td class="num" ${st}>${s.articles}</td><td class="pct" ${st}>${statsPct(s.articles, total.articles)}</td>
+            <td class="num" ${st}>${statsKr(s.earnings)}</td><td class="pct" ${st}>${statsPct(s.earnings, total.earnings)}</td>
+          </tr>`;
+        }).join('');
       return `<table class="stats-table media"><colgroup><col class="col-img"><col class="col-o"><col class="col-opct"><col class="col-a"><col class="col-apct"><col class="col-e"><col class="col-epct"></colgroup>
         <tr><th>${title}</th><th>Orders</th><th>Orders%</th><th>Articles</th><th>Articles%</th><th>Earnings</th><th>Earnings%</th></tr>${body}</table>`;
     }
@@ -2148,7 +2154,7 @@
           <div class="stats-col-right">
             ${renderStatsMediaTable('Platform', 'platform', PLATFORM_OPTIONS, rows, t)}
             ${renderStatsMediaTable('Destination', 'destination', DESTINATION_OPTIONS, rows, t)}
-            ${renderStatsMediaTable('Shipping', 'courier', COURIER_OPTIONS, rows, t)}
+            ${renderStatsMediaTable('Shipping', 'shipping', SHIPPING_OPTIONS, rows, t)}
           </div>
         </div>`;
     }
@@ -2209,16 +2215,21 @@
 
     const BUNDLE_COLORS = ["#4594F5", "#0062FF", "#0225A6", "#2A69FA", "#0046EB"];
 
+    const ALLOWED_PLATFORMS = ['vinted', 'tradera', 'tise', 'bought', 'dba', 'marketplace', 'trendsales'];
+    /* NY_PLATFORM_ALLOWED: tilføj 'platformnavn' i ALLOWED_PLATFORMS */
+
     const PLATFORM_OPTIONS = [
-      { value: "Vinted", bg: "#B7D9E1", showFilterId: "16yKdvKY2nHLWWuft6qhUCWksBGk2ZFGf", menuId: "1ZzkgUj2YLRYZ3J_ERPvbYEOM2nqlpmIC", deskMenuId: "1r3vEF-wO75eT8OWSXDfeYvxiK5DyNdsb", bannerId: "1Wr6E26tI1dECulHMyuvuoSk35rdOMp1l", userIcon: "1yHbFwSbgC-P44CflyhooalriyiM3qQjC", deskUserIcon: "1yHbFwSbgC-P44CflyhooalriyiM3qQjC" },
+      { value: "Vinted", bg: "#70B3C3", showFilterId: "16yKdvKY2nHLWWuft6qhUCWksBGk2ZFGf", menuId: "1ZzkgUj2YLRYZ3J_ERPvbYEOM2nqlpmIC", deskMenuId: "1r3vEF-wO75eT8OWSXDfeYvxiK5DyNdsb", bannerId: "1Wr6E26tI1dECulHMyuvuoSk35rdOMp1l", userIcon: "1yHbFwSbgC-P44CflyhooalriyiM3qQjC", deskUserIcon: "1yHbFwSbgC-P44CflyhooalriyiM3qQjC" },
       { value: "Tradera", bg: "#FCFABF", showFilterId: "1wLSaFfHWdJ_8uUJOfqi524O81fqB2VFF", menuId: "1yqaIwbgG4_0M5J5GUQPX7VKL7ocILp3u", deskMenuId: "1VUhAhFl2lImAnIzDc_AboKc3CaUnitu4", bannerId: "1WH7N3H2EfcBttfwOjK24WXTvZbA_1Wb6", userIcon: "1S3Mk_tI7hpb8cZbZ3KbPozWi8epqE18v", deskUserIcon: "1S3Mk_tI7hpb8cZbZ3KbPozWi8epqE18v" },
       { value: "Tise", bg: "#F7C0B7", showFilterId: "1hSFoj1GaP3-k4ocG1yyQt5dmRlViM1zn", menuId: "1h4iVyVcZuD4WRzaz5VV4NxCKjEkX9lgg", deskMenuId: "136dGbaaCTniDRsgQxhL2l4vjyQW2z0Y9", bannerId: "1j8cJ6JSLa1d5oJxY31ZBgZkbfjZZ0mxf", userIcon: "1cUl0yiFzspwy7QKHk6VdEfzCEU7ppYVO", deskUserIcon: "1cUl0yiFzspwy7QKHk6VdEfzCEU7ppYVO" },
       { value: "Bought", bg: "#DCD0FB", showFilterId: "1Zbk0xPIvBc38n2dNCoDcR5gfAwSNgV_K", menuId: "1_QE0YNKW7nm1QEG0z7Uw0vaCDYVO6Ckw", deskMenuId: "1fzcLkH-DodJ5k9MRQBm0j0OiMvXbj777", bannerId: "1ESnNJYwwOdn6UIOyLe9VQctCwF_RXprD", userIcon: "1Q2VW5SMBUrth5q0Q41JSULNvQoHnK8xz", deskUserIcon: "1Q2VW5SMBUrth5q0Q41JSULNvQoHnK8xz" },
       { value: "DBA", bg: "#888CD4", showFilterId: "1CUW5EaPIV74asWRjn0l2c_l6gV5Jtd9c", menuId: "1Ut24hib72dG2W1QMXKqXBPpArZZNQ_CE", deskMenuId: "12kmBB5uL5-T8n7YdodTQ-aXIxjDB70Lm", bannerId: "1GOiNOqOvTjLTMpaJKFqRC49KDaLkwfr-", userIcon: "18weOTRbp40c464Z3jDhrVMVzcsh2191T", deskUserIcon: "18weOTRbp40c464Z3jDhrVMVzcsh2191T" },
-      { value: "Marketplace", bg: "#C3D2F9", showFilterId: "1e9K_cxpLabJD3YjXTzmBMQ1yd8i14k2v", menuId: "1okWrfzi_ZtWjN-mYWSufzferFSdZ5cMY", deskMenuId: "1ywfpkJ1ofJkF2f-SwxApZRLYIlhkXYrC", bannerId: "1wiWp7ZlhdDL1-VocoJWHRZAxDKSZfo4A", userIcon: "1wHalmVEdTMCkpY_2w7sv7XGzoFcpIXwa", deskUserIcon: "1wHalmVEdTMCkpY_2w7sv7XGzoFcpIXwa" }
+      { value: "Marketplace", bg: "#C3D2F9", showFilterId: "1e9K_cxpLabJD3YjXTzmBMQ1yd8i14k2v", menuId: "1okWrfzi_ZtWjN-mYWSufzferFSdZ5cMY", deskMenuId: "1ywfpkJ1ofJkF2f-SwxApZRLYIlhkXYrC", bannerId: "1wiWp7ZlhdDL1-VocoJWHRZAxDKSZfo4A", userIcon: "1wHalmVEdTMCkpY_2w7sv7XGzoFcpIXwa", deskUserIcon: "1wHalmVEdTMCkpY_2w7sv7XGzoFcpIXwa" },
+      { value: "Trendsales", bg: "#F9DC8B", showFilterId: "18UbJiqzj1wl6S3BAfT-0ZwtC5I6TgPmx", menuId: "19l0sJ4Rh3iyERkXY6u9vqxqYYPCNdkg8", deskMenuId: "1nNFqx7tAaC2WTmlIhtuw_0xAJuA7Dqgj", bannerId: "1QEg917HdN0ChxSuqMWN0M2GIV6sWVkRn", userIcon: DEFAULT_USER_ICON_ID, deskUserIcon: DESK_USER_DEFAULT_ID, closedAfter: "2024-10-10" }
+      /* NY_PLATFORM_OPTION: { value: "Navn", bg: "#HEX", showFilterId: "VIS_SKJUL_ID", menuId: "MOBIL_ID", deskMenuId: "DESKTOP_ID", bannerId: "SOLD_LABEL_ID", userIcon: "ICON_ID", deskUserIcon: "ICON_ID" }, */
     ];
 
-    const COURIER_OPTIONS = [
+    const SHIPPING_OPTIONS = [
       { value: "PostNord", bg: "#B0D3ED", menuId: "1Uw_p3VSibR2E3_rhHPs4TqAOeYwAyraf", deskMenuId: "1vjGPSShbJuHODh9pISeFLkmWMqAi89b8", iconId: "1ojV18UqksGgVoB0PokePxtpwkpSYqd-V" },
       { value: "DAO", bg: "#E8A5A3", menuId: "1ZCYrXKnFiio_PLyOOClCqvHcRVyOEvmM", deskMenuId: "1HKlG1U1nuGGVNr21I55-mj1OgQJ4sHzO", iconId: "1rJzb70Xi3KoxAkmn8IYfFBNLUHGNi3cw" },
       { value: "GLS", bg: "#8F97C4", menuId: "1VKrDxmLdxsbNz0j-xu1Oq6Gl19G2RgrG", deskMenuId: "1zkcxF51y3v7lQNifhcQV043ddOvtpHLz", iconId: "1H5F_l1mjQ-MHJIb3VmCkYLaAQ1Oz6CYE" },
@@ -2271,7 +2282,7 @@
     let activePlatformFilters = new Set(PLATFORM_OPTIONS.map(p => p.value.toLowerCase()));
     let currentBundleItems = [];
     let currentBundleIndex = 0;
-    let editModalState = { platform: "", destination: "", courier: "", payment: "", status: "" };
+    let editModalState = { platform: "", destination: "", shipping: "", payment: "", status: "" };
     let editPendingDocs = { packaging: "", label: "", receipt: "" };
     let editClearedDocs = { packaging: false, label: false, receipt: false };
     let showExtraSoldStatuses = false;
@@ -2543,7 +2554,8 @@
       container.innerHTML = reversed.map((item) => {
         const isBundle = orderCounts[item.order_id] > 1;
         const platObj = PLATFORM_OPTIONS.find(p => p.value.toLowerCase() === String(item.platform || '').trim().toLowerCase());
-        const courierObj = COURIER_OPTIONS.find(c => c.value.toLowerCase() === String(item.courier || '').trim().toLowerCase());
+        const rawShipping = item.shipping || item.courier || '';
+        const shippingObj = SHIPPING_OPTIONS.find(c => c.value.toLowerCase() === String(rawShipping).trim().toLowerCase());
         const destObj = DESTINATION_OPTIONS.find(d => d.value.toLowerCase() === String(item.destination || '').trim().toLowerCase());
         const normPay = normalizePaymentValue(getRawPayment(item));
         const payObj = PAYMENT_OPTIONS.find(p => p.value.toLowerCase() === normPay.toLowerCase()) || PAYMENT_OPTIONS[0];
@@ -2595,7 +2607,7 @@
               <div>
                 <div class="shipping-route-row">
                   <div class="shipping-badge-wrap">
-                    ${courierObj ? `<img src="${gImg(courierObj.iconId)}" alt="">` : `<span>${cleanTextField(item.courier) || '-'}</span>`}
+                    ${shippingObj ? `<img src="${gImg(shippingObj.iconId)}" alt="">` : `<span>${cleanTextField(rawShipping) || '-'}</span>`}
                   </div>
                   <img class="arrow-sep-img" src="${gImg(ARROW_ICON_ID)}" alt="">
                   <div class="shipping-badge-wrap">
@@ -2727,13 +2739,13 @@
 
       renderMenuDropdown('dd_platform', 'platform', PLATFORM_OPTIONS, item.platform || "");
       renderMenuDropdown('dd_destination', 'destination', DESTINATION_OPTIONS, item.destination || "");
-      renderMenuDropdown('dd_courier', 'courier', COURIER_OPTIONS, item.courier || "");
+      renderMenuDropdown('dd_shipping', 'shipping', SHIPPING_OPTIONS, item.shipping || item.courier || "");
       renderMenuDropdown('dd_payment', 'payment', PAYMENT_OPTIONS, normPay);
       renderMenuDropdown('dd_status', 'status', STATUS_OPTIONS, normStat);
 
       renderDeskMenuDropdown('dd_desk_platform', 'platform', PLATFORM_OPTIONS, item.platform || "");
       renderDeskMenuDropdown('dd_desk_destination', 'destination', DESTINATION_OPTIONS, item.destination || "");
-      renderDeskMenuDropdown('dd_desk_courier', 'courier', COURIER_OPTIONS, item.courier || "");
+      renderDeskMenuDropdown('dd_desk_shipping', 'shipping', SHIPPING_OPTIONS, item.shipping || item.courier || "");
       renderDeskMenuDropdown('dd_desk_payment', 'payment', PAYMENT_OPTIONS, normPay);
       renderDeskMenuDropdown('dd_desk_status', 'status', STATUS_OPTIONS, normStat);
 
@@ -2801,6 +2813,28 @@
       }
     }
 
+    function parseSaleDateISO(raw) {
+      if (!raw) return null;
+      const str = String(raw).trim();
+      let m = str.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})/);
+      if (m) return `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;
+      m = str.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (m) return `${m[1]}-${m[2]}-${m[3]}`;
+      return null;
+    }
+
+    function getPlatformOptionsForModal(options, key, selectedVal) {
+      if (key !== 'platform') return options;
+      const item = currentBundleItems[currentBundleIndex];
+      const saleISO = parseSaleDateISO(document.getElementById('soldEditDate')?.value || item?.date);
+      const selectedLower = String(selectedVal || '').trim().toLowerCase();
+      return options.filter(opt => {
+        if (!opt.closedAfter) return true;
+        if (opt.value.toLowerCase() === selectedLower) return true;
+        return !saleISO || saleISO <= opt.closedAfter;
+      });
+    }
+
     function renderMenuDropdown(containerId, key, options, selectedVal) {
       const container = document.getElementById(containerId);
       if (!container) return;
@@ -2814,7 +2848,8 @@
         if (iconEl) iconEl.src = gImg(selObj && selObj.userIcon ? selObj.userIcon : DEFAULT_USER_ICON_ID);
       }
 
-      const hasDefaultImg = (key === 'platform' || key === 'destination' || key === 'courier');
+      const hasDefaultImg = (key === 'platform' || key === 'destination' || key === 'shipping' || key === 'courier');
+      const visibleOptions = getPlatformOptionsForModal(options, key, selectedVal);
 
       container.innerHTML = `
         <div class="menu-dd-btn" onclick="toggleMenuDropdown(event, '${containerId}')">
@@ -2832,7 +2867,7 @@
               <img src="${gImg(showExtraSoldStatuses ? TOGGLE_ACTIVE_ID : TOGGLE_INACTIVE_ID)}" alt="Toggle">
             </button>
           ` : ''}
-          ${options
+          ${visibleOptions
             .filter(opt => key !== 'status' || showExtraSoldStatuses || SOLD_PRIMARY_STATUSES.has(opt.value.toLowerCase()))
             .map(opt => `
             <div class="menu-dd-opt" onclick="selectMenuDropdown('${containerId}', '${key}', '${opt.value}')">
@@ -2877,8 +2912,8 @@
 
     function selectMenuDropdown(containerId, key, val) {
       editModalState[key] = val;
-      const map = { platform: PLATFORM_OPTIONS, destination: DESTINATION_OPTIONS, courier: COURIER_OPTIONS, payment: PAYMENT_OPTIONS, status: STATUS_OPTIONS };
-      const deskMap = { platform: 'dd_desk_platform', destination: 'dd_desk_destination', courier: 'dd_desk_courier', payment: 'dd_desk_payment', status: 'dd_desk_status' };
+      const map = { platform: PLATFORM_OPTIONS, destination: DESTINATION_OPTIONS, shipping: SHIPPING_OPTIONS, payment: PAYMENT_OPTIONS, status: STATUS_OPTIONS };
+      const deskMap = { platform: 'dd_desk_platform', destination: 'dd_desk_destination', shipping: 'dd_desk_shipping', payment: 'dd_desk_payment', status: 'dd_desk_status' };
       renderMenuDropdown(containerId, key, map[key], val);
       renderDeskMenuDropdown(deskMap[key], key, map[key], val);
     }
@@ -2896,6 +2931,7 @@
         if (iconEl) iconEl.src = gImg(selObj && selObj.deskUserIcon ? selObj.deskUserIcon : DESK_USER_DEFAULT_ID);
       }
 
+      const visibleOptions = getPlatformOptionsForModal(options, key, selectedVal);
       const is287 = (key === 'status');
       const btnClass = is287 ? 'desk-sold-dd-btn-287' : 'desk-sold-dd-btn-163';
       const listClass = is287 ? 'desk-sold-dd-list-287' : 'desk-sold-dd-list-163';
@@ -2918,7 +2954,7 @@
               <img src="${gImg(showExtraSoldStatuses ? TOGGLE_ACTIVE_ID : TOGGLE_INACTIVE_ID)}" alt="Toggle">
             </button>
           ` : ''}
-          ${options
+          ${visibleOptions
             .filter(opt => key !== 'status' || showExtraSoldStatuses || SOLD_PRIMARY_STATUSES.has(opt.value.toLowerCase()))
             .map(opt => `
             <div class="${optClass}" onclick="selectDeskMenuDropdown('${containerId}', '${key}', '${opt.value}')">
@@ -2951,8 +2987,8 @@
 
     function selectDeskMenuDropdown(containerId, key, val) {
       editModalState[key] = val;
-      const map = { platform: PLATFORM_OPTIONS, destination: DESTINATION_OPTIONS, courier: COURIER_OPTIONS, payment: PAYMENT_OPTIONS, status: STATUS_OPTIONS };
-      const mobMap = { platform: 'dd_platform', destination: 'dd_destination', courier: 'dd_courier', payment: 'dd_payment', status: 'dd_status' };
+      const map = { platform: PLATFORM_OPTIONS, destination: DESTINATION_OPTIONS, shipping: SHIPPING_OPTIONS, courier: SHIPPING_OPTIONS, payment: PAYMENT_OPTIONS, status: STATUS_OPTIONS };
+      const mobMap = { platform: 'dd_platform', destination: 'dd_destination', shipping: 'dd_shipping', courier: 'dd_shipping', payment: 'dd_payment', status: 'dd_status' };
       renderDeskMenuDropdown(containerId, key, map[key], val);
       renderMenuDropdown(mobMap[key], key, map[key], val);
     }
@@ -3062,7 +3098,7 @@
         username: document.getElementById('soldEditUsername').value,
         name: document.getElementById('soldEditName').value,
         destination: editModalState.destination || "",
-        courier: editModalState.courier || "",
+        shipping: editModalState.shipping || editModalState.courier || "",
         tracking: document.getElementById('soldEditTracking').value,
         payment: editModalState.payment || "",
         status: editModalState.status || ""
