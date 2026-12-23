@@ -984,12 +984,23 @@
     }
     .menu-dd-list {
       display: none; position: absolute; bottom: 100%; left: 0; margin-bottom: 2px; background: #fff;
-      border: 1px solid #999; border-bottom: none; z-index: 99999; box-shadow: 0 -6px 16px rgba(0,0,0,0.25); width: 140px;
+      border: 1px solid #888; padding: 0; gap: 0; z-index: 99999; box-shadow: 0 -6px 16px rgba(0,0,0,0.25); width: 140px;
+      flex-direction: column;
     }
-    .menu-dd-list.open { display: block; }
-    .menu-dd-opt { height: 28px; width: 140px; display: flex; align-items: center; cursor: pointer; border-bottom: 1px solid #eee; background: #fff; padding: 0; overflow: hidden; }
-    .menu-dd-opt:hover { filter: brightness(0.92); }
+    .menu-dd-list.open { display: flex; }
+    .menu-dd-opt { box-sizing: border-box; height: 28px; width: 138px; flex: 0 0 28px; display: flex; align-items: center; cursor: pointer; border: none; margin: 0; background: #fff; padding: 0; overflow: hidden; }
+    .menu-dd-opt:hover { filter: brightness(0.92); background: #f3f4f6; }
     .menu-dd-opt img.menu-img { height: 28px; width: 140px; object-fit: fill; display: block; }
+    .menu-dd-placeholder {
+      width: 100%; height: 100%; padding: 0 24px 0 8px; background: #fff;
+      display: flex; align-items: center; justify-content: flex-start;
+      font-size: 11px; color: #777; white-space: nowrap;
+    }
+    .menu-dd-unset {
+      width: 100%; height: 100%; padding: 0 8px; background: #fff;
+      display: flex; align-items: center; justify-content: flex-start;
+      font-size: 11px; font-weight: 400; color: #555; white-space: nowrap;
+    }
 
     .col-input-side input {
       height: 28px; width: 193px; padding: 4px 8px; border: 1px solid #ccc; font-size: 11px; background: #fff; outline: none;
@@ -1272,6 +1283,9 @@
   bottom: 100% !important;
   left: 0 !important;
   margin-bottom: 2px !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  border: 1px solid #888 !important;
 }
 
 /* Billederne */
@@ -2302,7 +2316,7 @@
       container.innerHTML = platformMeta.map(p => {
         const isOn = activePlatformFilters.has(p.key);
         return `
-          <button type="button" class="filter-plat-btn ${isOn ? '' : 'off'}" title="${p.name}" onclick="togglePlatformFilter('${p.key}')">
+          <button type="button" class="filter-plat-btn ${isOn ? '' : 'off'}" title="${p.name}" onclick="event.stopPropagation(); togglePlatformFilter('${p.key}')">
             <img src="${gImg(p.id)}" alt="${p.name}">
           </button>
         `;
@@ -2586,18 +2600,19 @@
       const selObj = (selectedVal && selectedVal.trim() !== "") ? options.find(o => o.value.toLowerCase() === String(selectedVal).trim().toLowerCase()) : null;
       saleModalState[key] = selObj ? selObj.value : "";
 
-      const defaultMenuId = "1_DGuw9Dzhyn272aCToOBgTEikElgMfWU";
-      const activeImg = selObj ? selObj.menuId : defaultMenuId;
       const openIconId = OPEN_MENU_ID;
+      const btnContent = selObj
+        ? `<img class="menu-img" src="${gImg(selObj.menuId)}" alt="${selObj.value}">`
+        : `<span class="menu-dd-placeholder">Vælg...</span>`;
 
       container.innerHTML = `
         <div class="menu-dd-btn" onclick="toggleMenuDropdown(event, '${containerId}')">
-          <img class="menu-img" src="${gImg(activeImg)}" alt="${selObj ? selObj.value : 'Default'}">
+          ${btnContent}
           <img class="menu-toggle-icon" src="${gImg(openIconId)}" alt="">
         </div>
         <div class="menu-dd-list">
           <div class="menu-dd-opt" onclick="selectMenuDropdown('${containerId}', '${key}', '')">
-            <img class="menu-img" src="${gImg(defaultMenuId)}" alt="Default">
+            <span class="menu-dd-unset">Ikke angivet</span>
           </div>
           ${options.map(opt => `
             <div class="menu-dd-opt" onclick="selectMenuDropdown('${containerId}', '${key}', '${opt.value}')">
