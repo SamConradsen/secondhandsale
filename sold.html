@@ -1716,35 +1716,135 @@
       display: flex; align-items: center; justify-content: center; border: none;
     }
 
-    .doc-grid[data-count="1"] { grid-template-columns: 1fr; grid-template-rows: 1fr; }
-    .doc-grid[data-count="2"] { grid-template-columns: repeat(2, 1fr); grid-template-rows: 1fr; }
-    .doc-grid[data-count="3"] { grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr; }
-    .doc-grid[data-count="4"] { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr); }
-    .doc-grid[data-count="6"] { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, 1fr); }
-    .doc-grid[data-count="8"] { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(4, 1fr); }
-    .doc-grid[data-count="9"] { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); }
-
-    .doc-grid[data-count="5"] {
-      grid-template-columns: repeat(2, 1fr);
-      grid-template-rows: repeat(6, 1fr);
+    #soldEditModal .doc-grid-cell,
+    .doc-grid-cell {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+      background: #000;
     }
+    #soldEditModal .doc-grid-cell img.grid-photo,
+    .doc-grid-cell img.grid-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      cursor: zoom-in;
+    }
+    #soldEditModal .doc-grid-cell-del,
+    .doc-grid-cell-del {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 11px;
+      height: 11px;
+      padding: 0;
+      margin: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #soldEditModal .doc-grid-cell-del img,
+    .doc-grid-cell-del img {
+      width: 11px;
+      height: 11px;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+    }
+
+    #soldEditModal .doc-grid[data-count],
+    .doc-grid[data-count] {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-auto-flow: row;
+    }
+    #soldEditModal .doc-grid[data-count="1"],
+    .doc-grid[data-count="1"] {
+      display: block;
+      gap: 0;
+      grid-template-columns: 100%;
+      grid-template-rows: 100%;
+    }
+    #soldEditModal .doc-grid[data-count="2"],
+    .doc-grid[data-count="2"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: 100%;
+    }
+    #soldEditModal .doc-grid[data-count="3"],
+    .doc-grid[data-count="3"] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: 100%;
+    }
+    #soldEditModal .doc-grid[data-count="4"],
+    .doc-grid[data-count="4"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+    }
+    #soldEditModal .doc-grid[data-count="5"],
+    .doc-grid[data-count="5"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(6, minmax(0, 1fr));
+    }
+    #soldEditModal .doc-grid[data-count="5"] > :nth-child(1),
     .doc-grid[data-count="5"] > :nth-child(1) { grid-column: 1; grid-row: 1 / span 2; }
+    #soldEditModal .doc-grid[data-count="5"] > :nth-child(2),
     .doc-grid[data-count="5"] > :nth-child(2) { grid-column: 1; grid-row: 3 / span 2; }
+    #soldEditModal .doc-grid[data-count="5"] > :nth-child(3),
     .doc-grid[data-count="5"] > :nth-child(3) { grid-column: 1; grid-row: 5 / span 2; }
+    #soldEditModal .doc-grid[data-count="5"] > :nth-child(4),
     .doc-grid[data-count="5"] > :nth-child(4) { grid-column: 2; grid-row: 1 / span 3; }
+    #soldEditModal .doc-grid[data-count="5"] > :nth-child(5),
     .doc-grid[data-count="5"] > :nth-child(5) { grid-column: 2; grid-row: 4 / span 3; }
 
-    .doc-grid[data-count="7"] {
-      grid-template-columns: repeat(6, 1fr);
-      grid-template-rows: repeat(3, 1fr);
+    #soldEditModal .doc-grid[data-count="6"],
+    .doc-grid[data-count="6"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(3, minmax(0, 1fr));
     }
+    #soldEditModal .doc-grid[data-count="7"],
+    .doc-grid[data-count="7"] {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-template-rows: repeat(3, minmax(0, 1fr));
+    }
+    #soldEditModal .doc-grid[data-count="7"] > :nth-child(1),
     .doc-grid[data-count="7"] > :nth-child(1) { grid-column: 1 / span 3; grid-row: 1; }
+    #soldEditModal .doc-grid[data-count="7"] > :nth-child(2),
     .doc-grid[data-count="7"] > :nth-child(2) { grid-column: 4 / span 3; grid-row: 1; }
+    #soldEditModal .doc-grid[data-count="7"] > :nth-child(3),
     .doc-grid[data-count="7"] > :nth-child(3) { grid-column: 1 / span 2; grid-row: 2; }
+    #soldEditModal .doc-grid[data-count="7"] > :nth-child(4),
     .doc-grid[data-count="7"] > :nth-child(4) { grid-column: 3 / span 2; grid-row: 2; }
+    #soldEditModal .doc-grid[data-count="7"] > :nth-child(5),
     .doc-grid[data-count="7"] > :nth-child(5) { grid-column: 5 / span 2; grid-row: 2; }
+    #soldEditModal .doc-grid[data-count="7"] > :nth-child(6),
     .doc-grid[data-count="7"] > :nth-child(6) { grid-column: 1 / span 3; grid-row: 3; }
+    #soldEditModal .doc-grid[data-count="7"] > :nth-child(7),
     .doc-grid[data-count="7"] > :nth-child(7) { grid-column: 4 / span 3; grid-row: 3; }
+
+    #soldEditModal .doc-grid[data-count="8"],
+    .doc-grid[data-count="8"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(4, minmax(0, 1fr));
+    }
+    #soldEditModal .doc-grid[data-count="9"],
+    .doc-grid[data-count="9"] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: repeat(3, minmax(0, 1fr));
+    }
+    .desk-sold-doc-square:has(#deskDocGrid_packaging[style*="display: grid"]) #deskDelDoc_packaging,
+    .doc-square:has(#docGrid_packaging[style*="display: grid"]) #mobDelDoc_packaging {
+      display: none !important;
+    }
 
     .lightbox-nav {
       position: fixed;
@@ -3063,7 +3163,12 @@
               deskImgEl.onclick = () => openLightbox(singleSrc, limited, 0);
             } else {
               const html = limited.map((src, idx) =>
-                `<img src="${src}" alt="Emballage ${idx + 1}" onclick="event.stopPropagation(); openLightbox('${src}', ${galleryAttr}, ${idx})">`
+                `<div class="doc-grid-cell">` +
+                  `<img class="grid-photo" src="${src}" alt="Emballage ${idx + 1}" onclick="event.stopPropagation(); openLightbox('${src}', ${galleryAttr}, ${idx})">` +
+                  `<button type="button" class="doc-grid-cell-del" title="Fjern billede ${idx + 1}" onclick="event.stopPropagation(); removePackagingAt(${idx})">` +
+                    `<img src="${gImg(DESK_DELETE_ICON_ID)}" alt="Slet">` +
+                  `</button>` +
+                `</div>`
               ).join('');
 
               if (gridEl) {
@@ -3378,6 +3483,18 @@
       });
     }
 
+    function removePackagingAt(idx) {
+      const keepCount = editClearedDocs.packaging ? 0 : editPackagingKeepIds.length;
+      if (idx < keepCount) {
+        editPackagingKeepIds.splice(idx, 1);
+      } else {
+        editPendingPackagingList.splice(idx - keepCount, 1);
+      }
+      const remaining = (editClearedDocs.packaging ? 0 : editPackagingKeepIds.length) + editPendingPackagingList.length;
+      editClearedDocs.packaging = remaining === 0;
+      populateEditModal();
+    }
+
     function clearEditDoc(type) {
       if (type === 'packaging') {
         editPendingPackagingList = [];
@@ -3414,10 +3531,14 @@
           img.onload = () => {
             let w = img.width, h = img.height;
             const scale = Math.min(1, maxDim / Math.max(w, h));
-            w = Math.round(w * scale); h = Math.round(h * scale);
+            w = Math.max(1, Math.round(w * scale));
+            h = Math.max(1, Math.round(h * scale));
             const canvas = document.createElement('canvas');
             canvas.width = w; canvas.height = h;
-            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            const ctx = canvas.getContext('2d');
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            ctx.drawImage(img, 0, 0, w, h);
             let outType = 'image/jpeg';
             if (file.type === 'image/png' && quality >= 0.9) outType = 'image/png';
             resolve(canvas.toDataURL(outType, quality));
