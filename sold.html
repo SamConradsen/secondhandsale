@@ -733,7 +733,8 @@
         width: 163px;
         background: #ffffff;
         border: 1px solid #999999;
-        border-bottom: none;
+        padding: 0;
+        gap: 0;
         max-height: none;
         overflow-y: visible;
         z-index: 999999;
@@ -741,16 +742,27 @@
         flex-direction: column-reverse;
       }
       .desk-sold-dd-list-163.open { display: flex; }
+      #dd_desk_platform .desk-sold-dd-list-163 {
+        top: 100%;
+        bottom: auto;
+        margin-top: 2px;
+        margin-bottom: 0;
+        flex-direction: column;
+        box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+      }
       .desk-sold-dd-opt-163 {
-        width: 163px;
-        height: 37px;
-        border-top: 1px solid #eeeeee;
+        box-sizing: border-box;
+        width: 161px;
+        height: 35px;
+        flex: 0 0 35px;
+        border: none !important;
+        margin: 0;
+        padding: 0;
         background: #ffffff;
         cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 0;
         overflow: hidden;
       }
       .desk-sold-dd-opt-163:last-child { border-top: none; }
@@ -885,6 +897,28 @@
         height: 100%;
         object-fit: cover;
         display: block;
+        cursor: zoom-in;
+      }
+      .desk-sold-doc-grid {
+        width: 100%;
+        height: 100%;
+        display: grid;
+        gap: 2px;
+        background: #ffffff;
+        overflow: hidden;
+      }
+      .desk-sold-doc-grid[data-count="1"] {
+        display: block;
+        gap: 0;
+      }
+      .desk-sold-doc-grid img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+        min-width: 0;
+        min-height: 0;
         cursor: zoom-in;
       }
       .desk-sold-doc-edit-btn {
@@ -1430,6 +1464,28 @@
         display: block;
         cursor: zoom-in;
       }
+      #soldEditModal .doc-grid {
+        width: 100%;
+        height: 100%;
+        display: grid;
+        gap: 2px;
+        background: #ffffff;
+        overflow: hidden;
+      }
+      #soldEditModal .doc-grid[data-count="1"] {
+        display: block;
+        gap: 0;
+      }
+      #soldEditModal .doc-grid img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+        min-width: 0;
+        min-height: 0;
+        cursor: zoom-in;
+      }
       #soldEditModal .doc-edit-mini-btn {
         position: absolute;
         top: 0;
@@ -1581,10 +1637,79 @@
       display: flex; align-items: center; justify-content: center; border: none;
     }
 
+    .doc-grid[data-count="1"] { grid-template-columns: 1fr; grid-template-rows: 1fr; }
+    .doc-grid[data-count="2"] { grid-template-columns: repeat(2, 1fr); grid-template-rows: 1fr; }
+    .doc-grid[data-count="3"] { grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr; }
+    .doc-grid[data-count="4"] { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr); }
+    .doc-grid[data-count="6"] { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, 1fr); }
+    .doc-grid[data-count="8"] { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(4, 1fr); }
+    .doc-grid[data-count="9"] { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); }
+
+    .doc-grid[data-count="5"] {
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(6, 1fr);
+    }
+    .doc-grid[data-count="5"] > :nth-child(1) { grid-column: 1; grid-row: 1 / span 2; }
+    .doc-grid[data-count="5"] > :nth-child(2) { grid-column: 1; grid-row: 3 / span 2; }
+    .doc-grid[data-count="5"] > :nth-child(3) { grid-column: 1; grid-row: 5 / span 2; }
+    .doc-grid[data-count="5"] > :nth-child(4) { grid-column: 2; grid-row: 1 / span 3; }
+    .doc-grid[data-count="5"] > :nth-child(5) { grid-column: 2; grid-row: 4 / span 3; }
+
+    .doc-grid[data-count="7"] {
+      grid-template-columns: repeat(6, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+    }
+    .doc-grid[data-count="7"] > :nth-child(1) { grid-column: 1 / span 3; grid-row: 1; }
+    .doc-grid[data-count="7"] > :nth-child(2) { grid-column: 4 / span 3; grid-row: 1; }
+    .doc-grid[data-count="7"] > :nth-child(3) { grid-column: 1 / span 2; grid-row: 2; }
+    .doc-grid[data-count="7"] > :nth-child(4) { grid-column: 3 / span 2; grid-row: 2; }
+    .doc-grid[data-count="7"] > :nth-child(5) { grid-column: 5 / span 2; grid-row: 2; }
+    .doc-grid[data-count="7"] > :nth-child(6) { grid-column: 1 / span 3; grid-row: 3; }
+    .doc-grid[data-count="7"] > :nth-child(7) { grid-column: 4 / span 3; grid-row: 3; }
+
+    .lightbox-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      background: rgba(0,0,0,0.65);
+      color: #fff;
+      border: 1px solid #666;
+      font-size: 26px;
+      line-height: 1;
+      cursor: pointer;
+      z-index: 1000000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-nav.show { display: flex; }
+    .lightbox-nav.prev { left: 18px; }
+    .lightbox-nav.next { right: 18px; }
+    .lightbox-counter {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,0.75);
+      color: #fff;
+      font-size: 12px;
+      padding: 4px 10px;
+      border: 1px solid #555;
+      display: none;
+      z-index: 1000000;
+    }
+    .lightbox-counter.show { display: block; }
+
     /* Statusmenu: faner uden individuelle rammer/mellemrum; én samlet ydre ramme. */
     #soldEditModal .menu-dd-list {
-      box-sizing: border-box; width: 133px; border: 1px solid #888888; border-bottom: 1px solid #888888;
-      padding: 0; gap: 0;
+      box-sizing: border-box; width: 133px; border: 1px solid #888888;
+      padding: 0; gap: 0; margin-bottom: 2px;
+    }
+    #soldEditModal #dd_platform .menu-dd-list.open {
+      top: 100%; bottom: auto; margin-top: 2px; margin-bottom: 0;
+      flex-direction: column; box-shadow: 0 6px 16px rgba(0,0,0,0.28);
     }
     #soldEditModal .menu-dd.is-185 .menu-dd-list { width: 187px; }
     #soldEditModal .menu-dd-list .menu-dd-opt {
@@ -1594,7 +1719,7 @@
     #soldEditModal .menu-dd.is-185 .menu-dd-list .menu-dd-opt { width: 185px; height: 26px; flex-basis: 26px; }
     #soldEditModal .menu-dd-list .menu-dd-opt img.menu-img { width: 131px; height: 26px; }
     #soldEditModal .menu-dd.is-185 .menu-dd-list .menu-dd-opt img.menu-img { width: 185px; height: 26px; }
-    .desk-sold-dd-list-287 { box-sizing: border-box; width: 287px; border: 1px solid #888888; padding: 0; gap: 0; }
+    .desk-sold-dd-list-287 { box-sizing: border-box; width: 287px; border: 1px solid #888888; padding: 0; gap: 0; margin-bottom: 2px; }
     .desk-sold-dd-list-287 .desk-sold-dd-opt-287 { box-sizing: border-box; width: 285px; height: 37px; flex: 0 0 37px; border: none !important; margin: 0; padding: 0; }
     .desk-sold-dd-list-287 .desk-sold-dd-opt-287 img { width: 285px; height: 37px; }
   </style>
@@ -1723,7 +1848,7 @@
           <div class="desk-sold-row-mid">
             <div class="desk-sold-col-menu-163">
               <label class="desk-sold-label">Fragtfirma:</label>
-              <div class="desk-sold-dd-163" id="dd_desk_courier"></div>
+              <div class="desk-sold-dd-163" id="dd_desk_shipping"></div>
             </div>
             <div class="desk-sold-icon-slot-51">
               <img src="https://lh3.googleusercontent.com/d/10NUZqtlbVOhmIItm7ZjmkTHl-z5q4lF9" alt="">
@@ -1759,6 +1884,7 @@
                   <img src="https://lh3.googleusercontent.com/d/1FUcxHmEAKKtc2753envLW1A7ToBWVu72" alt="Slet">
                 </button>
                 <span style="font-size:10px; color:#888;" id="deskDocTxt_packaging">Intet billede</span>
+                <div class="doc-grid" id="deskDocGrid_packaging" style="display:none;"></div>
                 <img class="doc-thumb" id="deskDocImg_packaging" src="" style="display:none;" onclick="if(this.src) openLightbox(this.src)">
               </div>
             </div>
@@ -1788,7 +1914,7 @@
             </div>
           </div>
 
-          <input type="file" id="docIn_packaging" accept="image/*" style="display:none;" onchange="handleEditDoc('packaging', this)">
+          <input type="file" id="docIn_packaging" accept="image/*" multiple style="display:none;" onchange="handleEditDoc('packaging', this)">
           <input type="file" id="docIn_label" accept="image/*" style="display:none;" onchange="handleEditDoc('label', this)">
           <input type="file" id="docIn_receipt" accept="image/*" style="display:none;" onchange="handleEditDoc('receipt', this)">
 
@@ -1882,7 +2008,7 @@
             <div class="row-menu-icon-input">
               <div class="col-left-menu">
                 <label class="mob-label">Fragtfirma:</label>
-                <div class="menu-dd" id="dd_courier"></div>
+                <div class="menu-dd" id="dd_shipping"></div>
               </div>
               <div class="col-mid-icon">
                 <img src="https://lh3.googleusercontent.com/d/10NUZqtlbVOhmIItm7ZjmkTHl-z5q4lF9" alt="">
@@ -1920,6 +2046,7 @@
                   <img src="https://lh3.googleusercontent.com/d/1FUcxHmEAKKtc2753envLW1A7ToBWVu72" alt="Slet">
                 </button>
                 <span style="font-size:9px; color:#888;" id="docTxt_packaging">Intet billede</span>
+                <div class="doc-grid" id="docGrid_packaging" style="display:none;"></div>
                 <img class="doc-thumb" id="docImg_packaging" src="" style="display:none;" onclick="if(this.src) openLightbox(this.src)">
               </div>
             </div>
@@ -1964,7 +2091,10 @@
   <!-- LIGHTBOX -->
   <div class="lightbox-overlay" id="imageLightbox" onclick="closeLightbox()">
     <button type="button" class="lightbox-close" onclick="closeLightbox()">&times;</button>
+    <button type="button" class="lightbox-nav prev" id="lightboxPrevBtn" onclick="event.stopPropagation(); stepLightbox(-1)">&#8249;</button>
     <img id="lightboxImg" src="" alt="Forstørret billede" onclick="event.stopPropagation()">
+    <button type="button" class="lightbox-nav next" id="lightboxNextBtn" onclick="event.stopPropagation(); stepLightbox(1)">&#8250;</button>
+    <div class="lightbox-counter" id="lightboxCounter"></div>
   </div>
 
   <div id="statsDropdown" role="dialog" aria-label="Sales statistics">
@@ -2285,6 +2415,10 @@
     let editModalState = { platform: "", destination: "", shipping: "", payment: "", status: "" };
     let editPendingDocs = { packaging: "", label: "", receipt: "" };
     let editClearedDocs = { packaging: false, label: false, receipt: false };
+    let editPackagingKeepIds = [];
+    let editPendingPackagingList = [];
+    let lightboxImages = [];
+    let lightboxIndex = 0;
     let showExtraSoldStatuses = false;
 
     function getRawPayment(item) {
@@ -2299,19 +2433,66 @@
       return window.innerWidth <= 768;
     }
 
-    function openLightbox(src) {
-      if (!src) return;
-      document.getElementById('lightboxImg').src = src;
+    function parsePackagingIds(raw) {
+      if (!raw) return [];
+      return String(raw)
+        .split(/\r?\n/)
+        .map(s => s.trim())
+        .filter(Boolean)
+        .slice(0, 9);
+    }
+
+    function renderLightboxView() {
+      const imgEl = document.getElementById('lightboxImg');
+      const prevBtn = document.getElementById('lightboxPrevBtn');
+      const nextBtn = document.getElementById('lightboxNextBtn');
+      const counter = document.getElementById('lightboxCounter');
+      if (!lightboxImages.length) return;
+      lightboxIndex = (lightboxIndex + lightboxImages.length) % lightboxImages.length;
+      imgEl.src = lightboxImages[lightboxIndex];
+
+      const multi = lightboxImages.length > 1;
+      prevBtn.classList.toggle('show', multi);
+      nextBtn.classList.toggle('show', multi);
+      counter.classList.toggle('show', multi);
+      if (multi) counter.textContent = `${lightboxIndex + 1} / ${lightboxImages.length}`;
+    }
+
+    function stepLightbox(step) {
+      if (lightboxImages.length <= 1) return;
+      lightboxIndex += step;
+      renderLightboxView();
+    }
+
+    function openLightbox(src, galleryList = null, startIdx = 0) {
+      if (Array.isArray(galleryList) && galleryList.length > 0) {
+        lightboxImages = galleryList.slice();
+        lightboxIndex = Math.max(0, Math.min(startIdx, galleryList.length - 1));
+      } else {
+        if (!src) return;
+        lightboxImages = [src];
+        lightboxIndex = 0;
+      }
+      renderLightboxView();
       document.getElementById('imageLightbox').classList.add('show');
     }
 
     function closeLightbox() {
       document.getElementById('imageLightbox').classList.remove('show');
       document.getElementById('lightboxImg').src = '';
+      lightboxImages = [];
+      lightboxIndex = 0;
+      document.getElementById('lightboxPrevBtn').classList.remove('show');
+      document.getElementById('lightboxNextBtn').classList.remove('show');
+      document.getElementById('lightboxCounter').classList.remove('show');
     }
 
     document.addEventListener('keydown', (e) => {
+      const lb = document.getElementById('imageLightbox');
+      if (!lb || !lb.classList.contains('show')) return;
       if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); stepLightbox(-1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); stepLightbox(1); }
     });
 
     function toggleMobileSearch(e) {
@@ -2368,7 +2549,7 @@
       container.innerHTML = PLATFORM_OPTIONS.map(p => {
         const isOn = activePlatformFilters.has(p.value.toLowerCase());
         return `
-          <button type="button" class="filter-plat-btn ${isOn ? '' : 'off'}" title="${p.value}" onclick="togglePlatformFilter('${p.value}')">
+          <button type="button" class="filter-plat-btn ${isOn ? '' : 'off'}" title="${p.value}" onclick="event.stopPropagation(); togglePlatformFilter('${p.value}')">
             <img src="${gImg(p.showFilterId)}" alt="${p.value}">
           </button>
         `;
@@ -2521,7 +2702,8 @@
         const matchesPlat = !plat || activePlatformFilters.has(plat);
         let matchesQuery = true;
         if (q) {
-          const searchable = `${item.title} ${item.username} ${item.name} ${item.tracking} ${item.courier} ${item.destination} ${item.platform} ${item.date} #${item.order_id}`.toLowerCase();
+          const shippingVal = item.shipping || item.courier || '';
+          const searchable = `${item.title} ${item.username} ${item.name} ${item.tracking} ${shippingVal} ${item.destination} ${item.platform} ${item.date} #${item.order_id}`.toLowerCase();
           matchesQuery = searchable.includes(q);
         }
         return matchesPlat && matchesQuery;
@@ -2636,6 +2818,9 @@
 
       editPendingDocs = { packaging: "", label: "", receipt: "" };
       editClearedDocs = { packaging: false, label: false, receipt: false };
+      const initialIds = parsePackagingIds(clicked.packaging_id);
+      editPackagingKeepIds = initialIds.slice();
+      editPendingPackagingList = [];
       const currentStatusVal = String(normalizeStatusValue(getRawStatus(clicked)) || "").trim().toLowerCase();
       showExtraSoldStatuses = Boolean(currentStatusVal) && !SOLD_PRIMARY_STATUSES.has(currentStatusVal);
       populateEditModal();
@@ -2753,11 +2938,71 @@
       docs.forEach(type => {
         const key = type + '_id';
         const imgEl = document.getElementById('docImg_' + type);
+        const gridEl = document.getElementById('docGrid_' + type);
         const txtEl = document.getElementById('docTxt_' + type);
         const mobDelBtn = document.getElementById('mobDelDoc_' + type);
         const deskImgEl = document.getElementById('deskDocImg_' + type);
+        const deskGridEl = document.getElementById('deskDocGrid_' + type);
         const deskTxtEl = document.getElementById('deskDocTxt_' + type);
         const deskDelBtn = document.getElementById('deskDelDoc_' + type);
+
+        if (type === 'packaging') {
+          const srcs = [];
+          if (!editClearedDocs.packaging) {
+            editPackagingKeepIds.forEach(id => srcs.push(gImg(id)));
+          }
+          editPendingPackagingList.forEach(dataUrl => srcs.push(dataUrl));
+          const limited = srcs.slice(0, 9);
+
+          if (limited.length > 0) {
+            txtEl.style.display = 'none';
+            deskTxtEl.style.display = 'none';
+            imgEl.style.display = 'none';
+            deskImgEl.style.display = 'none';
+            if (mobDelBtn) mobDelBtn.style.display = 'flex';
+            if (deskDelBtn) deskDelBtn.style.display = 'flex';
+
+            const galleryAttr = JSON.stringify(limited).replace(/"/g, '&quot;');
+            if (limited.length === 1) {
+              const singleSrc = limited[0];
+              if (gridEl) { gridEl.innerHTML = ''; gridEl.style.display = 'none'; }
+              if (deskGridEl) { deskGridEl.innerHTML = ''; deskGridEl.style.display = 'none'; }
+              imgEl.src = singleSrc;
+              imgEl.style.display = 'block';
+              imgEl.onclick = () => openLightbox(singleSrc, limited, 0);
+              deskImgEl.src = singleSrc;
+              deskImgEl.style.display = 'block';
+              deskImgEl.onclick = () => openLightbox(singleSrc, limited, 0);
+            } else {
+              const html = limited.map((src, idx) =>
+                `<img src="${src}" alt="Emballage ${idx + 1}" onclick="event.stopPropagation(); openLightbox('${src}', ${galleryAttr}, ${idx})">`
+              ).join('');
+
+              if (gridEl) {
+                gridEl.dataset.count = String(limited.length);
+                gridEl.innerHTML = html;
+                gridEl.style.display = 'grid';
+              }
+              if (deskGridEl) {
+                deskGridEl.dataset.count = String(limited.length);
+                deskGridEl.innerHTML = html;
+                deskGridEl.style.display = 'grid';
+              }
+            }
+
+          } else {
+            if (gridEl) { gridEl.innerHTML = ''; gridEl.style.display = 'none'; }
+            if (deskGridEl) { deskGridEl.innerHTML = ''; deskGridEl.style.display = 'none'; }
+            imgEl.src = ''; imgEl.style.display = 'none';
+            deskImgEl.src = ''; deskImgEl.style.display = 'none';
+            txtEl.style.display = 'block';
+            deskTxtEl.style.display = 'block';
+            if (mobDelBtn) mobDelBtn.style.display = 'none';
+            if (deskDelBtn) deskDelBtn.style.display = 'none';
+          }
+          document.getElementById('docIn_packaging').value = '';
+          return;
+        }
 
         let src = "";
         if (editPendingDocs[type]) src = editPendingDocs[type];
@@ -2993,9 +3238,42 @@
       renderMenuDropdown(mobMap[key], key, map[key], val);
     }
 
-    function handleEditDoc(type, input) {
-      if (!input.files || !input.files[0]) return;
-      const file = input.files[0];
+    async function handleEditDoc(type, input) {
+      if (!input.files || !input.files.length) return;
+      const files = Array.from(input.files);
+
+      if (type === 'packaging') {
+        const currentCount = (editClearedDocs.packaging ? 0 : editPackagingKeepIds.length) + editPendingPackagingList.length;
+        const availableSlots = Math.max(0, 9 - currentCount);
+        if (availableSlots === 0) {
+          alert('Der kan højst være 9 emballagebilleder pr. ordre.');
+          input.value = '';
+          return;
+        }
+        const chosen = files.slice(0, availableSlots);
+        if (files.length > availableSlots) {
+          alert(`Kun de første ${availableSlots} billeder blev tilføjet (maks. 9 i alt).`);
+        }
+        for (const file of chosen) {
+          try {
+            const dataUrl = await compressImageFile(file, 1200, 0.82);
+            editPendingPackagingList.push(dataUrl);
+          } catch (_) {
+            const dataUrl = await new Promise((res, rej) => {
+              const r = new FileReader();
+              r.onload = () => res(r.result);
+              r.onerror = rej;
+              r.readAsDataURL(file);
+            });
+            editPendingPackagingList.push(dataUrl);
+          }
+        }
+        editClearedDocs.packaging = false;
+        populateEditModal();
+        return;
+      }
+
+      const file = files[0];
       compressImageFile(file, 1200, 0.82).then((dataUrl) => {
         editPendingDocs[type] = dataUrl;
         editClearedDocs[type] = false;
@@ -3009,27 +3287,18 @@
         document.getElementById('deskDocTxt_' + type).style.display = 'none';
         const delBtn = document.getElementById('deskDelDoc_' + type);
         if (delBtn) delBtn.style.display = 'flex';
-      }).catch(() => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          editPendingDocs[type] = reader.result;
-          editClearedDocs[type] = false;
-          document.getElementById('docImg_' + type).src = reader.result;
-          document.getElementById('docImg_' + type).style.display = 'block';
-          document.getElementById('docTxt_' + type).style.display = 'none';
-          const mobDelBtn = document.getElementById('mobDelDoc_' + type);
-          if (mobDelBtn) mobDelBtn.style.display = 'flex';
-          document.getElementById('deskDocImg_' + type).src = reader.result;
-          document.getElementById('deskDocImg_' + type).style.display = 'block';
-          document.getElementById('deskDocTxt_' + type).style.display = 'none';
-          const delBtn = document.getElementById('deskDelDoc_' + type);
-          if (delBtn) delBtn.style.display = 'flex';
-        };
-        reader.readAsDataURL(file);
       });
     }
 
     function clearEditDoc(type) {
+      if (type === 'packaging') {
+        editPendingPackagingList = [];
+        editPackagingKeepIds = [];
+        editClearedDocs.packaging = true;
+        document.getElementById('docIn_packaging').value = '';
+        populateEditModal();
+        return;
+      }
       editPendingDocs[type] = "";
       editClearedDocs[type] = true;
       document.getElementById('docIn_' + type).value = "";
@@ -3105,7 +3374,14 @@
       };
 
       const docUploads = {};
-      ['packaging', 'label', 'receipt'].forEach(type => {
+      if (editPendingPackagingList.length > 0) {
+        docUploads.packagingList = editPendingPackagingList.slice(0, 9);
+      } else if (editClearedDocs.packaging) {
+        docUploads.packaging = "CLEAR";
+      }
+      const packagingKeepIds = editClearedDocs.packaging ? [] : editPackagingKeepIds.slice(0, 9);
+
+      ['label', 'receipt'].forEach(type => {
         if (editPendingDocs[type]) docUploads[type] = editPendingDocs[type];
         else if (editClearedDocs[type]) docUploads[type] = "CLEAR";
       });
@@ -3125,7 +3401,8 @@
             order_id: currentBundleItems[0].order_id,
             shared: sharedData,
             items: itemsUpdates,
-            docUploads: docUploads
+            docUploads: docUploads,
+            packagingKeepIds: packagingKeepIds
           })
         });
         const txt = await res.text();
