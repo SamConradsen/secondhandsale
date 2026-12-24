@@ -479,6 +479,8 @@
     .tracking-btn { background: transparent; border: none; padding: 0; cursor: pointer; display: flex; align-items: center; }
     .tracking-btn img { width: 15px; height: 15px; object-fit: contain; display: block; }
     .tracking-text { font-family: monospace; font-size: 9.5px; color: #444; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tracking-text.clickable-tracking { cursor: pointer; text-decoration: none; }
+.tracking-text.clickable-tracking:hover { color: #111; }
 
     /* ============================================================
        MODAL OVERLAY & SHARED BASE
@@ -2985,8 +2987,8 @@
                   </div>
                 </div>
                 <div class="tracking-row">
-                  <button class="tracking-btn"><img src="${gImg(TRACKING_ICON_ID)}" alt=""></button>
-                  <span class="tracking-text">${item.tracking || '-'}</span>
+                  <button type="button" class="tracking-btn" title="Sporingsopdateringer"><img src="${gImg(TRACKING_ICON_ID)}" alt=""></button>
+                  <span class="tracking-text ${item.tracking ? 'clickable-tracking' : ''}"${item.tracking ? ` onclick="handleTrackingClick(event, '${encodeURIComponent(rawShipping)}', '${encodeURIComponent(item.tracking)}')"` : ''}>${item.tracking || '-'}</span>
                 </div>
               </div>
             </div>
@@ -3629,7 +3631,41 @@
         if (deskSaveBtn) { deskSaveBtn.disabled = false; deskSaveBtn.innerText = 'Gem ordre'; }
       }
     }
+    const TRACKING_PHONE = "20855914";
+    const TRACKING_POSTAL_CODE = "2630";
 
+    function buildTrackingUrl(shipping, trackingNo) {
+      const s = String(shipping || "").trim().toLowerCase();
+      const code = encodeURIComponent(String(trackingNo || "").trim());
+      if (!code) return "";
+      if (s === "postnord") return `https://www.postnord.dk/varktojer/track-trace/?shipmentId=${code}`;
+      if (s === "dao") return `https://dao.as/find-din-pakke/#q=${code}`;
+      if (s === "gls") return `https://gls-group.eu/DK/da/find-pakke/?match=${code}`;
+      if (s === "instabox") return `https://track.instabox.com/da/${code}/verify`;
+      if (s === "bring") return `https://tracking.bring.com/tracking/${code}`;
+      return "";
+    }
+
+    async function handleTrackingClick(e, encodedShipping, encodedTracking) {
+      e.stopPropagation();
+      const shipping = decodeURIComponent(encodedShipping || "").trim();
+      const trackingNo = decodeURIComponent(encodedTracking || "").trim();
+      if (!trackingNo) return;
+
+      const s = shipping.toLowerCase();
+      let valueToCopy = "";
+      if (s === "instabox") valueToCopy = TRACKING_PHONE;
+      else if (s === "gls") valueToCopy = TRACKING_POSTAL_CODE;
+
+      if (valueToCopy && navigator.clipboard && navigator.clipboard.writeText) {
+        try { await navigator.clipboard.writeText(valueToCopy); } catch (_) {}
+      }
+
+      const url = buildTrackingUrl(shipping, trackingNo);
+      if (url) {
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+    }
     window.onload = loadSoldItems;
   </script>
 </body>
