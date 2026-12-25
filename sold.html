@@ -481,6 +481,57 @@
     .tracking-text { font-family: monospace; font-size: 9.5px; color: #444; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tracking-text.clickable-tracking { cursor: pointer; text-decoration: none; }
 .tracking-text.clickable-tracking:hover { color: #111; }
+.tracking-popover {
+  display: none;
+  position: fixed;
+  z-index: 999995;
+  width: 310px;
+  max-width: calc(100vw - 20px);
+  max-height: 320px;
+  overflow-y: auto;
+  background: #ffffff;
+  color: #111111;
+  border: 1px solid #222222;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  padding: 10px 12px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 11px;
+  line-height: 1.35;
+}
+.tracking-popover.show { display: block; }
+.tracking-popover-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e5e5e5;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+  gap: 8px;
+}
+.tracking-popover-title {
+  font-weight: 700;
+  font-size: 11.5px;
+  color: #111111;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tracking-popover-badge {
+  font-size: 9.5px;
+  color: #555555;
+  white-space: nowrap;
+}
+.tracking-event {
+  position: relative;
+  padding-left: 12px;
+  border-left: 2px solid #d0d7de;
+  margin-bottom: 8px;
+}
+.tracking-event:last-child { margin-bottom: 0; }
+.tracking-event-msg { font-weight: 700; color: #111111; font-size: 11px; line-height: 1.3; }
+.tracking-event-loc { font-weight: 400; color: #666666; font-size: 9.5px; line-height: 1.25; margin-top: 1px; }
+.tracking-event-time { color: #777777; font-size: 9.5px; line-height: 1.25; margin-top: 1px; }
+.tracking-popover-empty { color: #666666; font-size: 10.5px; }
 
     /* ============================================================
        MODAL OVERLAY & SHARED BASE
@@ -1903,6 +1954,94 @@
     .desk-sold-dd-list-287 { box-sizing: border-box; width: 287px; border: 1px solid #888888; padding: 0; gap: 0; margin-bottom: 2px; }
     .desk-sold-dd-list-287 .desk-sold-dd-opt-287 { box-sizing: border-box; width: 285px; height: 37px; flex: 0 0 37px; border: none !important; margin: 0; padding: 0; }
     .desk-sold-dd-list-287 .desk-sold-dd-opt-287 img { width: 285px; height: 37px; }
+
+    .desk-tracking-input-wrap { position: relative; width: 287px; height: 37px; }
+    .desk-tracking-input-wrap input { width: 287px; height: 37px; padding: 0 42px 0 8px !important; }
+    .desk-events-icon-btn {
+      position: absolute;
+      right: 3px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      margin: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 6;
+    }
+    .desk-events-icon-btn img { width: 32px; height: 32px; object-fit: contain; display: block; }
+
+    .mob-tracking-input-wrap { position: relative; width: 187px; height: 28px; }
+    .mob-tracking-input-wrap input { width: 187px; height: 28px; padding: 0 32px 0 6px !important; }
+    .mob-events-icon-btn {
+      position: absolute;
+      right: 2px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 25px;
+      height: 25px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      margin: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 6;
+    }
+    .mob-events-icon-btn img { width: 25px; height: 25px; object-fit: contain; display: block; }
+
+    .tracking-editor-popover {
+      display: none;
+      position: fixed;
+      z-index: 1000005;
+      background: #ffffff;
+      color: #111111;
+      border: 1px solid #222222;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      padding: 8px;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .tracking-editor-popover.show { display: flex; }
+    .tracking-editor-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: #222222;
+      line-height: 1.25;
+    }
+    .tracking-editor-textarea {
+      width: 100%;
+      height: 132px;
+      padding: 6px 8px;
+      border: 1px solid #999999;
+      background: #ffffff;
+      color: #111111;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10px;
+      line-height: 1.35;
+      resize: none;
+      outline: none;
+    }
+    .tracking-editor-textarea:focus { border-color: #146ef5; }
+    .tracking-editor-error { font-size: 10px; color: #b91c1c; min-height: 13px; }
+    .tracking-editor-actions { display: flex; justify-content: flex-end; gap: 6px; }
+    .tracking-editor-btn {
+      height: 22px;
+      padding: 0 10px;
+      border: none;
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tracking-editor-btn.secondary { background: #e5e7eb; color: #111111; }
+    .tracking-editor-btn.primary { background: #146ef5; color: #ffffff; }
   </style>
 </head>
 <body>
@@ -2036,7 +2175,12 @@
             </div>
             <div class="desk-sold-col-input-287">
               <label class="desk-sold-label">Pakkenummer:</label>
-              <input type="text" id="deskSoldEditTracking" oninput="syncSoldTrackingFromDesktop(this.value)">
+              <div class="desk-tracking-input-wrap">
+                <input type="text" id="deskSoldEditTracking" oninput="syncSoldTrackingFromDesktop(this.value)">
+                <button type="button" class="desk-events-icon-btn" id="deskEventsBtn" title="Sporingshistorik / JSON" onclick="toggleTrackingEditorPopover(event, 'desktop')">
+                  <img src="https://lh3.googleusercontent.com/d/15TNYd9QDJ-dBdlC3VgM_e4O3CrG_-zBK" alt="Events">
+                </button>
+              </div>
             </div>
           </div>
 
@@ -2196,7 +2340,12 @@
               </div>
               <div class="col-right-input">
                 <label class="mob-label">Pakkenummer:</label>
-                <input type="text" id="soldEditTracking" oninput="syncSoldTrackingFromMobile(this.value)">
+                <div class="mob-tracking-input-wrap">
+                  <input type="text" id="soldEditTracking" oninput="syncSoldTrackingFromMobile(this.value)">
+                  <button type="button" class="mob-events-icon-btn" id="mobEventsBtn" title="Sporingshistorik / JSON" onclick="toggleTrackingEditorPopover(event, 'mobile')">
+                    <img src="https://lh3.googleusercontent.com/d/15TNYd9QDJ-dBdlC3VgM_e4O3CrG_-zBK" alt="Events">
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -2281,6 +2430,23 @@
   <div id="statsDropdown" role="dialog" aria-label="Sales statistics">
     <div class="stats-top"><div class="stats-tabs" id="statsTabs"></div></div>
     <div id="statsBody"></div>
+  </div>
+  <div class="tracking-editor-popover" id="trackingEditorPopover" role="dialog" aria-label="Rediger sporingshistorik" onclick="event.stopPropagation()">
+    <div class="tracking-editor-label">Sporingshistorik (JSON-array, "lokation | tid | status" eller 3-linjers blok):</div>
+    <textarea id="trackingEditorTextarea" class="tracking-editor-textarea" placeholder='[{"location":"Taastrup, DK","time":"13. dec., 15:26","status":"Din pakke er klar i pakkeboksen"}]'></textarea>
+    <div id="trackingEditorError" class="tracking-editor-error"></div>
+    <div class="tracking-editor-actions">
+      <button type="button" class="tracking-editor-btn secondary" onclick="closeTrackingEditorPopover()">Luk</button>
+      <button type="button" class="tracking-editor-btn primary" onclick="applyTrackingEditorPopover()">Brug</button>
+    </div>
+  </div>
+
+  <div class="tracking-popover" id="trackingPopover" role="dialog" aria-label="Sporingsopdateringer">
+    <div class="tracking-popover-header">
+      <div class="tracking-popover-title" id="trackingPopoverTitle">Sporing</div>
+      <div class="tracking-popover-badge" id="trackingPopoverBadge"></div>
+    </div>
+    <div id="trackingPopoverBody"></div>
   </div>
 
   <script>
@@ -2610,6 +2776,8 @@
     let lightboxImages = [];
     let lightboxIndex = 0;
     let showExtraSoldStatuses = false;
+    let editTrackingHistoryDraft = "";
+    let activeTrackingEditorMode = null;
 
     function getRawPayment(item) {
       return item && (item.payment !== undefined && item.payment !== "" ? item.payment : item.payment_status);
@@ -2987,7 +3155,7 @@
                   </div>
                 </div>
                 <div class="tracking-row">
-                  <button type="button" class="tracking-btn" title="Sporingsopdateringer"><img src="${gImg(TRACKING_ICON_ID)}" alt=""></button>
+                  <button type="button" class="tracking-btn" title="Sporingsopdateringer" onmouseenter="scheduleTrackingPopover(event, ${origRevIdx})" onmouseleave="scheduleCloseTrackingPopover()" onclick="toggleTrackingPopover(event, ${origRevIdx})"><img src="${gImg(TRACKING_ICON_ID)}" alt=""></button>
                   <span class="tracking-text ${item.tracking ? 'clickable-tracking' : ''}"${item.tracking ? ` onclick="handleTrackingClick(event, '${encodeURIComponent(rawShipping)}', '${encodeURIComponent(item.tracking)}')"` : ''}>${item.tracking || '-'}</span>
                 </div>
               </div>
@@ -3018,6 +3186,7 @@
     }
 
     function closeSoldEditModal() {
+      closeTrackingEditorPopover();
       document.getElementById('soldEditModal').classList.remove('show');
     }
 
@@ -3106,6 +3275,7 @@
 
       document.getElementById('soldEditTracking').value = trackVal;
       document.getElementById('deskSoldEditTracking').value = trackVal;
+      editTrackingHistoryDraft = formatTrackingHistoryForEditor(item.tracking_history);
 
       updateModalOrderTotal();
 
@@ -3572,6 +3742,17 @@
 
       currentBundleItems[currentBundleIndex].price = formatDanishPrice(document.getElementById('soldEditPrice').value);
 
+      let serializedTrackingHistory = "";
+      try {
+        const parsedEvents = parseManualTrackingInput(editTrackingHistoryDraft, editModalState.shipping || editModalState.courier || '');
+        serializedTrackingHistory = parsedEvents.length ? JSON.stringify(parsedEvents) : "";
+      } catch (parseErr) {
+        openTrackingEditorPopover(isMobileView() ? 'mobile' : 'desktop', parseErr.message);
+        if (saveBtn) { saveBtn.disabled = false; saveBtn.innerText = 'Gem ordre'; }
+        if (deskSaveBtn) { deskSaveBtn.disabled = false; deskSaveBtn.innerText = 'Gem ordre'; }
+        return;
+      }
+
       const sharedData = {
         date: formatDanishDate(document.getElementById('soldEditDate').value),
         platform: editModalState.platform || "",
@@ -3580,6 +3761,8 @@
         destination: editModalState.destination || "",
         shipping: editModalState.shipping || editModalState.courier || "",
         tracking: document.getElementById('soldEditTracking').value,
+        tracking_history: serializedTrackingHistory,
+        tracking_updated_at: new Date().toISOString(),
         payment: editModalState.payment || "",
         status: editModalState.status || ""
       };
@@ -3666,6 +3849,457 @@
         window.open(url, "_blank", "noopener,noreferrer");
       }
     }
+let trackingHoverTimer = null;
+    let trackingCloseTimer = null;
+    let activeTrackingIdx = null;
+    let trackingPinnedByClick = false;
+
+    function formatTrackingHistoryForEditor(rawHistory) {
+      if (!rawHistory) return '';
+      if (Array.isArray(rawHistory)) return JSON.stringify(rawHistory, null, 2);
+      const str = String(rawHistory).trim();
+      if (!str) return '';
+      try {
+        const normalized = str.replace(/[\u201C\u201D\u201E\u201F]/g, '"');
+        const parsed = JSON.parse(normalized);
+        if (Array.isArray(parsed)) return JSON.stringify(parsed, null, 2);
+      } catch (_) {}
+      return str;
+    }
+
+    function formatLocationCasing(loc) {
+      const s = String(loc || '').trim();
+      if (!s) return '';
+      const countryCodes = new Set(['DK', 'SE', 'NO', 'FI', 'DE', 'PL']);
+      const minorWords = new Set(['&', 'og', 'och', 'i', 'på', 'af', 'av', 'ved', 'til', 'lb']);
+      return s.split(',').map((part, partIdx) => {
+        const tokens = part.trim().split(/\s+/).filter(Boolean);
+        return tokens.map((tok, tokIdx) => {
+          const upper = tok.toLocaleUpperCase('da-DK');
+          if (countryCodes.has(upper) && (partIdx > 0 || tokens.length === 1)) return upper;
+          if (/^\d+$/.test(tok)) return tok;
+          if (tok === '&') return '&';
+          const lower = tok.toLocaleLowerCase('da-DK');
+          if (tokIdx > 0 && minorWords.has(lower)) {
+            return lower === 'lb' ? 'LB' : lower;
+          }
+          return lower.charAt(0).toLocaleUpperCase('da-DK') + lower.slice(1);
+        }).join(' ');
+      }).join(', ');
+    }
+
+    function parseManualTrackingInput(rawText, shippingHint = '') {
+      const raw = String(rawText || '').trim();
+      if (!raw) return [];
+
+      const normalizedJson = raw.replace(/[\u201C\u201D\u201E\u201F]/g, '"');
+      if (normalizedJson.startsWith('[')) {
+        const parsed = JSON.parse(normalizedJson);
+        if (!Array.isArray(parsed)) throw new Error('JSON skal være et array.');
+        return parsed.map(ev => ({
+          location: formatLocationCasing((ev && ev.location) || ''),
+          time: String((ev && ev.time) || '').trim(),
+          status: String((ev && ev.status) || '').trim()
+        }));
+      }
+
+      const nonEmpty = raw
+        .split(/\r?\n/)
+        .map(l => l.trim())
+        .filter(l => l && !/^(vis mindre|vis mere)$/i.test(l));
+      if (!nonEmpty.length) return [];
+
+      if (nonEmpty.every(l => l.includes('|'))) {
+        return nonEmpty.map(l => {
+          const parts = l.split('|').map(p => p.trim());
+          return { location: formatLocationCasing(parts[0] || ''), time: parts[1] || '', status: parts.slice(2).join(' | ') || '' };
+        });
+      }
+
+      const carrier = String(shippingHint || editModalState.shipping || editModalState.courier || '').trim().toLowerCase();
+
+      const isDaoDate = (s) => /^\d{1,2}\.\s*[a-zæøå]{3,}\.?$/i.test(s);
+      const isYear = (s) => /^(19|20)\d{2}$/.test(s);
+      const isTimeOnly = (s) => /^\d{1,2}:\d{2}(:\d{2})?$/.test(s);
+      const isBringTime = (s) => /^\d{1,2}\s+[A-Za-z]+\s+\d{4}\s+at\s+\d{1,2}:\d{2}$/i.test(s);
+      const isPostNordTime = (s) => /^\d{1,2}\.\s*[a-zæøå]{3,}\.,?\s*\d{1,2}[:.]\d{2}$/i.test(s);
+      const isGlsTime = (s) => /^\d{2}\.\d{2}\.\d{4}\s+\d{1,2}:\d{2}$/.test(s);
+      const isInstaboxTime = (s) => /^([a-zæøå]+\s+\d{1,2}|(mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag)),\s*\d{1,2}:\d{2}$/i.test(s);
+      const isCountryCode = (s) => /^[A-Z]{2}$/.test(s);
+      const isLocCountry = (s) => /^.+,\s*[A-Z]{2}$/i.test(s);
+
+      // 1) DAO
+      if (carrier === 'dao' || (nonEmpty.length >= 4 && isDaoDate(nonEmpty[0]) && isYear(nonEmpty[1]) && isTimeOnly(nonEmpty[2]))) {
+        const events = [];
+        let i = 0;
+        while (i + 3 < nonEmpty.length && isDaoDate(nonEmpty[i]) && isYear(nonEmpty[i + 1]) && isTimeOnly(nonEmpty[i + 2])) {
+          const time = `${nonEmpty[i]} ${nonEmpty[i + 1]} ${nonEmpty[i + 2]}`;
+          i += 3;
+          const statusLines = [];
+          while (i < nonEmpty.length && !(i + 2 < nonEmpty.length && isDaoDate(nonEmpty[i]) && isYear(nonEmpty[i + 1]) && isTimeOnly(nonEmpty[i + 2]))) {
+            statusLines.push(nonEmpty[i]);
+            i++;
+          }
+          const statusText = statusLines.join(' ').trim();
+          const termMatch = statusText.match(/terminal\s+(.+)$/i);
+          events.push({
+            location: termMatch ? formatLocationCasing(termMatch[1]) : '',
+            time,
+            status: statusText
+          });
+        }
+        if (events.length) return events;
+      }
+
+      // 2) Bring
+      if (carrier === 'bring' || nonEmpty.some(l => isBringTime(l))) {
+        const events = [];
+        let i = 0;
+        while (i + 1 < nonEmpty.length) {
+          if (!isBringTime(nonEmpty[i + 1])) { i++; continue; }
+          const status = nonEmpty[i];
+          const time = nonEmpty[i + 1];
+          let location = '';
+          if (i + 2 < nonEmpty.length && !(i + 3 < nonEmpty.length && isBringTime(nonEmpty[i + 3]))) {
+            location = formatLocationCasing(nonEmpty[i + 2]);
+            i += 3;
+          } else {
+            i += 2;
+          }
+          events.push({ location, time, status });
+        }
+        if (events.length) return events;
+      }
+
+      // 3) PostNord: [Lokation/PostNord] -> [Tid] -> [Evt. Landekode] -> [Status]
+      if (carrier === 'postnord' || nonEmpty.some(l => isPostNordTime(l))) {
+        const events = [];
+        let i = 0;
+        while (i < nonEmpty.length) {
+          if (/\/\/\s*$/.test(nonEmpty[i])) { i++; continue; }
+
+          let location = '';
+          if (i + 1 < nonEmpty.length && isPostNordTime(nonEmpty[i + 1])) {
+            location = nonEmpty[i];
+            if (/^postnord$/i.test(location)) location = '';
+            i += 1;
+          }
+          if (i >= nonEmpty.length || !isPostNordTime(nonEmpty[i])) { i++; continue; }
+          const time = nonEmpty[i];
+          i += 1;
+
+          let country = '';
+          if (i < nonEmpty.length && isCountryCode(nonEmpty[i])) {
+            country = nonEmpty[i];
+            i += 1;
+          }
+
+          const statusLines = [];
+          while (i < nonEmpty.length) {
+            const line = nonEmpty[i];
+            if (/\/\/\s*$/.test(line)) break;
+            if (isPostNordTime(line)) break;
+            const nextIsTime = (i + 1 < nonEmpty.length && isPostNordTime(nonEmpty[i + 1]));
+            if (statusLines.length > 0 && nextIsTime) break;
+            statusLines.push(line);
+            i++;
+          }
+
+          const locFormatted = location ? formatLocationCasing(location) : '';
+          const locOut = locFormatted
+            ? (country ? `${locFormatted}, ${country}` : locFormatted)
+            : (country || '');
+
+          events.push({
+            location: locOut,
+            time,
+            status: statusLines.join(' ').trim()
+          });
+        }
+        if (events.length) return events;
+      }
+
+      // 4) GLS
+      if (carrier === 'gls' || nonEmpty.some(l => isGlsTime(l)) || nonEmpty.some(l => /^gls lokation$/i.test(l))) {
+        const events = [];
+        let i = 0;
+        while (i < nonEmpty.length) {
+          if (!isGlsTime(nonEmpty[i])) { i++; continue; }
+          const time = nonEmpty[i];
+          i += 1;
+          const statusLines = [];
+          while (i < nonEmpty.length && !isGlsTime(nonEmpty[i]) && !/^gls lokation$/i.test(nonEmpty[i])) {
+            statusLines.push(nonEmpty[i]);
+            i++;
+          }
+          let location = '';
+          if (i < nonEmpty.length && /^gls lokation$/i.test(nonEmpty[i])) {
+            i += 1;
+            const locLines = [];
+            while (i < nonEmpty.length && !isGlsTime(nonEmpty[i]) && !/^gls lokation$/i.test(nonEmpty[i])) {
+              locLines.push(nonEmpty[i]);
+              i++;
+            }
+            location = formatLocationCasing(locLines.join(', '));
+          }
+          events.push({ location, time, status: statusLines.join(' ').trim() });
+        }
+        if (events.length) return events;
+      }
+
+      // 5) Instabox
+      if (carrier === 'instabox' || nonEmpty.some(l => isInstaboxTime(l))) {
+        const events = [];
+        let i = 0;
+        while (i < nonEmpty.length) {
+          let location = '';
+          if (i + 1 < nonEmpty.length && isInstaboxTime(nonEmpty[i + 1]) && isLocCountry(nonEmpty[i])) {
+            location = formatLocationCasing(nonEmpty[i]);
+            i += 1;
+          }
+          if (i >= nonEmpty.length || !isInstaboxTime(nonEmpty[i])) { i++; continue; }
+          const time = nonEmpty[i];
+          i += 1;
+          const statusLines = [];
+          while (i < nonEmpty.length) {
+            const nextIsTime = isInstaboxTime(nonEmpty[i]);
+            const nextIsLocThenTime = (i + 1 < nonEmpty.length && isInstaboxTime(nonEmpty[i + 1]) && isLocCountry(nonEmpty[i]));
+            if (nextIsTime || nextIsLocThenTime) break;
+            statusLines.push(nonEmpty[i]);
+            i++;
+          }
+          events.push({ location, time, status: statusLines.join(' ').trim() });
+        }
+        if (events.length) return events;
+      }
+
+      // Fallback: 3-linjers blok
+      const blocks = [];
+      for (let i = 0; i + 2 < nonEmpty.length; i += 3) {
+        blocks.push({
+          location: formatLocationCasing(nonEmpty[i]),
+          time: nonEmpty[i + 1],
+          status: nonEmpty[i + 2]
+        });
+      }
+      if (blocks.length > 0) return blocks;
+      throw new Error('Kunne ikke genkende sporingsformatet.');
+    }
+
+    function positionTrackingEditorPopover(mode) {
+      const pop = document.getElementById('trackingEditorPopover');
+      if (!pop) return;
+      if (mode === 'desktop') {
+        const iconEl = document.getElementById('deskModalPlatformUserIcon');
+        const inputEl = document.getElementById('deskSoldEditTracking');
+        if (!iconEl || !inputEl) return;
+        const iconRect = iconEl.getBoundingClientRect();
+        const inputRect = inputEl.getBoundingClientRect();
+        const width = 324;
+        const right = Math.round(inputRect.right);
+        const left = Math.max(8, right - width);
+        pop.style.width = width + 'px';
+        pop.style.left = left + 'px';
+        pop.style.top = Math.round(inputRect.bottom + 1) + 'px';
+      } else {
+        const cardEl = document.querySelector('#soldEditModal .modal-card');
+        const inputEl = document.getElementById('soldEditTracking');
+        if (!cardEl || !inputEl) return;
+        const cardRect = cardEl.getBoundingClientRect();
+        const inputRect = inputEl.getBoundingClientRect();
+        const width = 360;
+        const right = Math.round(inputRect.right);
+        const left = Math.max(8, right - width);
+        pop.style.width = width + 'px';
+        pop.style.left = left + 'px';
+        pop.style.top = Math.round(inputRect.bottom + 1) + 'px';
+      }
+    }
+
+    function openTrackingEditorPopover(mode, errorMsg = '') {
+      activeTrackingEditorMode = mode;
+      const pop = document.getElementById('trackingEditorPopover');
+      const ta = document.getElementById('trackingEditorTextarea');
+      const err = document.getElementById('trackingEditorError');
+      if (!pop || !ta) return;
+      ta.value = editTrackingHistoryDraft || '';
+      if (err) err.textContent = errorMsg || '';
+      pop.classList.add('show');
+      positionTrackingEditorPopover(mode);
+      ta.focus();
+    }
+
+    function toggleTrackingEditorPopover(e, mode) {
+      e.stopPropagation();
+      const pop = document.getElementById('trackingEditorPopover');
+      if (!pop) return;
+      if (pop.classList.contains('show') && activeTrackingEditorMode === mode) {
+        closeTrackingEditorPopover();
+        return;
+      }
+      openTrackingEditorPopover(mode, '');
+    }
+
+    function closeTrackingEditorPopover() {
+      const pop = document.getElementById('trackingEditorPopover');
+      const err = document.getElementById('trackingEditorError');
+      if (pop) pop.classList.remove('show');
+      if (err) err.textContent = '';
+      activeTrackingEditorMode = null;
+    }
+
+    function applyTrackingEditorPopover() {
+      const ta = document.getElementById('trackingEditorTextarea');
+      const err = document.getElementById('trackingEditorError');
+      if (!ta) return;
+      try {
+        const parsed = parseManualTrackingInput(ta.value, editModalState.shipping || editModalState.courier || '');
+        editTrackingHistoryDraft = parsed.length ? JSON.stringify(parsed, null, 2) : '';
+        if (err) err.textContent = '';
+        closeTrackingEditorPopover();
+      } catch (e) {
+        if (err) err.textContent = e.message;
+      }
+    }
+
+    function parseTrackingEvents(rawHistory) {
+      if (!rawHistory) return [];
+      if (Array.isArray(rawHistory)) return rawHistory;
+      try {
+        const parsed = JSON.parse(String(rawHistory));
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function escapeTrackingHtml(val) {
+      return String(val == null ? "" : val).replace(/[&<>"']/g, c => (
+        { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
+      ));
+    }
+
+    function positionTrackingPopover(anchorEl) {
+      const pop = document.getElementById("trackingPopover");
+      if (!pop || !anchorEl) return;
+      const rect = anchorEl.getBoundingClientRect();
+      const popWidth = Math.min(310, window.innerWidth - 20);
+      let left = rect.left + rect.width / 2 - popWidth / 2;
+      left = Math.max(10, Math.min(left, window.innerWidth - popWidth - 10));
+
+      pop.style.width = popWidth + "px";
+      pop.style.left = left + "px";
+      pop.style.top = (rect.bottom + 6) + "px";
+
+      const popRect = pop.getBoundingClientRect();
+      if (popRect.bottom > window.innerHeight - 10) {
+        pop.style.top = Math.max(10, rect.top - popRect.height - 6) + "px";
+      }
+    }
+
+    function renderTrackingPopover(item, anchorEl) {
+      const pop = document.getElementById("trackingPopover");
+      const titleEl = document.getElementById("trackingPopoverTitle");
+      const badgeEl = document.getElementById("trackingPopoverBadge");
+      const bodyEl = document.getElementById("trackingPopoverBody");
+      if (!pop || !titleEl || !badgeEl || !bodyEl || !item) return;
+
+      const code = item.tracking || "Intet pakkenummer";
+      const locked = String(item.tracking_locked || "").toUpperCase() === "TRUE";
+      titleEl.textContent = code;
+      badgeEl.textContent = locked ? "Gemt snapshot" : (item.tracking_updated_at ? "Opdateret" : "Ingen cache");
+
+      const events = parseTrackingEvents(item.tracking_history);
+      if (!events.length) {
+        bodyEl.innerHTML = '<div class="tracking-popover-empty">Ingen gemte sporingsopdateringer endnu.</div>';
+      } else {
+        bodyEl.innerHTML = events.map(ev => {
+          const msg = escapeTrackingHtml(ev.status || ev.message || "");
+          const loc = escapeTrackingHtml(ev.location || "");
+          const time = escapeTrackingHtml(ev.time || "");
+          return `
+            <div class="tracking-event">
+              ${msg ? `<div class="tracking-event-msg">${msg}</div>` : ""}
+              ${loc ? `<div class="tracking-event-loc">${loc}</div>` : ""}
+              ${time ? `<div class="tracking-event-time">${time}</div>` : ""}
+            </div>
+          `;
+        }).join("");
+      }
+      pop.classList.add("show");
+      positionTrackingPopover(anchorEl);
+    }
+
+    function scheduleTrackingPopover(e, revIdx) {
+      clearTimeout(trackingCloseTimer);
+      clearTimeout(trackingHoverTimer);
+      const anchor = e.currentTarget;
+      trackingHoverTimer = setTimeout(() => {
+        const reversed = allSoldItems.slice().reverse();
+        const item = reversed[revIdx];
+        if (!item) return;
+        activeTrackingIdx = revIdx;
+        renderTrackingPopover(item, anchor);
+      }, 220);
+    }
+
+    function toggleTrackingPopover(e, revIdx) {
+      e.stopPropagation();
+      clearTimeout(trackingHoverTimer);
+      clearTimeout(trackingCloseTimer);
+      const pop = document.getElementById("trackingPopover");
+      if (!pop) return;
+
+      if (pop.classList.contains("show") && activeTrackingIdx === revIdx && trackingPinnedByClick) {
+        closeTrackingPopover();
+        return;
+      }
+
+      const reversed = allSoldItems.slice().reverse();
+      const item = reversed[revIdx];
+      if (!item) return;
+      activeTrackingIdx = revIdx;
+      trackingPinnedByClick = true;
+      renderTrackingPopover(item, e.currentTarget);
+    }
+
+    function scheduleCloseTrackingPopover() {
+      if (trackingPinnedByClick) return;
+      clearTimeout(trackingHoverTimer);
+      trackingCloseTimer = setTimeout(() => {
+        closeTrackingPopover();
+      }, 180);
+    }
+
+    function closeTrackingPopover() {
+      clearTimeout(trackingHoverTimer);
+      clearTimeout(trackingCloseTimer);
+      trackingPinnedByClick = false;
+      activeTrackingIdx = null;
+      const pop = document.getElementById("trackingPopover");
+      if (pop) pop.classList.remove("show");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const pop = document.getElementById("trackingPopover");
+      if (pop) {
+        pop.addEventListener("mouseenter", () => clearTimeout(trackingCloseTimer));
+        pop.addEventListener("mouseleave", () => scheduleCloseTrackingPopover());
+      }
+    });
+
+    window.addEventListener("click", (e) => {
+      if (!e.target.closest("#trackingPopover") && !e.target.closest(".tracking-btn")) {
+        closeTrackingPopover();
+      }
+      if (!e.target.closest("#trackingEditorPopover") && !e.target.closest("#deskEventsBtn") && !e.target.closest("#mobEventsBtn")) {
+        closeTrackingEditorPopover();
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      if (!trackingPinnedByClick) closeTrackingPopover();
+    }, true);
     window.onload = loadSoldItems;
   </script>
 </body>
