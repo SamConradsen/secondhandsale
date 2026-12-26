@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drafts - Sam's Organizer</title>
+  <style>
+    :root {
+      --bg-image: url('https://lh3.googleusercontent.com/d/1OCMi6ercH1tisFW6oVOidKwVX1rNS_Hn');
+      --avant-font: 'AvantGarde Bk BT Demi', 'AvantGarde Bk BT', 'ITC Avant Garde Gothic', 'Century Gothic', sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #111 var(--bg-image) no-repeat center center fixed;
+      background-size: cover;
+      color: #eee;
+      padding: 0 20px 24px 20px;
+    }
+
+    /* TOP MENU */
+    header {
+      position: relative; z-index: 1000; width: 100vw; margin-left: calc(50% - 50vw);
+      height: 42px; padding: 5px 20px; margin-bottom: 10px; background: #000000;
+      display: grid; grid-template-columns: minmax(max-content, 27%) minmax(0, 480px) 1fr;
+      align-items: center; column-gap: 12px;
+    }
+    .header-title-area h2.desktop-title {
+      font-family: var(--avant-font); font-size: 25pt; font-weight: 600; line-height: 1;
+      color: #ffffff; white-space: nowrap; margin: 0;
+    }
+    .mobile-title { display: none; }
+    .header-left-area { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+    .filter-bar-inline { display: flex; gap: 5px; flex: 1; max-width: 480px; align-items: center; }
+    .filter-bar-inline input#searchInput {
+      padding: 0 10px; border: 1px solid #444; background: #141416; color: #fff;
+      font-size: 12.5px; flex: 1; min-width: 0; height: 32px; outline: none;
+    }
+    .filter-bar-inline input#searchInput:focus { border-color: #4287F5; }
+    .desk-search-icon { width: 32px; height: 32px; object-fit: contain; flex-shrink: 0; display: block; }
+
+    .header-buttons { display: flex; align-items: center; gap: 8px; flex-shrink: 0; justify-self: end; }
+    .nav-btn {
+      background: #fff; color: #111; padding: 0 12px; border-radius: 0;
+      text-decoration: none; font-weight: 600; font-size: 12px;
+      cursor: pointer; border: none; display: inline-flex; align-items: center; justify-content: center;
+      white-space: nowrap; height: 32px; line-height: 1;
+    }
+    .nav-btn.btn-upload { background: #4287F5 !important; color: #fff !important; }
+
+    .dropdown-toggle-btn {
+      background: #141416; color: #fff; border: 1px solid #444; padding: 0 12px; font-family: inherit; font-weight: 600;
+      height: 32px; cursor: pointer; font-size: 12px; display: flex; align-items: center; gap: 6px; white-space: nowrap;
+    }
+    .dropdown-panel {
+      display: none; position: fixed; top: 52px; right: 20px;
+      background: #181818; border: 1px solid #555; width: 340px; max-height: 480px;
+      overflow-y: auto; z-index: 9999; box-shadow: 0 10px 30px rgba(0,0,0,0.9); text-align: left !important;
+    }
+    .dropdown-panel.show { display: block; }
+    .dropdown-header { font-size: 11px; font-weight: bold; color: #aaa; border-bottom: 1px solid #333; padding: 10px 12px; }
+    .cat-item-row { display: flex; align-items: center; padding: 10px 12px; cursor: pointer; font-size: 12px; border-bottom: 1px solid #2a2a2a; color: #fff; background: #181818; width: 100%; }
+    .cat-item-row:hover { background: #222; }
+    .cat-left-group { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+    .cat-item-row input[type="checkbox"], .sub-item-row input[type="checkbox"] { width: 16px !important; height: 16px !important; accent-color: #fff; cursor: pointer; }
+    .cat-name { flex: 1; font-weight: bold; }
+    .count-badge { color: #888; font-weight: normal; font-size: 10px; margin-left: 4px; }
+    .cat-arrow { color: #aaa; font-size: 10px; padding-left: 10px; }
+    .sub-panel { display: none; background: #121212; border-bottom: 1px solid #2a2a2a; padding: 4px 0; width: 100%; }
+    .sub-panel.show { display: block; }
+    .sub-item-row { display: flex; align-items: center; gap: 10px; padding: 8px 12px 8px 30px !important; font-size: 11px; color: #ddd; width: 100%; }
+    .sub-name { flex: 1; color: #ccc; }
+
+    .mobile-search-dropdown {
+      display: none; width: 100%; margin: 0 0 8px 0; background: rgba(0,0,0,0.85);
+      padding: 8px 10px; border: 1px solid #333; position: relative; z-index: 999;
+    }
+    .mobile-search-dropdown.show { display: flex; gap: 6px; align-items: center; }
+    .mobile-search-dropdown input {
+      flex: 1; min-width: 0; height: 34px; padding: 0 10px; background: #141416;
+      border: 1px solid #4287F5; color: #fff; font-size: 13px; outline: none;
+    }
+    .mobile-search-dropdown .dropdown-toggle-btn { height: 34px; }
+    .mobile-action-icons { display: none; gap: 5px; align-items: center; }
+    .mobile-icon-btn {
+      background: transparent; border: none; width: 27px; height: 27px;
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;
+    }
+    .mobile-icon-btn img { width: 27px; height: 27px; object-fit: contain; display: block; }
+
+    .lbl-mob { display: none; }
+    @media (max-width: 768px) {
+      .lbl-desk { display: none; }
+      .lbl-mob { display: inline; }
+      body { padding: 0 10px 16px 10px; }
+      header {
+        padding: 5px 10px; height: 37px; margin-bottom: 8px;
+        display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: nowrap;
+      }
+      .desktop-title { display: none; }
+      .mobile-title { display: block; font-family: var(--avant-font); font-size: 16pt; font-weight: 600; color: #fff; line-height: 1; }
+      .filter-bar-inline, #desktopCatBtn { display: none !important; }
+      .header-buttons { gap: 5px; }
+      .nav-btn { padding: 0 7px; font-size: 11px; font-family: var(--avant-font); font-weight: 700; height: 27px; line-height: 1; }
+      .mobile-action-icons { display: flex; }
+      .dropdown-panel { top: 37px; left: 0; right: 0; width: 100vw; max-height: calc(100vh - 80px); border-left: none; border-right: none; }
+    }
+
+    /* GRID & ITEM CARDS */
+    .grid {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; margin-top: 0;
+    }
+    @media (max-width: 1450px) { .grid { grid-template-columns: repeat(6, 1fr); } }
+    @media (max-width: 1250px) { .grid { grid-template-columns: repeat(5, 1fr); } }
+    @media (max-width: 1024px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 650px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 8px; } }
+
+    .item-card {
+      background: #1a1a1a; overflow: hidden; display: flex; flex-direction: column;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.6); border: 1px solid #333; position: relative;
+    }
+    .image-container {
+      position: relative; width: 100%; aspect-ratio: 3 / 4; background: #000; overflow: hidden;
+    }
+    .image-container > img.main-photo {
+      width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(85%); cursor: zoom-in;
+    }
+
+    .draft-status-bar {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      display: grid; grid-template-columns: repeat(8, 1fr); gap: 0;
+      background: rgba(0, 0, 0, 0.55); z-index: 15;
+    }
+    .status-icon-btn {
+      background: transparent; border: none; padding: 2px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; aspect-ratio: 1 / 1;
+    }
+    .status-icon-btn img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+    /* BUND-RÆKKE: Vinted, Tradera, Tise og Edit */
+    .info-box {
+      background: #ffffff; padding: 6px 8px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .copy-platform-row {
+      width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; align-items: center;
+    }
+    .copy-plat-btn,
+    .btn-edit-draft {
+      position: static; background: transparent; border: none; cursor: pointer; padding: 0;
+      display: flex; align-items: center; justify-content: center; height: 26px; width: 100%;
+    }
+    .copy-plat-btn img,
+    .btn-edit-draft img {
+      width: 100%; height: 100%; max-width: 24px; max-height: 24px; object-fit: contain; display: block;
+    }
+
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: #000; color: #fff; border: 1px solid #4287F5;
+      padding: 8px 16px; font-size: 12px; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s;
+      z-index: 9999999;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* MODAL – KOMPAKT SÅ DEN IKKE SCROLLER */
+    .modal {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.85); backdrop-filter: blur(5px); z-index: 99999;
+      align-items: center; justify-content: center; padding: 10px;
+    }
+    .modal.show { display: flex; }
+
+    .draft-modal-card {
+      background: #ffffff; color: #111111; width: 560px; max-width: 98vw;
+      padding: 14px 16px; box-shadow: 0 12px 35px rgba(0,0,0,0.85);
+      display: flex; flex-direction: column; gap: 7px; overflow: visible;
+    }
+
+    .draft-top-grid {
+      display: grid; grid-template-columns: 112px 1fr; gap: 10px; align-items: start;
+    }
+    .draft-img-col { display: flex; flex-direction: column; gap: 2px; }
+    .draft-img-label { font-size: 11.5px; color: #111; font-weight: 500; }
+    .draft-img-box {
+      position: relative; width: 112px; height: 158px;
+      border: 1px solid #333; background: #c9c9c9;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .draft-img-box img.preview-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .draft-img-remove {
+      position: absolute; top: 0; right: 0; width: 17px; height: 17px;
+      background: #d93829; color: #fff; border: 1px solid #222;
+      font-size: 12px; font-weight: 700; line-height: 1;
+      display: none; align-items: center; justify-content: center; cursor: pointer; z-index: 5;
+    }
+    .draft-img-box.has-image .draft-img-remove { display: flex; }
+
+    .draft-meta-col { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .m-field { display: flex; flex-direction: column; gap: 1px; position: relative; }
+    .m-field label { font-size: 11.5px; font-weight: 700; color: #111; line-height: 1.15; }
+    .m-input {
+      height: 26px; width: 100%; border: 1px solid #d4d4d4; background: #fff; color: #111;
+      font-size: 12px; padding: 0 7px; outline: none; font-family: inherit;
+    }
+    .m-input::placeholder { color: #a3a3a3; }
+
+    .m-row-3 { display: grid; grid-template-columns: 1fr 0.7fr 0.78fr; gap: 7px; align-items: end; }
+    .weight-wrap {
+      display: flex; align-items: center; height: 26px; border: 1px solid #d4d4d4; background: #fff; padding-right: 6px;
+    }
+    .weight-wrap input {
+      width: 100%; height: 100%; border: none; outline: none; padding: 0 3px 0 6px;
+      font-size: 12px; color: #111; text-align: right; background: transparent;
+    }
+    .weight-wrap input::placeholder { color: #a3a3a3; }
+    .weight-unit { font-size: 12px; font-weight: 700; color: #111; }
+
+    .m-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .m-select-btn {
+      height: 26px; width: 100%; border: 1px solid #d4d4d4; background: #fff; color: #111;
+      font-size: 11.5px; padding: 0 7px; text-align: left; cursor: pointer;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .m-select-btn.is-placeholder { color: #a3a3a3; }
+
+    .m-dropdown-list {
+      display: none; position: absolute; top: 100%; left: 0; right: 0;
+      background: #ffffff; border: 1px solid #c5c5c5; border-top: none;
+      max-height: 224px; overflow-y: auto; z-index: 500;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+    }
+    .m-dropdown-list.open { display: block; }
+    .m-dropdown-item {
+      padding: 4px 8px; font-size: 11.5px; color: #555; cursor: pointer;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .m-dropdown-item:nth-child(odd) { background: #e6e6e6; }
+    .m-dropdown-item:nth-child(even) { background: #f7f7f7; }
+    .m-dropdown-item:hover, .m-dropdown-item.selected { background: #d0d7de; color: #111; font-weight: 600; }
+
+    .m-article-row { width: 148px; }
+
+    .m-textarea {
+      width: 100%; border: 1px solid #b5b5b5; background: #fff; color: #111;
+      font-size: 12px; padding: 5px 7px; outline: none; font-family: inherit; resize: none;
+    }
+    .m-textarea::placeholder { color: #a3a3a3; }
+    .m-desc { height: 64px; line-height: 1.3; }
+    .m-material { height: 34px; line-height: 1.3; }
+
+    /* 2-KOLONNERS MÅLESKEMA */
+    .measures-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5px 14px; align-items: center;
+    }
+    .measure-cell {
+      display: grid; grid-template-columns: 1fr 94px; gap: 6px; align-items: center;
+    }
+    .measure-check {
+      display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; color: #111;
+      cursor: pointer; user-select: none; white-space: nowrap;
+    }
+    .measure-cutout-row { grid-column: 1 / -1; margin-top: 1px; }
+    .plain-check {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; color: #111;
+      cursor: pointer; user-select: none;
+    }
+
+    /* CHECKBOX VIA IMAGE IDS */
+    .measure-check input[type="checkbox"],
+    .plain-check input[type="checkbox"] {
+      -webkit-appearance: none; appearance: none;
+      width: 18px; height: 18px; border: none;
+      background: transparent url('https://lh3.googleusercontent.com/d/1wB2Mw_98508usGd7q3AD0AhkhoVUJ8wz') no-repeat center center;
+      background-size: contain; cursor: pointer; flex-shrink: 0;
+    }
+    .measure-check input[type="checkbox"]:checked,
+    .plain-check input[type="checkbox"]:checked {
+      background-image: url('https://lh3.googleusercontent.com/d/1fr0LtQxaaKm1zCnQoJFO--1-YqZkRDeP');
+    }
+
+    /* FAST BREDDE PÅ INPUT – KLIPPER TEKST AF */
+    .measure-input {
+      height: 25px; width: 94px; min-width: 94px; max-width: 94px;
+      border: 1px solid #c8c8c8; background: #fff; color: #111;
+      font-size: 11.5px; padding: 0 5px; outline: none; overflow: hidden; white-space: nowrap;
+    }
+    .measure-input::placeholder { color: #a3a3a3; }
+
+    .material-checks-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 4px; }
+
+    .draft-footer-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 4px; }
+    .btn-cancel-m { background: #cfcfcf; color: #111; border: none; height: 32px; padding: 0 16px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .btn-make-active { background: #009929; color: #fff; border: none; height: 32px; padding: 0 16px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .btn-save-draft { background: #0055ff; color: #fff; border: none; height: 32px; padding: 0 16px; font-size: 13px; font-weight: 700; cursor: pointer; }
+
+    .lightbox-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.92); z-index: 999999;
+      align-items: center; justify-content: center; cursor: zoom-out; padding: 20px;
+    }
+    .lightbox-overlay.show { display: flex; }
+    .lightbox-overlay img { max-width: 94vw; max-height: 92vh; object-fit: contain; border: 1px solid #444; }
+    .lightbox-close {
+      position: fixed; top: 18px; right: 24px; color: #fff; font-size: 32px;
+      font-weight: bold; cursor: pointer; background: rgba(0,0,0,0.5); width: 40px; height: 40px; border: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-title-area">
+      <h2 class="desktop-title">Drafts</h2>
+      <span class="mobile-title">Drafts</span>
+    </div>
+
+    <div class="header-left-area">
+      <div class="filter-bar-inline">
+        <input type="text" id="searchInput" placeholder="Søg i titel, mærke, størrelse, artikel #..." oninput="filterGrid()">
+        <img class="desk-search-icon" src="https://lh3.googleusercontent.com/d/1faEOwLGVnkxgLWoLzLC7JP-Hk9Kjhupa" alt="Søg">
+      </div>
+    </div>
+
+    <div class="header-buttons">
+      <div class="mobile-action-icons">
+        <button type="button" class="mobile-icon-btn" onclick="toggleMobileSearch(event)" title="Søg">
+          <img src="https://lh3.googleusercontent.com/d/1M3OjUdvgS1kGoSfqTWEl-CAFH-IRYec5" alt="Søg">
+        </button>
+      </div>
+
+      <button type="button" class="dropdown-toggle-btn" id="desktopCatBtn" onclick="toggleCategoryMenu(event)">Vælg kategorier &or;</button>
+      <button type="button" class="nav-btn btn-upload" onclick="openNewDraftModal()"><span class="lbl-desk">+ Add draft</span><span class="lbl-mob">+ Add</span></button>
+      <a class="nav-btn" href="index.html"><span class="lbl-desk">Active articles &rarr;</span><span class="lbl-mob">Active</span></a>
+      <a class="nav-btn" href="sold.html"><span class="lbl-desk">Sold articles &rarr;</span><span class="lbl-mob">Sold</span></a>
+      <a class="nav-btn" href="purchased.html"><span class="lbl-desk">Purchased articles &#8674;</span><span class="lbl-mob">Purchased</span></a>
+    </div>
+  </header>
+
+  <div class="dropdown-panel" id="categoryDropdownPanel">
+    <div class="dropdown-header">Filter efter kategori / underkategori</div>
+    <div id="categoryCheckboxesContainer"></div>
+  </div>
+
+  <div class="mobile-search-dropdown" id="mobileSearchDropdown">
+    <input type="text" id="mobileSearchInput" placeholder="Søg i titel, mærke, størrelse..." oninput="syncSearch(this.value)">
+    <button type="button" class="dropdown-toggle-btn" id="mobileCatBtn" onclick="toggleCategoryMenu(event)">Kategorier &or;</button>
+  </div>
+
+  <div class="grid" id="draftsContainer">Indlæser drafts...</div>
+
+  <div class="modal" id="draftModal" onclick="if(event.target === this) closeModal('draftModal')">
+    <div class="draft-modal-card">
+      <form id="draftForm" onsubmit="handleDraftSubmit(event)" style="display:flex; flex-direction:column; gap:7px;">
+        <input type="hidden" id="editDraftId">
+
+        <div class="draft-top-grid">
+          <div class="draft-img-col">
+            <div class="draft-img-label">Draft image:</div>
+            <div class="draft-img-box" id="draftImgBox" onclick="document.getElementById('draftImageInput').click()">
+              <button type="button" class="draft-img-remove" title="Fjern billede" onclick="clearDraftImage(event)">&times;</button>
+              <img id="draftImgPreview" class="preview-photo" src="" alt="" style="display:none;">
+              <input type="file" id="draftImageInput" accept="image/*" style="display:none;" onchange="handleDraftImageChange(this)">
+            </div>
+          </div>
+
+          <div class="draft-meta-col">
+            <div class="m-field">
+              <label for="dTitle">Titel:</label>
+              <input type="text" id="dTitle" class="m-input" required placeholder="Listing title">
+            </div>
+
+            <div class="m-row-3">
+              <div class="m-field">
+                <label for="dBrand">Brand:</label>
+                <input type="text" id="dBrand" class="m-input" placeholder="Brand name">
+              </div>
+              <div class="m-field">
+                <label for="dSize">Size:</label>
+                <input type="text" id="dSize" class="m-input" placeholder="Size">
+              </div>
+              <div class="m-field">
+                <label for="dWeight">Weight:</label>
+                <div class="weight-wrap">
+                  <input type="text" id="dWeight" placeholder="0.000">
+                  <span class="weight-unit">g</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="m-row-2">
+              <div class="m-field">
+                <button type="button" class="m-select-btn is-placeholder" id="catSelectBtn" onclick="togglePickerDropdown('cat', event)">Category ..</button>
+                <div class="m-dropdown-list" id="catDropdownList"></div>
+              </div>
+              <div class="m-field">
+                <button type="button" class="m-select-btn is-placeholder" id="subSelectBtn" onclick="togglePickerDropdown('sub', event)">Subcategory ..</button>
+                <div class="m-dropdown-list" id="subDropdownList"></div>
+              </div>
+            </div>
+
+            <div class="m-field m-article-row">
+              <label for="dArticleNo">Article #:</label>
+              <input type="text" id="dArticleNo" class="m-input" placeholder="Article #">
+            </div>
+          </div>
+        </div>
+
+        <div class="m-field">
+          <label for="dDescription">Description:</label>
+          <textarea id="dDescription" class="m-textarea m-desc" placeholder="Description of article"></textarea>
+        </div>
+
+        <div class="measures-grid" id="measuresGrid"></div>
+
+        <div class="m-field">
+          <label for="dMaterials">Material:</label>
+          <textarea id="dMaterials" class="m-textarea m-material" placeholder="Articles material composition .."></textarea>
+          <div class="material-checks-row">
+            <label class="plain-check">
+              <input type="checkbox" id="matCutOutBottom">
+              <span>Material label is cut out.</span>
+            </label>
+            <label class="plain-check">
+              <input type="checkbox" id="matNoLabel">
+              <span>Has no material label.</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="draft-footer-actions">
+          <button type="button" class="btn-cancel-m" onclick="closeModal('draftModal')">Cancel</button>
+          <button type="button" class="btn-make-active" id="makeActiveBtn" onclick="handleMakeActive()">Make active</button>
+          <button type="submit" class="btn-save-draft" id="draftSubmitBtn">Save draft</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="lightbox-overlay" id="imageLightbox" onclick="closeLightbox()">
+    <button type="button" class="lightbox-close" onclick="closeLightbox()">&times;</button>
+    <img id="lightboxImg" src="" alt="Forstørret billede" onclick="event.stopPropagation()">
+  </div>
+
+  <div class="toast" id="toastMsg"></div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzWrM7iN9Xwq1TFVDUmq-X8pms3F3kw1suDttXAFovz7yDSKzdCNgf3RtcEa0cJOsy4jg/exec";
+    const gImg = (id) => `https://lh3.googleusercontent.com/d/${id}`;
+    const SEPARATOR = "———————————✧———————————";
+
+    const ICONS = {
+      edit: "1sx0ZkMCQYtQo3ZnlUnVGVqvIDqcV8Oap",
+      vinted: "1GpSK_dcB-J9FZGTVWjVYQxb1FLva6VjP",
+      tradera: "1STbCVKc80y5v7uOPmjQRXMFUsCFfD8nv",
+      tise: "1R4VZil5Iogb3ozryertDR1MgAQLUg4tB"
+    };
+
+    const STATUS_META = [
+      { key: "images_done",       label: "Images",       falseId: "12LrLWtM0ki7uSzhIiYfOA-eUR7B-d3S2", trueId: "1rYETjIcKFY41wgmSq6-YkQtQIJ-P-XZ-" },
+      { key: "title_done",        label: "Title",        falseId: "1ykiR6aqxkYLAaQepKbVlbGwjfELpq-IV", trueId: "1x6GPHnsMtKpXtj8ee4FoBBKVncSg13Wr" },
+      { key: "brand_done",        label: "Brand",        falseId: "115cPcUQq8qM02tWLr8HuidLIfobZbY7u", trueId: "1BG--l7q_q_ihrPht0nF0H4-KjPR-tW1u" },
+      { key: "size_done",         label: "Size",         falseId: "1w5DJeolV4BaTW6YX_fS0o4ox9JQ7sb4Q", trueId: "1JyufoW5UdUqKFGNMMS2MkxKKWhJMPoGj" },
+      { key: "weight_done",       label: "Weight",       falseId: "1-F8_mB5JVtnE3SBtf1Dj1FrbddimhwwR", trueId: "1btrRImRR_atmoXL72Lm77mzrjWIPMuX4" },
+      { key: "description_done",  label: "Description",  falseId: "1FAt_ohEVgLC8GmXhzrq3hh-Ghcv_2PSD", trueId: "1fA1nJS7NYDbZsVc7-dFxGB1o6Mc6iFIT" },
+      { key: "measurements_done", label: "Measurements", falseId: "1PWhpeQhy1ksvJ3-XHcti0uX7_DwhEhe1", trueId: "18w0eSpwkvOU6Bphc5-c_rL1dcj1o9pzg" },
+      { key: "materials_done",    label: "Materials",    falseId: "1vFcQevSJdCWczZMr9smUuFrRhh_HrfCo", trueId: "1ZJrKeIsjwIryZ-H9HGmvL9AzonmvMfjs" }
+    ];
+
+    const MEASURE_FIELDS = [
+      { key: "shoulder_width",    label: "Shoulder width" },
+      { key: "armpit_to_armpit",  label: "Armpit to armpit" },
+      { key: "under_bust",        label: "Under bust" },
+      { key: "waist",             label: "Waist circumference" },
+      { key: "hip",               label: "Hip circumference" },
+      { key: "hips_to_bottom",    label: "Hips to bottom" },
+      { key: "rise",              label: "Rise" },
+      { key: "inseam",            label: "Inseam" },
+      { key: "length",            label: "Lenght" },
+      { key: "sleeve_length",     label: "Sleeve lenght" }
+    ];
+
+    const categoriesData = [
+      { name: "Dresses & skirts", subs: ["Strapless dress", "Mini dress", "Tank dress", "Part sleeve dress", "Full sleeve dress", "Mini skirt", "Maxi skirt"] },
+      { name: "Tops & t-shirts", subs: ["Bandeau top", "Crop strap top", "Strap top", "Crop tanktop", "Tanktops", "Crop tee", "Tee"] },
+      { name: "Long sleeves & blouses", subs: ["Blouse", "Crop long sleeve", "Long sleeve", "Button shirt", "Sweatshirt"] },
+      { name: "Tights, jeans & shorts", subs: ["Short tights", "Tights", "Shorts", "Jeans", "Pants"] },
+      { name: "Jackets, blazers & hoodies", subs: ["Zip hoodie", "Hoodie", "Blazer", "Short jacket", "Long jacket"] },
+      { name: "Playsuits, bodies & sets", subs: ["Sleeveless bodysuit", "Full sleeve bodysuit", "Playsuit", "Jumpsuit", "Sweat set", "Onepiece", "Pajamas set"] },
+      { name: "Underwear & swimwear", subs: ["Bralette", "Sports bra", "Bikini top", "Bikini set", "Shapewear"] },
+      { name: "Mens", subs: ["Mens top", "Mens bottom"] },
+      { name: "Footwear", subs: ["Sandals", "Heels", "Heeled boots", "Sneakers", "Boots", "Slippers"] },
+      { name: "Beauty", subs: ["Makeup", "Skincare", "Health", "Hair products", "Nails", "Tools", "Miscellaneous"] },
+      { name: "Accessories", subs: ["Beanies", "Scarves", "Bags", "Accessories"] },
+      { name: "Jewelry", subs: ["Necklaces", "Bracelets", "Rings", "Earrings", "Tunnels", "Plugs"] },
+      { name: "Home", subs: ["Furniture", "Interior", "Kitchen", "Holidays", "Party", "Pets", "Other"] },
+      { name: "Entertainment", subs: ["Books", "Crafts", "Other"] }
+    ];
+
+    let draftItems = [];
+    let modalState = { isEdit: false, cat: "", sub: "", imageBase64: "", imageCleared: false };
+
+    function isTrue(val) { return val === true || String(val).trim().toUpperCase() === "TRUE"; }
+    function escapeHtml(str) {
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toastMsg");
+      el.innerText = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    function buildMeasuresGrid() {
+      const grid = document.getElementById("measuresGrid");
+      const pairs = [];
+      for (let i = 0; i < MEASURE_FIELDS.length; i += 2) {
+        const left = MEASURE_FIELDS[i];
+        const right = MEASURE_FIELDS[i + 1];
+        pairs.push(`
+          <div class="measure-cell">
+            <label class="measure-check">
+              <input type="checkbox" id="chk_${left.key}">
+              <span>${left.label}</span>
+            </label>
+            <input type="text" class="measure-input" id="val_${left.key}" placeholder="~XX cm">
+          </div>
+          ${right ? `
+          <div class="measure-cell">
+            <label class="measure-check">
+              <input type="checkbox" id="chk_${right.key}">
+              <span>${right.label}</span>
+            </label>
+            <input type="text" class="measure-input" id="val_${right.key}" placeholder="~XX cm">
+          </div>` : `<div></div>`}
+        `);
+      }
+      pairs.push(`
+        <div class="measure-cutout-row">
+          <label class="plain-check">
+            <input type="checkbox" id="measureVisualCheck">
+            <span>See the last image for visual measurement explanation.</span>
+          </label>
+        </div>
+      `);
+      grid.innerHTML = pairs.join("");
+    }
+
+    function togglePickerDropdown(type, e) {
+      if (e) e.stopPropagation();
+      const catList = document.getElementById("catDropdownList");
+      const subList = document.getElementById("subDropdownList");
+      if (type === "cat") {
+        subList.classList.remove("open");
+        renderCatDropdown();
+        catList.classList.toggle("open");
+      } else {
+        catList.classList.remove("open");
+        renderSubDropdown();
+        subList.classList.toggle("open");
+      }
+    }
+
+    function renderCatDropdown() {
+      const list = document.getElementById("catDropdownList");
+      list.innerHTML = categoriesData.map(c => {
+        const sel = modalState.cat === c.name ? "selected" : "";
+        return `<div class="m-dropdown-item ${sel}" onclick="pickModalCat('${c.name.replace(/'/g, "\\'")}')">${escapeHtml(c.name)}</div>`;
+      }).join("");
+    }
+
+    function renderSubDropdown() {
+      const list = document.getElementById("subDropdownList");
+      const catObj = categoriesData.find(c => c.name === modalState.cat) || categoriesData[0];
+      list.innerHTML = catObj.subs.map(s => {
+        const sel = modalState.sub === s ? "selected" : "";
+        return `<div class="m-dropdown-item ${sel}" onclick="pickModalSub('${s.replace(/'/g, "\\'")}')">${escapeHtml(s)}</div>`;
+      }).join("");
+    }
+
+    function pickModalCat(name) {
+      modalState.cat = name;
+      modalState.sub = "";
+      updatePickerButtons();
+      document.getElementById("catDropdownList").classList.remove("open");
+      renderSubDropdown();
+      document.getElementById("subDropdownList").classList.add("open");
+    }
+
+    function pickModalSub(name) {
+      modalState.sub = name;
+      updatePickerButtons();
+      document.getElementById("subDropdownList").classList.remove("open");
+    }
+
+    function updatePickerButtons() {
+      const catBtn = document.getElementById("catSelectBtn");
+      const subBtn = document.getElementById("subSelectBtn");
+      catBtn.textContent = modalState.cat || "Category ..";
+      catBtn.classList.toggle("is-placeholder", !modalState.cat);
+      subBtn.textContent = modalState.sub || "Subcategory ..";
+      subBtn.classList.toggle("is-placeholder", !modalState.sub);
+    }
+
+    function collectMeasurementsText() {
+      const lines = [];
+      MEASURE_FIELDS.forEach(f => {
+        const checked = document.getElementById(`chk_${f.key}`).checked;
+        const val = document.getElementById(`val_${f.key}`).value.trim();
+        if (checked || val) lines.push(`${f.label}: ${val || "~XX cm"}`);
+      });
+      if (document.getElementById("measureVisualCheck").checked) {
+        lines.push("", "See the last image for visual measurement explanation.");
+      }
+      return lines.join("\n");
+    }
+
+    function populateMeasurementsFromText(raw) {
+      String(raw || "").split(/\r?\n/).forEach(line => {
+        const trimmed = line.trim();
+        if (!trimmed) return;
+        if (trimmed.toLowerCase() === "see the last image for visual measurement explanation.") {
+          document.getElementById("measureVisualCheck").checked = true;
+          return;
+        }
+        const colonIdx = trimmed.indexOf(":");
+        if (colonIdx === -1) return;
+        const labelPart = trimmed.slice(0, colonIdx).trim().toLowerCase();
+        const valPart = trimmed.slice(colonIdx + 1).trim();
+        const match = MEASURE_FIELDS.find(f => f.label.toLowerCase() === labelPart);
+        if (match) {
+          document.getElementById(`chk_${match.key}`).checked = true;
+          document.getElementById(`val_${match.key}`).value = valPart;
+        }
+      });
+    }
+
+    function collectMaterialsText() {
+      const lines = [];
+      const raw = document.getElementById("dMaterials").value.trim();
+      if (raw) lines.push(raw);
+      if (document.getElementById("matCutOutBottom").checked) lines.push("Material label is cut out.");
+      if (document.getElementById("matNoLabel").checked) lines.push("Has no material label.");
+      return lines.join("\n");
+    }
+
+    function populateMaterialsFromText(raw) {
+      const rest = [];
+      String(raw || "").split(/\r?\n/).forEach(line => {
+        const trimmed = line.trim();
+        if (!trimmed) return;
+        if (trimmed.toLowerCase() === "material label is cut out.") {
+          document.getElementById("matCutOutBottom").checked = true;
+        } else if (trimmed.toLowerCase() === "has no material label.") {
+          document.getElementById("matNoLabel").checked = true;
+        } else {
+          rest.push(line);
+        }
+      });
+      document.getElementById("dMaterials").value = rest.join("\n");
+    }
+
+    function buildFormattedDraftText(item) {
+      const desc = String(item.description || "").trim();
+      const articleNo = String(item.article_number || "").trim();
+      const meas = String(item.measurements || "").trim();
+      const mats = String(item.materials || "").trim();
+      const parts = [];
+      if (desc) parts.push(desc + "\n");
+      if (articleNo) parts.push(`${SEPARATOR} \nArticle #: ${articleNo}`);
+      if (meas) parts.push(`${SEPARATOR} \n${meas}`);
+      if (mats) parts.push(`${SEPARATOR} \n${mats}`);
+      return parts.join("\n").trim();
+    }
+
+    async function copyDraftForPlatform(draftId, platform) {
+      const item = draftItems.find(i => String(i.draft_id) === String(draftId));
+      if (!item) return;
+      const text = buildFormattedDraftText(item);
+      if (!text) { showToast("Ingen tekst at kopiere"); return; }
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(`Kopieret til udklipsholder (${platform})`);
+      } catch (err) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(`Kopieret til udklipsholder (${platform})`);
+      }
+    }
+
+    async function loadDrafts() {
+      try {
+        const res = await fetch(SCRIPT_URL + "?action=drafts", { redirect: "follow" });
+        draftItems = JSON.parse(await res.text());
+        buildCategoryMenu();
+        filterGrid();
+      } catch (err) {
+        document.getElementById("draftsContainer").innerHTML = "<p>Fejl ved indlæsning af drafts.</p>";
+      }
+    }
+
+    function buildCategoryMenu() {
+      const container = document.getElementById("categoryCheckboxesContainer");
+      if (!container) return;
+      container.innerHTML = categoriesData.map((cat, cIdx) => {
+        const catCount = draftItems.filter(i => String(i.category || "").trim().toLowerCase() === cat.name.toLowerCase()).length;
+        return `
+          <div>
+            <div class="cat-item-row" onclick="toggleSubPanel(${cIdx})">
+              <div class="cat-left-group">
+                <input type="checkbox" class="cat-cb" value="${cat.name}" onchange="filterGrid()" onclick="event.stopPropagation()">
+                <div class="cat-name">${cat.name} <span class="count-badge">(${catCount})</span></div>
+              </div>
+              <div class="cat-arrow" id="arrow_${cIdx}">▼</div>
+            </div>
+            <div class="sub-panel" id="subPanel_${cIdx}">
+              ${cat.subs.map(sub => {
+                const subCount = draftItems.filter(i =>
+                  String(i.category || "").trim().toLowerCase() === cat.name.toLowerCase() &&
+                  String(i.subcategory || "").trim().toLowerCase() === sub.toLowerCase()
+                ).length;
+                return `
+                  <div class="sub-item-row" onclick="event.stopPropagation()">
+                    <input type="checkbox" class="sub-cb" data-category="${cat.name}" value="${sub}" onchange="filterGrid()">
+                    <div class="sub-name">${sub} <span class="count-badge">(${subCount})</span></div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleSubPanel(idx) {
+      const panel = document.getElementById(`subPanel_${idx}`);
+      const arrow = document.getElementById(`arrow_${idx}`);
+      if (panel) panel.classList.toggle("show");
+      if (arrow) arrow.innerText = panel && panel.classList.contains("show") ? "▲" : "▼";
+    }
+
+    function toggleCategoryMenu(event) {
+      if (event) event.stopPropagation();
+      const panel = document.getElementById("categoryDropdownPanel");
+      const deskBtn = document.getElementById("desktopCatBtn");
+      if (deskBtn && deskBtn.offsetParent !== null) {
+        const rect = deskBtn.getBoundingClientRect();
+        panel.style.top = rect.bottom + "px";
+        panel.style.left = "auto";
+        panel.style.right = (window.innerWidth - rect.right) + "px";
+      } else {
+        const drawer = document.getElementById("mobileSearchDropdown");
+        const anchor = (drawer && drawer.classList.contains("show")) ? drawer : document.querySelector("header");
+        panel.style.top = anchor.getBoundingClientRect().bottom + "px";
+        panel.style.left = "0";
+        panel.style.right = "0";
+      }
+      panel.classList.toggle("show");
+    }
+
+    function toggleMobileSearch(e) {
+      e.stopPropagation();
+      document.getElementById("categoryDropdownPanel").classList.remove("show");
+      const drop = document.getElementById("mobileSearchDropdown");
+      drop.classList.toggle("show");
+      if (drop.classList.contains("show")) document.getElementById("mobileSearchInput").focus();
+    }
+
+    function syncSearch(val) {
+      document.getElementById("searchInput").value = val;
+      filterGrid();
+    }
+
+    function filterGrid() {
+      const q = document.getElementById("searchInput").value.toLowerCase();
+      const selectedCats = Array.from(document.querySelectorAll(".cat-cb:checked")).map(cb => cb.value);
+      const selectedSubs = Array.from(document.querySelectorAll(".sub-cb:checked")).map(cb => cb.value);
+
+      const filtered = draftItems.filter(item => {
+        const matchesCat = selectedCats.length === 0 || selectedCats.includes(item.category);
+        const matchesSub = selectedSubs.length === 0 || selectedSubs.includes(item.subcategory);
+        let matchesQuery = true;
+        if (q) {
+          const hay = `${item.title} ${item.brand} ${item.size} ${item.article_number || ""} ${item.subcategory} #${item.draft_id}`.toLowerCase();
+          matchesQuery = hay.includes(q);
+        }
+        return matchesCat && matchesSub && matchesQuery;
+      });
+      renderGrid(filtered);
+    }
+
+    function renderGrid(items) {
+      const container = document.getElementById("draftsContainer");
+      if (!items || items.length === 0) {
+        container.innerHTML = "<p>Ingen drafts fundet.</p>";
+        return;
+      }
+      container.innerHTML = items.map(item => {
+        const imgSrc = item.image_id ? gImg(item.image_id) : "";
+        return `
+          <div class="item-card">
+            <div class="image-container">
+              ${imgSrc ? `<img class="main-photo" src="${imgSrc}" alt="${escapeHtml(item.title)}" onclick="openLightbox('${imgSrc}')">` : '<div style="color:#777; text-align:center; padding-top:100px;">Intet billede</div>'}
+              <div class="draft-status-bar">
+                ${STATUS_META.map(st => {
+                  const active = isTrue(item[st.key]);
+                  return `
+                    <button type="button" class="status-icon-btn" title="${st.label}: ${active ? 'TRUE' : 'FALSE'}" onclick="toggleDraftFlag(${item.draft_id}, '${st.key}', ${!active})">
+                      <img src="${gImg(active ? st.trueId : st.falseId)}" alt="${st.label}">
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+            <div class="info-box">
+              <div class="copy-platform-row">
+                <button type="button" class="copy-plat-btn" title="Kopier til Vinted" onclick="copyDraftForPlatform(${item.draft_id}, 'Vinted')">
+                  <img src="${gImg(ICONS.vinted)}" alt="Vinted">
+                </button>
+                <button type="button" class="copy-plat-btn" title="Kopier til Tradera" onclick="copyDraftForPlatform(${item.draft_id}, 'Tradera')">
+                  <img src="${gImg(ICONS.tradera)}" alt="Tradera">
+                </button>
+                <button type="button" class="copy-plat-btn" title="Kopier til Tise" onclick="copyDraftForPlatform(${item.draft_id}, 'Tise')">
+                  <img src="${gImg(ICONS.tise)}" alt="Tise">
+                </button>
+                <button type="button" class="btn-edit-draft" title="Rediger draft" onclick="openEditDraftModal(${item.draft_id})">
+                  <img src="${gImg(ICONS.edit)}" alt="Rediger">
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function toggleDraftFlag(draftId, field, value) {
+      const item = draftItems.find(i => String(i.draft_id) === String(draftId));
+      if (item) item[field] = value;
+      filterGrid();
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({ action: "updateDraftState", draft_id: draftId, field: field, value: value })
+        });
+      } catch (err) {
+        showToast("Fejl ved gem af status");
+      }
+    }
+
+    function resetModalFields() {
+      document.getElementById("draftForm").reset();
+      document.getElementById("editDraftId").value = "";
+      MEASURE_FIELDS.forEach(f => {
+        document.getElementById(`chk_${f.key}`).checked = false;
+        document.getElementById(`val_${f.key}`).value = "";
+      });
+      document.getElementById("measureVisualCheck").checked = false;
+      document.getElementById("matCutOutBottom").checked = false;
+      document.getElementById("matNoLabel").checked = false;
+      document.getElementById("catDropdownList").classList.remove("open");
+      document.getElementById("subDropdownList").classList.remove("open");
+    }
+
+    function setDraftImagePreview(url, hasImg) {
+      const box = document.getElementById("draftImgBox");
+      const prev = document.getElementById("draftImgPreview");
+      if (hasImg && url) {
+        prev.src = url;
+        prev.style.display = "block";
+        box.classList.add("has-image");
+      } else {
+        prev.src = "";
+        prev.style.display = "none";
+        box.classList.remove("has-image");
+      }
+    }
+
+    function clearDraftImage(e) {
+      e.stopPropagation();
+      document.getElementById("draftImageInput").value = "";
+      modalState.imageBase64 = "";
+      modalState.imageCleared = true;
+      setDraftImagePreview("", false);
+    }
+
+    function handleDraftImageChange(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        modalState.imageBase64 = reader.result;
+        modalState.imageCleared = false;
+        setDraftImagePreview(reader.result, true);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function openNewDraftModal() {
+      resetModalFields();
+      modalState = { isEdit: false, cat: "", sub: "", imageBase64: "", imageCleared: false };
+      updatePickerButtons();
+      setDraftImagePreview("", false);
+      document.getElementById("draftModal").classList.add("show");
+    }
+
+    function openEditDraftModal(draftId) {
+      const item = draftItems.find(i => String(i.draft_id) === String(draftId));
+      if (!item) return;
+      resetModalFields();
+
+      document.getElementById("editDraftId").value = item.draft_id;
+      document.getElementById("dTitle").value = item.title || "";
+      document.getElementById("dBrand").value = item.brand || "";
+      document.getElementById("dSize").value = item.size || "";
+      document.getElementById("dWeight").value = String(item.weight || "").replace(/g$/i, "");
+      document.getElementById("dArticleNo").value = item.article_number || "";
+      document.getElementById("dDescription").value = item.description || "";
+
+      populateMeasurementsFromText(item.measurements || "");
+      populateMaterialsFromText(item.materials || "");
+
+      modalState = {
+        isEdit: true,
+        cat: item.category || "",
+        sub: item.subcategory || "",
+        imageBase64: "",
+        imageCleared: false
+      };
+      updatePickerButtons();
+      const url = item.image_id ? gImg(item.image_id) : "";
+      setDraftImagePreview(url, Boolean(url));
+      document.getElementById("draftModal").classList.add("show");
+    }
+
+    function buildPayloadFromForm() {
+      const weightRaw = document.getElementById("dWeight").value.trim();
+      const formValues = {
+        title: document.getElementById("dTitle").value.trim(),
+        brand: document.getElementById("dBrand").value.trim(),
+        category: modalState.cat,
+        subcategory: modalState.sub,
+        size: document.getElementById("dSize").value.trim(),
+        weight: weightRaw ? (weightRaw.toLowerCase().endsWith("g") ? weightRaw : weightRaw + "g") : "",
+        article_number: document.getElementById("dArticleNo").value.trim(),
+        description: document.getElementById("dDescription").value,
+        measurements: collectMeasurementsText(),
+        materials: collectMaterialsText()
+      };
+      const draftId = document.getElementById("editDraftId").value;
+      return modalState.isEdit
+        ? { action: "updateDraft", draft_id: draftId, form: formValues, image: modalState.imageBase64 || "", clearImage: Boolean(modalState.imageCleared && !modalState.imageBase64) }
+        : { action: "uploadDraft", form: formValues, image: modalState.imageBase64 || "" };
+    }
+
+    async function handleDraftSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById("draftSubmitBtn");
+      btn.disabled = true;
+      btn.innerText = "Saving...";
+      try {
+        await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify(buildPayloadFromForm()) });
+        closeModal("draftModal");
+        await loadDrafts();
+        showToast("Draft gemt");
+      } catch (err) {
+        alert("Fejl ved gem: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "Save draft";
+      }
+    }
+
+    async function handleMakeActive() {
+      const draftId = document.getElementById("editDraftId").value;
+      const formValues = buildPayloadFromForm().form;
+      if (!formValues.title) { alert("Udfyld titel først."); return; }
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "upload",
+            form: {
+              name: formValues.title,
+              brand: formValues.brand,
+              category: formValues.category,
+              subCategory: formValues.subcategory,
+              size: formValues.size,
+              description: buildFormattedDraftText({
+                description: formValues.description,
+                article_number: formValues.article_number,
+                measurements: formValues.measurements,
+                materials: formValues.materials
+              }),
+              reselling: true,
+              sold: false
+            },
+            image: modalState.imageBase64 || ""
+          })
+        });
+        if (draftId) {
+          await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: "deleteDraft", draft_id: draftId }) });
+        }
+        closeModal("draftModal");
+        await loadDrafts();
+        showToast("Flyttet til Active articles");
+      } catch (err) {
+        alert("Fejl ved Make active: " + err.message);
+      }
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.remove("show"); }
+    function openLightbox(src) {
+      if (!src) return;
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("imageLightbox").classList.add("show");
+    }
+    function closeLightbox() {
+      document.getElementById("imageLightbox").classList.remove("show");
+      document.getElementById("lightboxImg").src = "";
+    }
+
+    window.addEventListener("click", (e) => {
+      if (!e.target.closest("#catSelectBtn") && !e.target.closest("#catDropdownList")) {
+        document.getElementById("catDropdownList").classList.remove("open");
+      }
+      if (!e.target.closest("#subSelectBtn") && !e.target.closest("#subDropdownList")) {
+        document.getElementById("subDropdownList").classList.remove("open");
+      }
+      if (!e.target.closest(".dropdown-panel") && !e.target.closest("#desktopCatBtn") && !e.target.closest("#mobileCatBtn")) {
+        document.getElementById("categoryDropdownPanel").classList.remove("show");
+      }
+      if (!e.target.closest(".mobile-search-dropdown") && !e.target.closest(".mobile-icon-btn") && !e.target.closest(".dropdown-panel")) {
+        document.getElementById("mobileSearchDropdown").classList.remove("show");
+      }
+    });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
+
+    buildMeasuresGrid();
+    window.onload = loadDrafts;
+  </script>
+</body>
+</html>
