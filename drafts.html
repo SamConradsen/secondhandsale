@@ -192,10 +192,12 @@
     }
     .draft-img-box img.preview-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
     .draft-img-remove {
-      position: absolute; top: 0; right: 0; width: 17px; height: 17px;
-      background: #d93829; color: #fff; border: 1px solid #222;
-      font-size: 12px; font-weight: 700; line-height: 1;
+      position: absolute; top: 0; right: 0; width: 11px; height: 11px;
+      padding: 0; border: none; background: transparent;
       display: none; align-items: center; justify-content: center; cursor: pointer; z-index: 5;
+    }
+    .draft-img-remove img {
+      width: 11px; height: 11px; object-fit: contain; display: block;
     }
     .draft-img-box.has-image .draft-img-remove { display: flex; }
 
@@ -308,13 +310,21 @@
       position: fixed; top: 18px; right: 24px; color: #fff; font-size: 32px;
       font-weight: bold; cursor: pointer; background: rgba(0,0,0,0.5); width: 40px; height: 40px; border: none;
     }
-  /* Checkmark-ikoner i nederste højre hjørne af billede- og beskrivelsesfelt */
+  .m-desc-wrap {
+    position: relative;
+    width: 100%;
+  }
+  .m-desc-wrap .m-desc {
+    padding-right: 26px;
+    padding-bottom: 26px;
+  }
+  /* Checkmark-ikoner: 18x18 px med 2px margin til bund og højre side af rammen */
   .field-check-btn {
     position: absolute;
-    right: 4px;
-    bottom: 4px;
-    width: 22px;
-    height: 22px;
+    right: 2px;
+    bottom: 2px;
+    width: 18px;
+    height: 18px;
     padding: 0;
     border: none;
     background: transparent;
@@ -325,15 +335,15 @@
     justify-content: center;
   }
   .field-check-btn img {
-    width: 100%;
-    height: 100%;
+    width: 18px;
+    height: 18px;
     object-fit: contain;
     display: block;
-    filter: drop-shadow(0 1px 2px rgba(0,0,0,0.45));
+    filter: none;
   }
-  .m-desc-wrap {
-    position: relative;
-    width: 100%;
+  .m-desc-wrap .field-check-btn {
+    right: 3px;
+    bottom: 6px;
   }
   </style>
 </head>
@@ -391,7 +401,7 @@
           <div class="draft-img-col">
             <div class="draft-img-label">Draft image:</div>
             <div class="draft-img-box" id="draftImgBox" onclick="document.getElementById('draftImageInput').click()">
-              <button type="button" class="draft-img-remove" title="Fjern billede" onclick="clearDraftImage(event)">&times;</button>
+              <button type="button" class="draft-img-remove" title="Fjern billede" onclick="clearDraftImage(event)"><img src="https://lh3.googleusercontent.com/d/1FUcxHmEAKKtc2753envLW1A7ToBWVu72" alt="Fjern billede"></button>
               <img id="draftImgPreview" class="preview-photo" src="" alt="" style="display:none;">
               <button type="button" class="field-check-btn" id="modalImagesCheckBtn" title="Images status" onclick="toggleModalManualFlag(event, 'images_done')">
                 <img id="modalImagesCheckImg" src="https://lh3.googleusercontent.com/d/13Eqq5oakzTcGRsJ6JvHSneJ9Ra1NArtc" alt="Images status">
