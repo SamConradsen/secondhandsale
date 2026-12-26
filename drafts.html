@@ -308,6 +308,33 @@
       position: fixed; top: 18px; right: 24px; color: #fff; font-size: 32px;
       font-weight: bold; cursor: pointer; background: rgba(0,0,0,0.5); width: 40px; height: 40px; border: none;
     }
+  /* Checkmark-ikoner i nederste højre hjørne af billede- og beskrivelsesfelt */
+  .field-check-btn {
+    position: absolute;
+    right: 4px;
+    bottom: 4px;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .field-check-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,0.45));
+  }
+  .m-desc-wrap {
+    position: relative;
+    width: 100%;
+  }
   </style>
 </head>
 <body>
@@ -366,13 +393,16 @@
             <div class="draft-img-box" id="draftImgBox" onclick="document.getElementById('draftImageInput').click()">
               <button type="button" class="draft-img-remove" title="Fjern billede" onclick="clearDraftImage(event)">&times;</button>
               <img id="draftImgPreview" class="preview-photo" src="" alt="" style="display:none;">
+              <button type="button" class="field-check-btn" id="modalImagesCheckBtn" title="Images status" onclick="toggleModalManualFlag(event, 'images_done')">
+                <img id="modalImagesCheckImg" src="https://lh3.googleusercontent.com/d/13Eqq5oakzTcGRsJ6JvHSneJ9Ra1NArtc" alt="Images status">
+              </button>
               <input type="file" id="draftImageInput" accept="image/*" style="display:none;" onchange="handleDraftImageChange(this)">
             </div>
           </div>
 
           <div class="draft-meta-col">
             <div class="m-field">
-              <label for="dTitle">Titel:</label>
+              <label for="dTitle">Title:</label>
               <input type="text" id="dTitle" class="m-input" placeholder="Listing title">
             </div>
 
@@ -414,7 +444,12 @@
 
         <div class="m-field">
           <label for="dDescription">Description:</label>
-          <textarea id="dDescription" class="m-textarea m-desc" placeholder="Description of article"></textarea>
+          <div class="m-desc-wrap">
+            <textarea id="dDescription" class="m-textarea m-desc" placeholder="Description of article"></textarea>
+            <button type="button" class="field-check-btn" id="modalDescCheckBtn" title="Description status" onclick="toggleModalManualFlag(event, 'description_done')">
+              <img id="modalDescCheckImg" src="https://lh3.googleusercontent.com/d/13Eqq5oakzTcGRsJ6JvHSneJ9Ra1NArtc" alt="Description status">
+            </button>
+          </div>
         </div>
 
         <div class="measures-grid" id="measuresGrid"></div>
@@ -505,10 +540,23 @@
       { name: "Entertainment", subs: ["Books", "Crafts", "Other"] }
     ];
 
+  const CHECKMARK_ICONS = {
+      falseId: "13Eqq5oakzTcGRsJ6JvHSneJ9Ra1NArtc",
+      trueId: "1kZaS2lS2dyOV4SKqr04eTK9byagUnsEv"
+    };
+
     let draftItems = [];
     let activeMissingField = "";
     let onlyAllComplete = false;
-    let modalState = { isEdit: false, cat: "", sub: "", imageBase64: "", imageCleared: false };
+    let modalState = {
+      isEdit: false,
+      cat: "",
+      sub: "",
+      imageBase64: "",
+      imageCleared: false,
+      hasExistingImage: false,
+      flags: { images_done: false, description_done: false }
+    };
 
     function isTrue(val) { return val === true || String(val).trim().toUpperCase() === "TRUE"; }
     function escapeHtml(str) {
@@ -921,11 +969,76 @@
       reader.readAsDataURL(file);
     }
 
+    function syncModalCheckmarkImages() {
+      const imgEl = document.getElementById("modalImagesCheckImg");
+      const descEl = document.getElementById("modalDescCheckImg");
+      if (imgEl) imgEl.src = gImg(modalState.flags.images_done ? CHECKMARK_ICONS.trueId : CHECKMARK_ICONS.falseId);
+      if (descEl) descEl.src = gImg(modalState.flags.description_done ? CHECKMARK_ICONS.trueId : CHECKMARK_ICONS.falseId);
+    }
+
+    function toggleModalManualFlag(e, key) {
+      if (e) e.stopPropagation();
+      modalState.flags[key] = !modalState.flags[key];
+      syncModalCheckmarkImages();
+    }
+
+    function isMeasureValueFilled(val) {
+      const v = String(val || "").trim();
+      return v !== "" && v.toLowerCase() !== "~xx cm";
+    }
+
+    function computeAutoFlagsFromModal() {
+      const titleDone = document.getElementById("dTitle").value.trim() !== "";
+      const brandDone = document.getElementById("dBrand").value.trim() !== "";
+      const sizeDone = document.getElementById("dSize").value.trim() !== "";
+      const weightDone = document.getElementById("dWeight").value.trim() !== "";
+
+      const checkedMeasures = MEASURE_FIELDS.filter(f => document.getElementById(`chk_${f.key}`).checked);
+      const measurementsDone = checkedMeasures.length > 0 && checkedMeasures.every(f => {
+        const val = document.getElementById(`val_${f.key}`).value;
+        return isMeasureValueFilled(val);
+      });
+
+      const materialsText = document.getElementById("dMaterials").value.trim();
+      const matCutOut = document.getElementById("matCutOutBottom").checked;
+      const matNoLabel = document.getElementById("matNoLabel").checked;
+      const materialsDone = Boolean(materialsText || matCutOut || matNoLabel);
+
+      return {
+        images_done: Boolean(modalState.flags.images_done),
+        title_done: titleDone,
+        brand_done: brandDone,
+        size_done: sizeDone,
+        weight_done: weightDone,
+        description_done: Boolean(modalState.flags.description_done),
+        measurements_done: measurementsDone,
+        materials_done: materialsDone
+      };
+    }
+
+    function bindModalAutoFlagListeners() {
+      const form = document.getElementById("draftForm");
+      if (!form || form.dataset.autoBound) return;
+      form.dataset.autoBound = "1";
+      form.addEventListener("input", () => computeAutoFlagsFromModal());
+      form.addEventListener("change", () => computeAutoFlagsFromModal());
+    }
+
     function openNewDraftModal() {
       resetModalFields();
-      modalState = { isEdit: false, cat: "", sub: "", imageBase64: "", imageCleared: false };
+      modalState = {
+        isEdit: false,
+        cat: "",
+        sub: "",
+        imageBase64: "",
+        imageCleared: false,
+        hasExistingImage: false,
+        flags: { images_done: false, description_done: false }
+      };
       updatePickerButtons();
       setDraftImagePreview("", false);
+      syncModalCheckmarkImages();
+      bindModalAutoFlagListeners();
       document.getElementById("draftModal").classList.add("show");
     }
 
@@ -950,16 +1063,24 @@
         cat: item.category || "",
         sub: item.subcategory || "",
         imageBase64: "",
-        imageCleared: false
+        imageCleared: false,
+        hasExistingImage: Boolean(item.image_id),
+        flags: {
+          images_done: isTrue(item.images_done),
+          description_done: isTrue(item.description_done)
+        }
       };
       updatePickerButtons();
       const url = item.image_id ? gImg(item.image_id) : "";
       setDraftImagePreview(url, Boolean(url));
+      syncModalCheckmarkImages();
+      bindModalAutoFlagListeners();
       document.getElementById("draftModal").classList.add("show");
     }
 
     function buildPayloadFromForm() {
       const weightRaw = document.getElementById("dWeight").value.trim();
+      const autoFlags = computeAutoFlagsFromModal();
       const formValues = {
         title: document.getElementById("dTitle").value.trim(),
         brand: document.getElementById("dBrand").value.trim(),
@@ -970,7 +1091,8 @@
         article_number: document.getElementById("dArticleNo").value.trim(),
         description: document.getElementById("dDescription").value,
         measurements: collectMeasurementsText(),
-        materials: collectMaterialsText()
+        materials: collectMaterialsText(),
+        ...autoFlags
       };
       const draftId = document.getElementById("editDraftId").value;
       return modalState.isEdit
