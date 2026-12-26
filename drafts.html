@@ -498,7 +498,17 @@
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzWrM7iN9Xwq1TFVDUmq-X8pms3F3kw1suDttXAFovz7yDSKzdCNgf3RtcEa0cJOsy4jg/exec";
     const gImg = (id) => `https://lh3.googleusercontent.com/d/${id}`;
-    const SEPARATOR = "———————————✧———————————";
+    const PLATFORM_SEPARATORS = {
+      Vinted: "—————————--✧--—————————",
+      Tradera: "—————————--•°•--—————————",
+      Tise: "—————————--✧--—————————"
+    };
+
+    const PLATFORM_FOOTERS = {
+      Vinted: "#️⃣🔎 Click #SamConradsen to set your own filters and sort through my profile for specific sizes, categories, brands, colors, price range, etc.",
+      Tradera: "",
+      Tise: "🔎 Click #SamConradsen and you can filter through my profile for specific sizes, categories, etc."
+    };
 
     const ICONS = {
       edit: "1sx0ZkMCQYtQo3ZnlUnVGVqvIDqcV8Oap",
@@ -798,23 +808,28 @@
       document.getElementById("dMaterials").value = rest.join("\n");
     }
 
-    function buildFormattedDraftText(item) {
+    function buildFormattedDraftText(item, platform = "Vinted") {
+      const separator = PLATFORM_SEPARATORS[platform] || PLATFORM_SEPARATORS.Vinted;
+      const footer = PLATFORM_FOOTERS[platform] || "";
       const desc = String(item.description || "").trim();
       const articleNo = String(item.article_number || "").trim();
       const meas = String(item.measurements || "").trim();
       const mats = String(item.materials || "").trim();
       const parts = [];
       if (desc) parts.push(desc + "\n");
-      if (articleNo) parts.push(`${SEPARATOR} \nArticle #: ${articleNo}`);
-      if (meas) parts.push(`${SEPARATOR} \n${meas}`);
-      if (mats) parts.push(`${SEPARATOR} \n${mats}`);
-      return parts.join("\n").trim();
+      if (articleNo) parts.push(`${separator}\nArticle #: ${articleNo}`);
+      if (meas) parts.push(`${separator}\n${meas}`);
+      if (mats) parts.push(`${separator}\n${mats}`);
+      let result = parts.join("\n").trim();
+      if (footer) result += `\n\n${footer}`;
+      return result;
     }
 
     async function copyDraftForPlatform(draftId, platform) {
       const item = draftItems.find(i => String(i.draft_id) === String(draftId));
       if (!item) return;
-      const text = buildFormattedDraftText(item);
+      const text = buildFormattedDraftText(item, platform);
+
       if (!text) { showToast("Ingen tekst at kopiere"); return; }
       try {
         await navigator.clipboard.writeText(text);
@@ -967,16 +982,49 @@
       setDraftImagePreview("", false);
     }
 
-    function handleDraftImageChange(input) {
+    function compressImageFileToDataUrl(file, maxWidth = 1000, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("Kunne ikke læse filen."));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("Kunne ikke afkode billedet."));
+          img.onload = () => {
+            const scale = img.width > maxWidth ? (maxWidth / img.width) : 1;
+            const targetW = Math.max(1, Math.round(img.width * scale));
+            const targetH = Math.max(1, Math.round(img.height * scale));
+
+            const canvas = document.createElement("canvas");
+            canvas.width = targetW;
+            canvas.height = targetH;
+            const ctx = canvas.getContext("2d", { alpha: false });
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, targetW, targetH);
+            ctx.drawImage(img, 0, 0, targetW, targetH);
+
+            let out = canvas.toDataURL("image/jpeg", quality);
+            if (out.length > 2500000) {
+              out = canvas.toDataURL("image/jpeg", 0.55);
+            }
+            resolve(out);
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleDraftImageChange(input) {
       const file = input.files && input.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        modalState.imageBase64 = reader.result;
+      try {
+        const compressedDataUrl = await compressImageFileToDataUrl(file, 1200, 0.82);
+        modalState.imageBase64 = compressedDataUrl;
         modalState.imageCleared = false;
-        setDraftImagePreview(reader.result, true);
-      };
-      reader.readAsDataURL(file);
+        setDraftImagePreview(compressedDataUrl, true);
+      } catch (err) {
+        alert("Fejl ved billedbehandling: " + err.message);
+      }
     }
 
     function syncModalCheckmarkImages() {
@@ -1115,11 +1163,43 @@
       const btn = document.getElementById("draftSubmitBtn");
       btn.disabled = true;
       btn.innerText = "Saving...";
+      const t0 = performance.now();
       try {
-        await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify(buildPayloadFromForm()) });
+        const payload = buildPayloadFromForm();
+        const bodyStr = JSON.stringify(payload);
+        if (bodyStr.length > 8000000) {
+          throw new Error(`Payload for stor (${(bodyStr.length / 1048576).toFixed(1)} MB). Vælg et mindre billede.`);
+        }
+        const res = await fetch(SCRIPT_URL, { method: "POST", body: bodyStr });
+        const rawText = await res.text();
+        let data = {};
+        try { data = JSON.parse(rawText); } catch (_) {}
+
+        const draftId = document.getElementById("editDraftId").value;
+        if (modalState.isEdit && draftId) {
+          const idx = draftItems.findIndex(i => String(i.draft_id) === String(draftId));
+          if (idx !== -1) {
+            draftItems[idx] = {
+              ...draftItems[idx],
+              ...payload.form,
+              image_id: data.image_id || (payload.clearImage ? "" : draftItems[idx].image_id)
+            };
+          }
+          filterGrid();
+        } else if (data && data.draft_id) {
+          draftItems.push({
+            draft_id: data.draft_id,
+            ...payload.form,
+            image_id: data.image_id || ""
+          });
+          filterGrid();
+        } else {
+          await loadDrafts();
+        }
+
         closeModal("draftModal");
-        await loadDrafts();
-        showToast("Draft gemt");
+        const sec = ((performance.now() - t0) / 1000).toFixed(1);
+        showToast(`Draft gemt (${sec}s)`);
       } catch (err) {
         alert("Fejl ved gem: " + err.message);
       } finally {
@@ -1136,30 +1216,24 @@
         await fetch(SCRIPT_URL, {
           method: "POST",
           body: JSON.stringify({
-            action: "upload",
+            action: "uploadActive",
             form: {
-              name: formValues.title,
+              title: formValues.title,
               brand: formValues.brand,
               category: formValues.category,
-              subCategory: formValues.subcategory,
+              subcategory: formValues.subcategory,
               size: formValues.size,
-              description: buildFormattedDraftText({
-                description: formValues.description,
-                article_number: formValues.article_number,
-                measurements: formValues.measurements,
-                materials: formValues.materials
-              }),
-              reselling: true,
-              sold: false
+              weight: formValues.weight
             },
             image: modalState.imageBase64 || ""
           })
         });
         if (draftId) {
-          await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: "deleteDraft", draft_id: draftId }) });
+          draftItems = draftItems.filter(i => String(i.draft_id) !== String(draftId));
+          filterGrid();
+          fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: "deleteDraft", draft_id: draftId }) }).catch(() => {});
         }
         closeModal("draftModal");
-        await loadDrafts();
         showToast("Flyttet til Active articles");
       } catch (err) {
         alert("Fejl ved Make active: " + err.message);
