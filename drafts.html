@@ -31,13 +31,36 @@
     }
     .mobile-title { display: none; }
     .header-left-area { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
-    .filter-bar-inline { display: flex; gap: 5px; flex: 1; max-width: 480px; align-items: center; }
+    .filter-bar-inline { position: relative; display: flex; gap: 5px; flex: 1; max-width: 480px; align-items: center; }
     .filter-bar-inline input#searchInput {
       padding: 0 10px; border: 1px solid #444; background: #141416; color: #fff;
       font-size: 12.5px; flex: 1; min-width: 0; height: 32px; outline: none;
     }
     .filter-bar-inline input#searchInput:focus { border-color: #4287F5; }
-    .desk-search-icon { width: 32px; height: 32px; object-fit: contain; flex-shrink: 0; display: block; }
+    .search-menu-btn {
+      width: 32px; height: 32px; padding: 0; border: 1px solid #444; background: #141416;
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
+    }
+    .search-menu-btn img { width: 28px; height: 28px; object-fit: contain; display: block; }
+    .search-menu-btn.active { border-color: #4287F5; background: #1f2430; }
+
+    /* MISSING / COMPLETE FILTER DROPDOWN */
+    .missing-dropdown-panel {
+      display: none; position: fixed; top: 42px; z-index: 9999;
+      background: #141416; border: 1px solid #555; padding: 6px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.92);
+    }
+    .missing-dropdown-panel.show { display: block; }
+    .missing-grid {
+      display: grid; grid-template-columns: repeat(2, 48px); gap: 6px;
+    }
+    .missing-btn {
+      width: 48px; height: 48px; padding: 2px; border: 2px solid transparent;
+      background: #1d1d21; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .missing-btn:hover { border-color: #888; background: #26262c; }
+    .missing-btn.active { border-color: #4287F5; background: #233048; }
+    .missing-btn img { width: 100%; height: 100%; object-fit: contain; display: block; }
 
     .header-buttons { display: flex; align-items: center; gap: 8px; flex-shrink: 0; justify-self: end; }
     .nav-btn {
@@ -48,29 +71,6 @@
     }
     .nav-btn.btn-upload { background: #4287F5 !important; color: #fff !important; }
 
-    .dropdown-toggle-btn {
-      background: #141416; color: #fff; border: 1px solid #444; padding: 0 12px; font-family: inherit; font-weight: 600;
-      height: 32px; cursor: pointer; font-size: 12px; display: flex; align-items: center; gap: 6px; white-space: nowrap;
-    }
-    .dropdown-panel {
-      display: none; position: fixed; top: 52px; right: 20px;
-      background: #181818; border: 1px solid #555; width: 340px; max-height: 480px;
-      overflow-y: auto; z-index: 9999; box-shadow: 0 10px 30px rgba(0,0,0,0.9); text-align: left !important;
-    }
-    .dropdown-panel.show { display: block; }
-    .dropdown-header { font-size: 11px; font-weight: bold; color: #aaa; border-bottom: 1px solid #333; padding: 10px 12px; }
-    .cat-item-row { display: flex; align-items: center; padding: 10px 12px; cursor: pointer; font-size: 12px; border-bottom: 1px solid #2a2a2a; color: #fff; background: #181818; width: 100%; }
-    .cat-item-row:hover { background: #222; }
-    .cat-left-group { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
-    .cat-item-row input[type="checkbox"], .sub-item-row input[type="checkbox"] { width: 16px !important; height: 16px !important; accent-color: #fff; cursor: pointer; }
-    .cat-name { flex: 1; font-weight: bold; }
-    .count-badge { color: #888; font-weight: normal; font-size: 10px; margin-left: 4px; }
-    .cat-arrow { color: #aaa; font-size: 10px; padding-left: 10px; }
-    .sub-panel { display: none; background: #121212; border-bottom: 1px solid #2a2a2a; padding: 4px 0; width: 100%; }
-    .sub-panel.show { display: block; }
-    .sub-item-row { display: flex; align-items: center; gap: 10px; padding: 8px 12px 8px 30px !important; font-size: 11px; color: #ddd; width: 100%; }
-    .sub-name { flex: 1; color: #ccc; }
-
     .mobile-search-dropdown {
       display: none; width: 100%; margin: 0 0 8px 0; background: rgba(0,0,0,0.85);
       padding: 8px 10px; border: 1px solid #333; position: relative; z-index: 999;
@@ -80,7 +80,6 @@
       flex: 1; min-width: 0; height: 34px; padding: 0 10px; background: #141416;
       border: 1px solid #4287F5; color: #fff; font-size: 13px; outline: none;
     }
-    .mobile-search-dropdown .dropdown-toggle-btn { height: 34px; }
     .mobile-action-icons { display: none; gap: 5px; align-items: center; }
     .mobile-icon-btn {
       background: transparent; border: none; width: 27px; height: 27px;
@@ -99,11 +98,10 @@
       }
       .desktop-title { display: none; }
       .mobile-title { display: block; font-family: var(--avant-font); font-size: 16pt; font-weight: 600; color: #fff; line-height: 1; }
-      .filter-bar-inline, #desktopCatBtn { display: none !important; }
+      .filter-bar-inline { display: none !important; }
       .header-buttons { gap: 5px; }
       .nav-btn { padding: 0 7px; font-size: 11px; font-family: var(--avant-font); font-weight: 700; height: 27px; line-height: 1; }
       .mobile-action-icons { display: flex; }
-      .dropdown-panel { top: 37px; left: 0; right: 0; width: 100vw; max-height: calc(100vh - 80px); border-left: none; border-right: none; }
     }
 
     /* GRID & ITEM CARDS */
@@ -126,16 +124,20 @@
       width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(85%); cursor: zoom-in;
     }
 
+    /* INGEN BAGGRUND BAG TRUE/FALSE-IKONERNE */
     .draft-status-bar {
       position: absolute; left: 0; right: 0; bottom: 0;
       display: grid; grid-template-columns: repeat(8, 1fr); gap: 0;
-      background: rgba(0, 0, 0, 0.55); z-index: 15;
+      background: transparent; z-index: 15;
     }
     .status-icon-btn {
-      background: transparent; border: none; padding: 2px; cursor: pointer;
+      background: transparent; border: none; padding: 1px; cursor: pointer;
       display: flex; align-items: center; justify-content: center; aspect-ratio: 1 / 1;
     }
-    .status-icon-btn img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .status-icon-btn img {
+      width: 100%; height: 100%; object-fit: contain; display: block;
+      filter: drop-shadow(0 1px 2px rgba(0,0,0,0.85));
+    }
 
     /* BUND-RÆKKE: Vinted, Tradera, Tise og Edit */
     .info-box {
@@ -318,8 +320,10 @@
 
     <div class="header-left-area">
       <div class="filter-bar-inline">
-        <input type="text" id="searchInput" placeholder="Søg i titel, mærke, størrelse, artikel #..." oninput="filterGrid()">
-        <img class="desk-search-icon" src="https://lh3.googleusercontent.com/d/1faEOwLGVnkxgLWoLzLC7JP-Hk9Kjhupa" alt="Søg">
+        <input type="text" id="searchInput" placeholder="Søg i mærke, størrelse, vægt, mål, materiale .." oninput="filterGrid()">
+        <button type="button" class="search-menu-btn" id="desktopSearchMenuBtn" title="Filtrer efter manglende punkter" onclick="toggleMissingMenu(event)">
+          <img src="https://lh3.googleusercontent.com/d/1M3OjUdvgS1kGoSfqTWEl-CAFH-IRYec5" alt="Søg og filtre">
+        </button>
       </div>
     </div>
 
@@ -330,22 +334,23 @@
         </button>
       </div>
 
-      <button type="button" class="dropdown-toggle-btn" id="desktopCatBtn" onclick="toggleCategoryMenu(event)">Vælg kategorier &or;</button>
-      <button type="button" class="nav-btn btn-upload" onclick="openNewDraftModal()"><span class="lbl-desk">+ Add draft</span><span class="lbl-mob">+ Add</span></button>
-      <a class="nav-btn" href="index.html"><span class="lbl-desk">Active articles &rarr;</span><span class="lbl-mob">Active</span></a>
-      <a class="nav-btn" href="sold.html"><span class="lbl-desk">Sold articles &rarr;</span><span class="lbl-mob">Sold</span></a>
-      <a class="nav-btn" href="purchased.html"><span class="lbl-desk">Purchased articles &#8674;</span><span class="lbl-mob">Purchased</span></a>
+      <button type="button" class="nav-btn btn-upload" onclick="openNewDraftModal()"><span class="lbl-desk">+ New draft</span><span class="lbl-mob">+ New</span></button>
+      <a class="nav-btn" href="index.html"><span class="lbl-desk">Active</span><span class="lbl-mob">Active</span></a>
+      <a class="nav-btn" href="sold.html"><span class="lbl-desk">Sold</span><span class="lbl-mob">Sold</span></a>
+      <a class="nav-btn" href="purchased.html"><span class="lbl-desk">Purchased</span><span class="lbl-mob">Purchased</span></a>
     </div>
   </header>
 
-  <div class="dropdown-panel" id="categoryDropdownPanel">
-    <div class="dropdown-header">Filter efter kategori / underkategori</div>
-    <div id="categoryCheckboxesContainer"></div>
+  <!-- MISSING / COMPLETE FILTER MENU -->
+  <div class="missing-dropdown-panel" id="missingDropdownPanel" onclick="event.stopPropagation()">
+    <div class="missing-grid" id="missingMenuGrid"></div>
   </div>
 
   <div class="mobile-search-dropdown" id="mobileSearchDropdown">
-    <input type="text" id="mobileSearchInput" placeholder="Søg i titel, mærke, størrelse..." oninput="syncSearch(this.value)">
-    <button type="button" class="dropdown-toggle-btn" id="mobileCatBtn" onclick="toggleCategoryMenu(event)">Kategorier &or;</button>
+    <input type="text" id="mobileSearchInput" placeholder="Søg i mærke, størrelse, vægt, mål, materiale .." oninput="syncSearch(this.value)">
+    <button type="button" class="search-menu-btn" id="mobileSearchMenuBtn" title="Filtrer efter manglende punkter" onclick="toggleMissingMenu(event)">
+      <img src="https://lh3.googleusercontent.com/d/1M3OjUdvgS1kGoSfqTWEl-CAFH-IRYec5" alt="Filtre">
+    </button>
   </div>
 
   <div class="grid" id="draftsContainer">Indlæser drafts...</div>
@@ -454,18 +459,20 @@
       edit: "1sx0ZkMCQYtQo3ZnlUnVGVqvIDqcV8Oap",
       vinted: "1GpSK_dcB-J9FZGTVWjVYQxb1FLva6VjP",
       tradera: "1STbCVKc80y5v7uOPmjQRXMFUsCFfD8nv",
-      tise: "1R4VZil5Iogb3ozryertDR1MgAQLUg4tB"
+      tise: "1R4VZil5Iogb3ozryertDR1MgAQLUg4tB",
+      resetShown: "1NEwqVl_c2dqJbNyTrl9dEX7a0sIUqxjq",
+      allComplete: "1o851baF_oUwME7FCZqKi6ZSZoJ0drh0m"
     };
 
     const STATUS_META = [
-      { key: "images_done",       label: "Images",       falseId: "12LrLWtM0ki7uSzhIiYfOA-eUR7B-d3S2", trueId: "1rYETjIcKFY41wgmSq6-YkQtQIJ-P-XZ-" },
-      { key: "title_done",        label: "Title",        falseId: "1ykiR6aqxkYLAaQepKbVlbGwjfELpq-IV", trueId: "1x6GPHnsMtKpXtj8ee4FoBBKVncSg13Wr" },
-      { key: "brand_done",        label: "Brand",        falseId: "115cPcUQq8qM02tWLr8HuidLIfobZbY7u", trueId: "1BG--l7q_q_ihrPht0nF0H4-KjPR-tW1u" },
-      { key: "size_done",         label: "Size",         falseId: "1w5DJeolV4BaTW6YX_fS0o4ox9JQ7sb4Q", trueId: "1JyufoW5UdUqKFGNMMS2MkxKKWhJMPoGj" },
-      { key: "weight_done",       label: "Weight",       falseId: "1-F8_mB5JVtnE3SBtf1Dj1FrbddimhwwR", trueId: "1btrRImRR_atmoXL72Lm77mzrjWIPMuX4" },
-      { key: "description_done",  label: "Description",  falseId: "1FAt_ohEVgLC8GmXhzrq3hh-Ghcv_2PSD", trueId: "1fA1nJS7NYDbZsVc7-dFxGB1o6Mc6iFIT" },
-      { key: "measurements_done", label: "Measurements", falseId: "1PWhpeQhy1ksvJ3-XHcti0uX7_DwhEhe1", trueId: "18w0eSpwkvOU6Bphc5-c_rL1dcj1o9pzg" },
-      { key: "materials_done",    label: "Materials",    falseId: "1vFcQevSJdCWczZMr9smUuFrRhh_HrfCo", trueId: "1ZJrKeIsjwIryZ-H9HGmvL9AzonmvMfjs" }
+      { key: "images_done",       label: "Images",       falseId: "12LrLWtM0ki7uSzhIiYfOA-eUR7B-d3S2", trueId: "1rYETjIcKFY41wgmSq6-YkQtQIJ-P-XZ-", missingId: "1rn9d03UUnrzKcQFrswMOHHGtMQUn0jwO" },
+      { key: "title_done",        label: "Title",        falseId: "1ykiR6aqxkYLAaQepKbVlbGwjfELpq-IV", trueId: "1x6GPHnsMtKpXtj8ee4FoBBKVncSg13Wr", missingId: "1GctOn0KfciCRNFmd-Ym41xB7H1VXHOXK" },
+      { key: "brand_done",        label: "Brand",        falseId: "115cPcUQq8qM02tWLr8HuidLIfobZbY7u", trueId: "1BG--l7q_q_ihrPht0nF0H4-KjPR-tW1u", missingId: "1EvbDPqf-c61DFwPJpeOuN0IC3kKgolpc" },
+      { key: "size_done",         label: "Size",         falseId: "1w5DJeolV4BaTW6YX_fS0o4ox9JQ7sb4Q", trueId: "1JyufoW5UdUqKFGNMMS2MkxKKWhJMPoGj", missingId: "1kR5ZMO8vjHoZ9E2HpeNuc5W13r93jaDj" },
+      { key: "weight_done",       label: "Weight",       falseId: "1-F8_mB5JVtnE3SBtf1Dj1FrbddimhwwR", trueId: "1btrRImRR_atmoXL72Lm77mzrjWIPMuX4", missingId: "1F7vk1l1entwx8CjCM_yYCiF8p9TanbF0" },
+      { key: "description_done",  label: "Description",  falseId: "1FAt_ohEVgLC8GmXhzrq3hh-Ghcv_2PSD", trueId: "1fA1nJS7NYDbZsVc7-dFxGB1o6Mc6iFIT", missingId: "1PudXK-n8DWZWaK67buez2gpvf1nGs6QB" },
+      { key: "measurements_done", label: "Measurements", falseId: "1PWhpeQhy1ksvJ3-XHcti0uX7_DwhEhe1", trueId: "18w0eSpwkvOU6Bphc5-c_rL1dcj1o9pzg", missingId: "1_mwjgys-9-W7Sg7T0MLWFqaaAwxEcfxk" },
+      { key: "materials_done",    label: "Materials",    falseId: "1vFcQevSJdCWczZMr9smUuFrRhh_HrfCo", trueId: "1ZJrKeIsjwIryZ-H9HGmvL9AzonmvMfjs", missingId: "1thblc4XVl_4Mu80yBkX0qiY2bhTkSSDT" }
     ];
 
     const MEASURE_FIELDS = [
@@ -499,6 +506,8 @@
     ];
 
     let draftItems = [];
+    let activeMissingField = "";
+    let onlyAllComplete = false;
     let modalState = { isEdit: false, cat: "", sub: "", imageBase64: "", imageCleared: false };
 
     function isTrue(val) { return val === true || String(val).trim().toUpperCase() === "TRUE"; }
@@ -513,6 +522,73 @@
       el.classList.add("show");
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    function buildMissingMenu() {
+      const grid = document.getElementById("missingMenuGrid");
+      const buttons = STATUS_META.map(st => `
+        <button type="button" class="missing-btn" data-missing="${st.key}" title="Mangler ${st.label}" onclick="setMissingFilter('${st.key}')">
+          <img src="${gImg(st.missingId)}" alt="Mangler ${st.label}">
+        </button>
+      `);
+      buttons.push(`
+        <button type="button" class="missing-btn" id="resetShownBtn" title="Reset (vis alle drafts)" onclick="resetMissingFilters()">
+          <img src="${gImg(ICONS.resetShown)}" alt="Reset">
+        </button>
+        <button type="button" class="missing-btn" id="allCompleteBtn" title="All complete (klar til upload)" onclick="toggleAllCompleteFilter()">
+          <img src="${gImg(ICONS.allComplete)}" alt="All complete">
+        </button>
+      `);
+      grid.innerHTML = buttons.join("");
+      syncMissingMenuActiveState();
+    }
+
+    function syncMissingMenuActiveState() {
+      document.querySelectorAll(".missing-btn[data-missing]").forEach(btn => {
+        btn.classList.toggle("active", !onlyAllComplete && activeMissingField === btn.dataset.missing);
+      });
+      const completeBtn = document.getElementById("allCompleteBtn");
+      if (completeBtn) completeBtn.classList.toggle("active", onlyAllComplete);
+      const anyFilter = Boolean(activeMissingField || onlyAllComplete);
+      document.getElementById("desktopSearchMenuBtn").classList.toggle("active", anyFilter);
+      const mobBtn = document.getElementById("mobileSearchMenuBtn");
+      if (mobBtn) mobBtn.classList.toggle("active", anyFilter);
+    }
+
+    function toggleMissingMenu(event) {
+      if (event) event.stopPropagation();
+      const panel = document.getElementById("missingDropdownPanel");
+      const anchor = (window.innerWidth <= 768)
+        ? document.getElementById("mobileSearchMenuBtn")
+        : document.getElementById("desktopSearchMenuBtn");
+      if (anchor) {
+        const rect = anchor.getBoundingClientRect();
+        panel.style.top = (rect.bottom + 4) + "px";
+        panel.style.left = Math.max(8, rect.right - panel.offsetWidth) + "px";
+      }
+      panel.classList.toggle("show");
+    }
+
+    function setMissingFilter(key) {
+      onlyAllComplete = false;
+      activeMissingField = (activeMissingField === key) ? "" : key;
+      syncMissingMenuActiveState();
+      filterGrid();
+    }
+
+    function toggleAllCompleteFilter() {
+      activeMissingField = "";
+      onlyAllComplete = !onlyAllComplete;
+      syncMissingMenuActiveState();
+      filterGrid();
+    }
+
+    function resetMissingFilters() {
+      activeMissingField = "";
+      onlyAllComplete = false;
+      syncMissingMenuActiveState();
+      filterGrid();
+      showToast("Viser alle drafts");
     }
 
     function buildMeasuresGrid() {
@@ -700,75 +776,15 @@
       try {
         const res = await fetch(SCRIPT_URL + "?action=drafts", { redirect: "follow" });
         draftItems = JSON.parse(await res.text());
-        buildCategoryMenu();
         filterGrid();
       } catch (err) {
         document.getElementById("draftsContainer").innerHTML = "<p>Fejl ved indlæsning af drafts.</p>";
       }
     }
 
-    function buildCategoryMenu() {
-      const container = document.getElementById("categoryCheckboxesContainer");
-      if (!container) return;
-      container.innerHTML = categoriesData.map((cat, cIdx) => {
-        const catCount = draftItems.filter(i => String(i.category || "").trim().toLowerCase() === cat.name.toLowerCase()).length;
-        return `
-          <div>
-            <div class="cat-item-row" onclick="toggleSubPanel(${cIdx})">
-              <div class="cat-left-group">
-                <input type="checkbox" class="cat-cb" value="${cat.name}" onchange="filterGrid()" onclick="event.stopPropagation()">
-                <div class="cat-name">${cat.name} <span class="count-badge">(${catCount})</span></div>
-              </div>
-              <div class="cat-arrow" id="arrow_${cIdx}">▼</div>
-            </div>
-            <div class="sub-panel" id="subPanel_${cIdx}">
-              ${cat.subs.map(sub => {
-                const subCount = draftItems.filter(i =>
-                  String(i.category || "").trim().toLowerCase() === cat.name.toLowerCase() &&
-                  String(i.subcategory || "").trim().toLowerCase() === sub.toLowerCase()
-                ).length;
-                return `
-                  <div class="sub-item-row" onclick="event.stopPropagation()">
-                    <input type="checkbox" class="sub-cb" data-category="${cat.name}" value="${sub}" onchange="filterGrid()">
-                    <div class="sub-name">${sub} <span class="count-badge">(${subCount})</span></div>
-                  </div>
-                `;
-              }).join("")}
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function toggleSubPanel(idx) {
-      const panel = document.getElementById(`subPanel_${idx}`);
-      const arrow = document.getElementById(`arrow_${idx}`);
-      if (panel) panel.classList.toggle("show");
-      if (arrow) arrow.innerText = panel && panel.classList.contains("show") ? "▲" : "▼";
-    }
-
-    function toggleCategoryMenu(event) {
-      if (event) event.stopPropagation();
-      const panel = document.getElementById("categoryDropdownPanel");
-      const deskBtn = document.getElementById("desktopCatBtn");
-      if (deskBtn && deskBtn.offsetParent !== null) {
-        const rect = deskBtn.getBoundingClientRect();
-        panel.style.top = rect.bottom + "px";
-        panel.style.left = "auto";
-        panel.style.right = (window.innerWidth - rect.right) + "px";
-      } else {
-        const drawer = document.getElementById("mobileSearchDropdown");
-        const anchor = (drawer && drawer.classList.contains("show")) ? drawer : document.querySelector("header");
-        panel.style.top = anchor.getBoundingClientRect().bottom + "px";
-        panel.style.left = "0";
-        panel.style.right = "0";
-      }
-      panel.classList.toggle("show");
-    }
-
     function toggleMobileSearch(e) {
       e.stopPropagation();
-      document.getElementById("categoryDropdownPanel").classList.remove("show");
+      document.getElementById("missingDropdownPanel").classList.remove("show");
       const drop = document.getElementById("mobileSearchDropdown");
       drop.classList.toggle("show");
       if (drop.classList.contains("show")) document.getElementById("mobileSearchInput").focus();
@@ -781,18 +797,20 @@
 
     function filterGrid() {
       const q = document.getElementById("searchInput").value.toLowerCase();
-      const selectedCats = Array.from(document.querySelectorAll(".cat-cb:checked")).map(cb => cb.value);
-      const selectedSubs = Array.from(document.querySelectorAll(".sub-cb:checked")).map(cb => cb.value);
 
       const filtered = draftItems.filter(item => {
-        const matchesCat = selectedCats.length === 0 || selectedCats.includes(item.category);
-        const matchesSub = selectedSubs.length === 0 || selectedSubs.includes(item.subcategory);
         let matchesQuery = true;
         if (q) {
-          const hay = `${item.title} ${item.brand} ${item.size} ${item.article_number || ""} ${item.subcategory} #${item.draft_id}`.toLowerCase();
+          const hay = `${item.title} ${item.brand} ${item.size} ${item.weight || ""} ${item.measurements || ""} ${item.materials || ""} ${item.article_number || ""} ${item.subcategory} #${item.draft_id}`.toLowerCase();
           matchesQuery = hay.includes(q);
         }
-        return matchesCat && matchesSub && matchesQuery;
+        let matchesStatus = true;
+        if (onlyAllComplete) {
+          matchesStatus = STATUS_META.every(st => isTrue(item[st.key]));
+        } else if (activeMissingField) {
+          matchesStatus = !isTrue(item[activeMissingField]);
+        }
+        return matchesQuery && matchesStatus;
       });
       renderGrid(filtered);
     }
@@ -1034,15 +1052,16 @@
       if (!e.target.closest("#subSelectBtn") && !e.target.closest("#subDropdownList")) {
         document.getElementById("subDropdownList").classList.remove("open");
       }
-      if (!e.target.closest(".dropdown-panel") && !e.target.closest("#desktopCatBtn") && !e.target.closest("#mobileCatBtn")) {
-        document.getElementById("categoryDropdownPanel").classList.remove("show");
+      if (!e.target.closest("#missingDropdownPanel") && !e.target.closest("#desktopSearchMenuBtn") && !e.target.closest("#mobileSearchMenuBtn")) {
+        document.getElementById("missingDropdownPanel").classList.remove("show");
       }
-      if (!e.target.closest(".mobile-search-dropdown") && !e.target.closest(".mobile-icon-btn") && !e.target.closest(".dropdown-panel")) {
+      if (!e.target.closest(".mobile-search-dropdown") && !e.target.closest(".mobile-icon-btn")) {
         document.getElementById("mobileSearchDropdown").classList.remove("show");
       }
     });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
 
+    buildMissingMenu();
     buildMeasuresGrid();
     window.onload = loadDrafts;
   </script>
