@@ -414,8 +414,8 @@
 
     <div class="header-buttons">
       <div class="mobile-action-icons">
-        <button type="button" class="mobile-icon-btn" onclick="toggleMobileSearch(event)" title="Søg">
-          <img src="https://lh3.googleusercontent.com/d/1M3OjUdvgS1kGoSfqTWEl-CAFH-IRYec5" alt="Søg">
+        <button type="button" class="mobile-icon-btn" id="mobileSearchMenuBtn" onclick="toggleMissingMenu(event)" title="Filtrer efter manglende punkter">
+          <img src="https://lh3.googleusercontent.com/d/1M3OjUdvgS1kGoSfqTWEl-CAFH-IRYec5" alt="Filtre">
         </button>
       </div>
 
@@ -431,13 +431,7 @@
     <div class="missing-grid" id="missingMenuGrid"></div>
   </div>
 
-  <div class="mobile-search-dropdown" id="mobileSearchDropdown">
-    <input type="text" id="mobileSearchInput" placeholder="Søg i mærke, størrelse, vægt, mål, materiale .." oninput="syncSearch(this.value)">
-    <button type="button" class="search-menu-btn" id="mobileSearchMenuBtn" title="Filtrer efter manglende punkter" onclick="toggleMissingMenu(event)">
-      <img src="https://lh3.googleusercontent.com/d/1M3OjUdvgS1kGoSfqTWEl-CAFH-IRYec5" alt="Filtre">
-    </button>
-  </div>
-
+  
   <div class="grid" id="draftsContainer">Indlæser drafts...</div>
 
   <div class="modal" id="draftModal" onclick="handleDraftBackdropClick(event)">
@@ -716,17 +710,24 @@
     }
 
     function toggleMissingMenu(event) {
-      if (event) event.stopPropagation();
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
       const panel = document.getElementById("missingDropdownPanel");
+      const willShow = !panel.classList.contains("show");
+      panel.classList.toggle("show", willShow);
+      if (!willShow) return;
       const anchor = (window.innerWidth <= 768)
         ? document.getElementById("mobileSearchMenuBtn")
         : document.getElementById("desktopSearchMenuBtn");
       if (anchor) {
         const rect = anchor.getBoundingClientRect();
+        const w = panel.getBoundingClientRect().width || panel.offsetWidth || 114;
+        const left = Math.min(Math.max(8, rect.right - w), window.innerWidth - w - 8);
         panel.style.top = (rect.bottom + 4) + "px";
-        panel.style.left = Math.max(8, rect.right - panel.offsetWidth) + "px";
+        panel.style.left = Math.max(8, left) + "px";
       }
-      panel.classList.toggle("show");
     }
 
     function setMissingFilter(key) {
