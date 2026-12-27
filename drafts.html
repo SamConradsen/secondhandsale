@@ -177,8 +177,10 @@
     .draft-modal-card {
       background: #ffffff; color: #111111; width: 560px; max-width: 98vw;
       padding: 14px 16px; box-shadow: 0 12px 35px rgba(0,0,0,0.85);
-      display: flex; flex-direction: column; gap: 7px; overflow: visible;
+      display: flex; flex-direction: column; gap: 7px; overflow: hidden;
     }
+    .draft-top-grid > * { min-width: 0; }
+    .m-row-3 > * { min-width: 0; }
 
     .draft-top-grid {
       display: grid; grid-template-columns: 112px 1fr; gap: 10px; align-items: start;
@@ -235,6 +237,7 @@
       max-height: 224px; overflow-y: auto; z-index: 500;
       box-shadow: 0 6px 14px rgba(0,0,0,0.18);
     }
+    
     .m-dropdown-list.open { display: block; }
     .m-dropdown-item {
       padding: 4px 8px; font-size: 11.5px; color: #555; cursor: pointer;
@@ -295,6 +298,13 @@
     .material-checks-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 4px; }
 
     @media (max-width: 600px) {
+      .m-row-2 {
+        grid-template-columns: 1fr;
+        gap: 5px;
+      }
+      .m-row-2 .m-field {
+        min-width: 0;
+      }
       .measures-grid {
         grid-template-columns: 1fr;
         gap: 6px;
@@ -405,7 +415,7 @@
 
   <div class="grid" id="draftsContainer">Indlæser drafts...</div>
 
-  <div class="modal" id="draftModal" onclick="if(event.target === this) closeModal('draftModal')">
+  <div class="modal" id="draftModal" onclick="handleDraftBackdropClick(event)">
     <div class="draft-modal-card">
       <form id="draftForm" onsubmit="handleDraftSubmit(event)" style="display:flex; flex-direction:column; gap:7px;">
         <input type="hidden" id="editDraftId">
@@ -581,6 +591,7 @@
     let draftItems = [];
     let activeMissingField = "";
     let onlyAllComplete = false;
+    let draftSnapshot = "";
     let modalState = {
       isEdit: false,
       cat: "",
@@ -590,6 +601,43 @@
       hasExistingImage: false,
       flags: { images_done: false, description_done: false }
     };
+
+    function getDraftModalSnapshot() {
+      const measures = MEASURE_FIELDS.map(f => ({
+        chk: document.getElementById(`chk_${f.key}`).checked,
+        val: document.getElementById(`val_${f.key}`).value
+      }));
+      return JSON.stringify({
+        title: document.getElementById("dTitle").value,
+        brand: document.getElementById("dBrand").value,
+        size: document.getElementById("dSize").value,
+        weight: document.getElementById("dWeight").value,
+        articleNo: document.getElementById("dArticleNo").value,
+        description: document.getElementById("dDescription").value,
+        materials: document.getElementById("dMaterials").value,
+        matCutOut: document.getElementById("matCutOutBottom").checked,
+        matNoLabel: document.getElementById("matNoLabel").checked,
+        visualCheck: document.getElementById("measureVisualCheck").checked,
+        measures,
+        cat: modalState.cat,
+        sub: modalState.sub,
+        imageBase64: modalState.imageBase64,
+        imageCleared: modalState.imageCleared,
+        flags: { ...modalState.flags }
+      });
+    }
+
+    function hasDraftModalChanges() {
+      return getDraftModalSnapshot() !== draftSnapshot;
+    }
+
+    function handleDraftBackdropClick(event) {
+      if (event.target !== event.currentTarget) return;
+      if (hasDraftModalChanges()) {
+        if (!confirm("Du har ugemte ændringer. Vil du lukke uden at gemme?")) return;
+      }
+      closeModal("draftModal");
+    }
 
     function isTrue(val) { return val === true || String(val).trim().toUpperCase() === "TRUE"; }
     function escapeHtml(str) {
@@ -1112,6 +1160,7 @@
       setDraftImagePreview("", false);
       syncModalCheckmarkImages();
       bindModalAutoFlagListeners();
+      draftSnapshot = getDraftModalSnapshot();
       document.getElementById("draftModal").classList.add("show");
     }
 
@@ -1148,6 +1197,7 @@
       setDraftImagePreview(url, Boolean(url));
       syncModalCheckmarkImages();
       bindModalAutoFlagListeners();
+      draftSnapshot = getDraftModalSnapshot();
       document.getElementById("draftModal").classList.add("show");
     }
 
