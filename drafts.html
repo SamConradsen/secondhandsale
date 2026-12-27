@@ -814,9 +814,10 @@
     function collectMeasurementsText() {
       const lines = [];
       MEASURE_FIELDS.forEach(f => {
+        const checked = document.getElementById(`chk_${f.key}`).checked;
         const rawVal = document.getElementById(`val_${f.key}`).value.trim();
-        if (isMeasureValueFilled(rawVal)) {
-          lines.push(`${f.label}: ${rawVal}`);
+        if (checked || isMeasureValueFilled(rawVal)) {
+          lines.push(`${f.label}: ${isMeasureValueFilled(rawVal) ? rawVal : "~XX cm"}`);
         }
       });
       if (document.getElementById("measureVisualCheck").checked) {
