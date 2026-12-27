@@ -753,9 +753,10 @@
     function collectMeasurementsText() {
       const lines = [];
       MEASURE_FIELDS.forEach(f => {
-        const checked = document.getElementById(`chk_${f.key}`).checked;
-        const val = document.getElementById(`val_${f.key}`).value.trim();
-        if (checked || val) lines.push(`${f.label}: ${val || "~XX cm"}`);
+        const rawVal = document.getElementById(`val_${f.key}`).value.trim();
+        if (isMeasureValueFilled(rawVal)) {
+          lines.push(`${f.label}: ${rawVal}`);
+        }
       });
       if (document.getElementById("measureVisualCheck").checked) {
         lines.push("", "See the last image for visual measurement explanation.");
@@ -777,8 +778,9 @@
         const valPart = trimmed.slice(colonIdx + 1).trim();
         const match = MEASURE_FIELDS.find(f => f.label.toLowerCase() === labelPart);
         if (match) {
+          const cleanVal = isMeasureValueFilled(valPart) ? valPart : "";
           document.getElementById(`chk_${match.key}`).checked = true;
-          document.getElementById(`val_${match.key}`).value = valPart;
+          document.getElementById(`val_${match.key}`).value = cleanVal;
         }
       });
     }
@@ -1167,10 +1169,14 @@
       try {
         const payload = buildPayloadFromForm();
         const bodyStr = JSON.stringify(payload);
+        const payloadKB = Math.round(bodyStr.length / 1024);
         if (bodyStr.length > 8000000) {
           throw new Error(`Payload for stor (${(bodyStr.length / 1048576).toFixed(1)} MB). Vælg et mindre billede.`);
         }
+        const tFetch = performance.now();
         const res = await fetch(SCRIPT_URL, { method: "POST", body: bodyStr });
+        const fetchMs = Math.round(performance.now() - tFetch);
+        console.log("[Draft upload]", { action: payload.action, payloadKB, fetchMs });
         const rawText = await res.text();
         let data = {};
         try { data = JSON.parse(rawText); } catch (_) {}
@@ -1199,7 +1205,7 @@
 
         closeModal("draftModal");
         const sec = ((performance.now() - t0) / 1000).toFixed(1);
-        showToast(`Draft gemt (${sec}s)`);
+        showToast(`Draft gemt (${sec}s, ${payloadKB} KB)`);
       } catch (err) {
         alert("Fejl ved gem: " + err.message);
       } finally {
