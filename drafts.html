@@ -176,8 +176,33 @@
 
     .draft-modal-card {
       background: #ffffff; color: #111111; width: 560px; max-width: 98vw;
-      padding: 14px 16px; box-shadow: 0 12px 35px rgba(0,0,0,0.85);
+      padding: 10px 16px 14px 16px; box-shadow: 0 12px 35px rgba(0,0,0,0.85);
       display: flex; flex-direction: column; gap: 7px; overflow: hidden;
+    }
+    .draft-modal-topbar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      min-height: 20px;
+      margin-bottom: -4px;
+    }
+    .btn-delete-draft-top {
+      width: 20px;
+      height: 20px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-delete-draft-top.show { display: inline-flex; }
+    .btn-delete-draft-top img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
     .draft-top-grid > * { min-width: 0; }
     .m-row-3 > * { min-width: 0; }
@@ -417,6 +442,11 @@
 
   <div class="modal" id="draftModal" onclick="handleDraftBackdropClick(event)">
     <div class="draft-modal-card">
+      <div class="draft-modal-topbar">
+        <button type="button" class="btn-delete-draft-top" id="deleteDraftTopBtn" title="Slet draft" onclick="handleDeleteDraft()">
+          <img src="https://lh3.googleusercontent.com/d/1VCyHdDS9c-gKEW2EOdQw-N9jtWh-aS1y" alt="Slet draft">
+        </button>
+      </div>
       <form id="draftForm" onsubmit="handleDraftSubmit(event)" style="display:flex; flex-direction:column; gap:7px;">
         <input type="hidden" id="editDraftId">
 
@@ -539,7 +569,8 @@
       tradera: "1STbCVKc80y5v7uOPmjQRXMFUsCFfD8nv",
       tise: "1R4VZil5Iogb3ozryertDR1MgAQLUg4tB",
       resetShown: "1NEwqVl_c2dqJbNyTrl9dEX7a0sIUqxjq",
-      allComplete: "1o851baF_oUwME7FCZqKi6ZSZoJ0drh0m"
+      allComplete: "1o851baF_oUwME7FCZqKi6ZSZoJ0drh0m",
+      discard: "1VCyHdDS9c-gKEW2EOdQw-N9jtWh-aS1y"
     };
 
     const STATUS_META = [
@@ -720,6 +751,53 @@
       showToast("Viser alle drafts");
     }
 
+    function formatMeasureBlurValue(raw) {
+      let val = String(raw || "").trim();
+      if (!val || val.toLowerCase() === "~xx cm") return "";
+      const hasTilde = val.startsWith("~");
+      let body = hasTilde ? val.slice(1).trim() : val;
+      if (!body) return "";
+      const hasCm = /\bcm\b/i.test(body);
+      if (!hasCm) {
+        const parenMatch = body.match(/^(.+?)(\s*\(.*\))$/);
+        if (parenMatch) {
+          body = `${parenMatch[1].trim()} cm${parenMatch[2]}`;
+        } else {
+          body = `${body} cm`;
+        }
+      }
+      return `${hasTilde ? "~" : ""}${body}`;
+    }
+
+    function bindMeasureInputHelpers() {
+      MEASURE_FIELDS.forEach(f => {
+        const chk = document.getElementById(`chk_${f.key}`);
+        const inp = document.getElementById(`val_${f.key}`);
+        if (!chk || !inp || inp.dataset.helperBound) return;
+        inp.dataset.helperBound = "1";
+
+        inp.addEventListener("focus", () => {
+          chk.checked = true;
+          const cur = inp.value.trim();
+          if (!cur) {
+            inp.value = "~";
+            requestAnimationFrame(() => {
+              inp.setSelectionRange(1, 1);
+            });
+          }
+        });
+
+        inp.addEventListener("blur", () => {
+          const cur = inp.value.trim();
+          if (!cur || cur === "~") {
+            inp.value = "";
+            return;
+          }
+          inp.value = formatMeasureBlurValue(cur);
+        });
+      });
+    }
+
     function buildMeasuresGrid() {
       const grid = document.getElementById("measuresGrid");
       const pairs = [];
@@ -753,6 +831,7 @@
         </div>
       `);
       grid.innerHTML = pairs.join("");
+      bindMeasureInputHelpers();
     }
 
     function togglePickerDropdown(type, e) {
@@ -816,8 +895,9 @@
       MEASURE_FIELDS.forEach(f => {
         const checked = document.getElementById(`chk_${f.key}`).checked;
         const rawVal = document.getElementById(`val_${f.key}`).value.trim();
-        if (checked || isMeasureValueFilled(rawVal)) {
-          lines.push(`${f.label}: ${isMeasureValueFilled(rawVal) ? rawVal : "~XX cm"}`);
+        const formatted = formatMeasureBlurValue(rawVal);
+        if (checked || formatted) {
+          lines.push(`${f.label}: ${formatted || "~XX cm"}`);
         }
       });
       if (document.getElementById("measureVisualCheck").checked) {
@@ -1157,6 +1237,7 @@
         hasExistingImage: false,
         flags: { images_done: false, description_done: false }
       };
+      document.getElementById("deleteDraftTopBtn").classList.remove("show");
       updatePickerButtons();
       setDraftImagePreview("", false);
       syncModalCheckmarkImages();
@@ -1193,6 +1274,7 @@
           description_done: isTrue(item.description_done)
         }
       };
+      document.getElementById("deleteDraftTopBtn").classList.add("show");
       updatePickerButtons();
       const url = item.image_id ? gImg(item.image_id) : "";
       setDraftImagePreview(url, Boolean(url));
@@ -1307,6 +1389,36 @@
         showToast("Flyttet til Active articles");
       } catch (err) {
         alert("Fejl ved Make active: " + err.message);
+      }
+    }
+
+    async function handleDeleteDraft() {
+      const draftId = document.getElementById("editDraftId").value;
+      if (!draftId) return;
+      const ok = confirm("Er du sikker på, at du vil slette denne draft fuldstændigt?");
+      if (!ok) return;
+
+      const btn = document.getElementById("deleteDraftTopBtn");
+      btn.disabled = true;
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({ action: "deleteDraft", draft_id: draftId })
+        });
+        const rawText = await res.text();
+        let data = {};
+        try { data = JSON.parse(rawText); } catch (_) {}
+        if (data && data.ok === false) {
+          throw new Error(data.error || "Kunne ikke slette draft.");
+        }
+        draftItems = draftItems.filter(i => String(i.draft_id) !== String(draftId));
+        filterGrid();
+        closeModal("draftModal");
+        showToast("Draft slettet");
+      } catch (err) {
+        alert("Fejl ved sletning: " + err.message);
+      } finally {
+        btn.disabled = false;
       }
     }
 
