@@ -294,6 +294,19 @@
 
     .material-checks-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 4px; }
 
+    @media (max-width: 600px) {
+      .measures-grid {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+      .measure-cell {
+        grid-template-columns: 1fr 94px;
+      }
+      .measure-check {
+        white-space: normal;
+      }
+    }
+
     .draft-footer-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 4px; }
     .btn-cancel-m { background: #cfcfcf; color: #111; border: none; height: 32px; padding: 0 16px; font-size: 13px; font-weight: 700; cursor: pointer; }
     .btn-make-active { background: #009929; color: #fff; border: none; height: 32px; padding: 0 16px; font-size: 13px; font-weight: 700; cursor: pointer; }
