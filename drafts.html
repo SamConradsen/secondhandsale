@@ -531,10 +531,7 @@
             <input type="text" id="dSpecModelCode" class="m-input" placeholder="f.eks. SM-01">
           </div>
         </div>
-        <label class="plain-check" style="margin-top:2px;">
-          <input type="checkbox" id="dSpecModelFlag">
-          <span>Spec model lavet</span>
-        </label>
+        
           </div>
         </div>
 
@@ -684,7 +681,6 @@
         weight: document.getElementById("dWeight").value,
         articleNo: document.getElementById("dArticleNo").value,
         specModelCode: document.getElementById("dSpecModelCode").value,
-        specModelFlag: document.getElementById("dSpecModelFlag").checked,
         description: document.getElementById("dDescription").value,
         materials: document.getElementById("dMaterials").value,
         matCutOut: document.getElementById("matCutOutBottom").checked,
@@ -1337,7 +1333,6 @@
       document.getElementById("dWeight").value = String(item.weight || "").replace(/g$/i, "");
       document.getElementById("dArticleNo").value = item.article_number || "";
       document.getElementById("dSpecModelCode").value = item.spec_model_code || "";
-      document.getElementById("dSpecModelFlag").checked = isTrue(item.spec_model);
       document.getElementById("dDescription").value = item.description || "";
 
       populateMeasurementsFromText(item.measurements || "");
@@ -1377,7 +1372,7 @@
         weight: weightRaw ? (weightRaw.toLowerCase().endsWith("g") ? weightRaw : weightRaw + "g") : "",
         article_number: document.getElementById("dArticleNo").value.trim(),
         spec_model_code: document.getElementById("dSpecModelCode").value.trim(),
-        spec_model: document.getElementById("dSpecModelFlag").checked,
+        spec_model: Boolean(document.getElementById("dSpecModelCode").value.trim()),
         description: document.getElementById("dDescription").value,
         measurements: collectMeasurementsText(),
         materials: collectMaterialsText(),
