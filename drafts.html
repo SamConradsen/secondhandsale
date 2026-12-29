@@ -16,11 +16,12 @@
       background-size: cover;
       color: #eee;
       padding: 0 20px 24px 20px;
+      overflow-x: clip;
     }
 
     /* TOP MENU */
     header {
-      position: relative; z-index: 1000; width: 100vw; margin-left: calc(50% - 50vw);
+      position: relative; z-index: 1000; width: calc(100% + 40px); margin-left: -20px;
       height: 42px; padding: 5px 20px; margin-bottom: 10px; background: #000000;
       display: grid; grid-template-columns: minmax(max-content, 27%) minmax(0, 480px) 1fr;
       align-items: center; column-gap: 12px;
@@ -93,15 +94,19 @@
       .lbl-mob { display: inline; }
       body { padding: 0 10px 16px 10px; }
       header {
-        padding: 5px 10px; height: 37px; margin-bottom: 8px;
-        display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: nowrap;
+        width: 100%; margin-left: 0; padding: 5px 6px; height: 37px; margin-bottom: 8px;
+        display: flex; justify-content: space-between; align-items: center; gap: 3px; flex-wrap: nowrap;
+        min-width: 0;
       }
+      .header-title-area { flex-shrink: 0; }
+      .header-left-area { display: none; }
       .desktop-title { display: none; }
-      .mobile-title { display: block; font-family: var(--avant-font); font-size: 16pt; font-weight: 600; color: #fff; line-height: 1; }
+      .mobile-title { display: block; font-family: var(--avant-font); font-size: 14pt; font-weight: 600; color: #fff; line-height: 1; }
       .filter-bar-inline { display: none !important; }
-      .header-buttons { gap: 5px; }
-      .nav-btn { padding: 0 7px; font-size: 11px; font-family: var(--avant-font); font-weight: 700; height: 27px; line-height: 1; }
-      .mobile-action-icons { display: flex; }
+      .header-buttons { flex: 0 0 auto; justify-content: flex-end; gap: 3px; }
+      .nav-btn { flex: 0 0 auto; padding: 0 6px; font-size: 10px; font-family: var(--avant-font); font-weight: 700; height: 27px; line-height: 1; }
+      .mobile-action-icons { display: flex; flex-shrink: 0; gap: 2px; }
+      .mobile-icon-btn, .mobile-icon-btn img { width: 22px; height: 22px; }
     }
 
     /* GRID & ITEM CARDS */
@@ -123,6 +128,30 @@
     .image-container > img.main-photo {
       width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(85%); cursor: zoom-in;
     }
+
+    .active-id-badge {
+      position: absolute; left: 4px; bottom: 24px; z-index: 16;
+      background: rgba(0, 0, 0, 0.78); color: #fff;
+      font-family: var(--avant-font); font-size: 10px; font-weight: 700;
+      padding: 2px 5px; line-height: 1; pointer-events: none;
+    }
+    .spec-model-btn {
+      position: absolute; top: 4px; right: 4px; z-index: 16;
+      width: 26px; height: 26px; padding: 0; border: none;
+      background: transparent; cursor: pointer;
+    }
+    .spec-model-btn img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .drafts-bottom-tabs {
+      position: fixed; left: 0; right: 0; bottom: 0; height: 38px;
+      background: #000; border-top: 1px solid #333; z-index: 900;
+      display: flex; align-items: stretch;
+    }
+    .drafts-tab-btn {
+      flex: 1; border: none; background: #141416; color: #aaa;
+      font-family: var(--avant-font); font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .drafts-tab-btn.active { background: #fff; color: #111; }
+    body { padding-bottom: 58px; }
 
     /* INGEN BAGGRUND BAG TRUE/FALSE-IKONERNE */
     .draft-status-bar {
@@ -492,10 +521,20 @@
               </div>
             </div>
 
-            <div class="m-field m-article-row">
-              <label for="dArticleNo">Article #:</label>
-              <input type="text" id="dArticleNo" class="m-input" placeholder="Article #">
-            </div>
+            <div class="m-row-2">
+          <div class="m-field">
+            <label for="dArticleNo">Article #:</label>
+            <input type="text" id="dArticleNo" class="m-input" placeholder="Article #">
+          </div>
+          <div class="m-field">
+            <label for="dSpecModelCode">Spec model code:</label>
+            <input type="text" id="dSpecModelCode" class="m-input" placeholder="f.eks. SM-01">
+          </div>
+        </div>
+        <label class="plain-check" style="margin-top:2px;">
+          <input type="checkbox" id="dSpecModelFlag">
+          <span>Spec model lavet</span>
+        </label>
           </div>
         </div>
 
@@ -540,6 +579,10 @@
     <img id="lightboxImg" src="" alt="Forstørret billede" onclick="event.stopPropagation()">
   </div>
 
+  <div class="drafts-bottom-tabs">
+    <button type="button" class="drafts-tab-btn active" id="tabDraftsBtn" onclick="switchDraftsTab('drafts')">Drafts</button>
+    <button type="button" class="drafts-tab-btn" id="tabActiveBtn" onclick="switchDraftsTab('active')">Aktive varer</button>
+  </div>
   <div class="toast" id="toastMsg"></div>
 
   <script>
@@ -613,7 +656,9 @@
       trueId: "1kZaS2lS2dyOV4SKqr04eTK9byagUnsEv"
     };
 
+    const SPEC_MODEL_ICON_ID = "15FKrY23wPeZ8tzbciQGyPf7C_gGh1fsN";
     let draftItems = [];
+    let activeDraftsTab = "drafts";
     let activeMissingField = "";
     let onlyAllComplete = false;
     let draftSnapshot = "";
@@ -638,6 +683,8 @@
         size: document.getElementById("dSize").value,
         weight: document.getElementById("dWeight").value,
         articleNo: document.getElementById("dArticleNo").value,
+        specModelCode: document.getElementById("dSpecModelCode").value,
+        specModelFlag: document.getElementById("dSpecModelFlag").checked,
         description: document.getElementById("dDescription").value,
         materials: document.getElementById("dMaterials").value,
         matCutOut: document.getElementById("matCutOutBottom").checked,
@@ -1013,10 +1060,36 @@
       filterGrid();
     }
 
+    function switchDraftsTab(tab) {
+      activeDraftsTab = tab;
+      document.getElementById("tabDraftsBtn").classList.toggle("active", tab === "drafts");
+      document.getElementById("tabActiveBtn").classList.toggle("active", tab === "active");
+      filterGrid();
+    }
+
+    async function openSpecModelPreview(code) {
+      if (!code) return;
+      try {
+        const res = await fetch(`${SCRIPT_URL}?action=specModel&code=${encodeURIComponent(code)}`, { redirect: "follow" });
+        const data = await res.json();
+        if (data && data.found && data.url) {
+          openLightbox(data.url);
+        } else {
+          showToast(`Ingen spec model fundet for "${code}"`);
+        }
+      } catch (err) {
+        showToast("Fejl ved opslag af spec model");
+      }
+    }
+
     function filterGrid() {
       const q = document.getElementById("searchInput").value.toLowerCase();
 
       const filtered = draftItems.filter(item => {
+        const hasActiveId = Boolean(String(item.active_id || "").trim());
+        if (activeDraftsTab === "active" && !hasActiveId) return false;
+        if (activeDraftsTab === "drafts" && hasActiveId) return false;
+
         let matchesQuery = true;
         if (q) {
           const hay = `${item.title} ${item.brand} ${item.size} ${item.weight || ""} ${item.measurements || ""} ${item.materials || ""} ${item.article_number || ""} ${item.subcategory} #${item.draft_id}`.toLowerCase();
@@ -1041,10 +1114,15 @@
       }
       container.innerHTML = items.map(item => {
         const imgSrc = item.image_id ? gImg(item.image_id) : "";
+        const aid = String(item.active_id || "").trim();
+        const specCode = String(item.spec_model_code || "").trim();
+        const hasSpec = isTrue(item.spec_model) || Boolean(specCode);
         return `
           <div class="item-card">
             <div class="image-container">
+              ${hasSpec ? `<button type="button" class="spec-model-btn" title="Vis spec model (${escapeHtml(specCode)})" onclick="event.stopPropagation(); openSpecModelPreview('${escapeHtml(specCode)}')"><img src="${gImg(SPEC_MODEL_ICON_ID)}" alt="Spec model"></button>` : ""}
               ${imgSrc ? `<img class="main-photo" src="${imgSrc}" alt="${escapeHtml(item.title)}" onclick="openLightbox('${imgSrc}')">` : '<div style="color:#777; text-align:center; padding-top:100px;">Intet billede</div>'}
+              ${aid ? `<div class="active-id-badge">#${escapeHtml(aid)}</div>` : ""}
               <div class="draft-status-bar">
                 ${STATUS_META.map(st => {
                   const active = isTrue(item[st.key]);
@@ -1258,6 +1336,8 @@
       document.getElementById("dSize").value = item.size || "";
       document.getElementById("dWeight").value = String(item.weight || "").replace(/g$/i, "");
       document.getElementById("dArticleNo").value = item.article_number || "";
+      document.getElementById("dSpecModelCode").value = item.spec_model_code || "";
+      document.getElementById("dSpecModelFlag").checked = isTrue(item.spec_model);
       document.getElementById("dDescription").value = item.description || "";
 
       populateMeasurementsFromText(item.measurements || "");
@@ -1296,6 +1376,8 @@
         size: document.getElementById("dSize").value.trim(),
         weight: weightRaw ? (weightRaw.toLowerCase().endsWith("g") ? weightRaw : weightRaw + "g") : "",
         article_number: document.getElementById("dArticleNo").value.trim(),
+        spec_model_code: document.getElementById("dSpecModelCode").value.trim(),
+        spec_model: document.getElementById("dSpecModelFlag").checked,
         description: document.getElementById("dDescription").value,
         measurements: collectMeasurementsText(),
         materials: collectMaterialsText(),
@@ -1366,28 +1448,20 @@
       const formValues = buildPayloadFromForm().form;
       if (!formValues.title) { alert("Udfyld titel først."); return; }
       try {
-        await fetch(SCRIPT_URL, {
+        const res = await fetch(SCRIPT_URL, {
           method: "POST",
           body: JSON.stringify({
-            action: "uploadActive",
-            form: {
-              title: formValues.title,
-              brand: formValues.brand,
-              category: formValues.category,
-              subcategory: formValues.subcategory,
-              size: formValues.size,
-              weight: formValues.weight
-            },
-            image: modalState.imageBase64 || ""
+            action: "activateDraft",
+            draft_id: draftId,
+            form: formValues,
+            image: modalState.imageBase64 || "",
+            clearImage: Boolean(modalState.imageCleared && !modalState.imageBase64)
           })
         });
-        if (draftId) {
-          draftItems = draftItems.filter(i => String(i.draft_id) !== String(draftId));
-          filterGrid();
-          fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: "deleteDraft", draft_id: draftId }) }).catch(() => {});
-        }
+        const data = await res.json();
+        await loadDrafts();
         closeModal("draftModal");
-        showToast("Flyttet til Active articles");
+        showToast(data.active_id ? `Aktiv som #${data.active_id}` : "Kopieret til Active articles");
       } catch (err) {
         alert("Fejl ved Make active: " + err.message);
       }
