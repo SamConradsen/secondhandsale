@@ -619,7 +619,7 @@
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzWrM7iN9Xwq1TFVDUmq-X8pms3F3kw1suDttXAFovz7yDSKzdCNgf3RtcEa0cJOsy4jg/exec";
-    const gImg = (id) => `https://lh3.googleusercontent.com/d/${id}?v=${Date.now()}`;
+    const gImg = (id) => `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w1000&v=${Date.now()}`;
     const PLATFORM_SEPARATORS = {
       Vinted: "—————————--✧--—————————",
       Tradera: "—————————--•°•--—————————",
@@ -1219,7 +1219,7 @@
     }
 
     function filterGrid() {
-      const q = document.getElementById("searchInput").value.toLowerCase();
+      const q = document.getElementById("searchInput").value.trim().toLowerCase().replace(/^#/, "");
 
       const filtered = draftItems.filter(item => {
         const hasActiveId = Boolean(String(item.active_id || "").trim());
@@ -1228,7 +1228,7 @@
 
         let matchesQuery = true;
         if (q) {
-          const hay = `${item.title} ${item.brand} ${item.size} ${item.weight || ""} ${item.measurements || ""} ${item.materials || ""} ${item.article_number || ""} ${item.subcategory} #${item.draft_id}`.toLowerCase();
+          const hay = `${item.title || ""} ${item.brand || ""} ${item.size || ""} ${item.weight || ""} ${item.measurements || ""} ${item.materials || ""} ${item.article_number || ""} ${item.article_no || ""} ${item.active_id || ""} ${item.draft_id || ""} ${item.subcategory || ""} ${item.subCategory || ""}`.toLowerCase().replace(/#/g, "");
           matchesQuery = hay.includes(q);
         }
         let matchesStatus = true;
