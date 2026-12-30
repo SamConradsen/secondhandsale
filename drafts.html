@@ -613,7 +613,7 @@
 
   <div class="drafts-bottom-tabs">
     <button type="button" class="drafts-tab-btn active" id="tabDraftsBtn" onclick="switchDraftsTab('drafts')">Drafts</button>
-    <button type="button" class="drafts-tab-btn" id="tabActiveBtn" onclick="switchDraftsTab('active')">Aktive varer</button>
+    <button type="button" class="drafts-tab-btn" id="tabActiveBtn" onclick="switchDraftsTab('active')">Active</button>
   </div>
   <div class="toast" id="toastMsg"></div>
 
@@ -1527,8 +1527,10 @@
         ...autoFlags
       };
       const draftId = document.getElementById("editDraftId").value;
+      const existingItem = draftItems.find(i => String(i.draft_id) === String(draftId));
+      const activeId = existingItem ? String(existingItem.active_id || "").trim() : "";
       return modalState.isEdit
-        ? { action: "updateDraft", draft_id: draftId, form: formValues, image: modalState.imageBase64 || "", clearImage: Boolean(modalState.imageCleared && !modalState.imageBase64) }
+        ? { action: "updateDraft", draft_id: draftId, active_id: activeId, form: formValues, image: modalState.imageBase64 || "", clearImage: Boolean(modalState.imageCleared && !modalState.imageBase64) }
         : { action: "uploadDraft", form: formValues, image: modalState.imageBase64 || "" };
     }
 
