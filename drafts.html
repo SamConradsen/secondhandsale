@@ -351,6 +351,33 @@
 
     .material-checks-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 4px; }
 
+    .m-row-3-art { display: grid; grid-template-columns: 1fr 1fr 34px; gap: 7px; align-items: end; }
+    .set-check-field { align-items: center; }
+    .set-check-field label { text-align: center; }
+    .set-check-box {
+      -webkit-appearance: none; appearance: none;
+      width: 24px; height: 24px; border: none; margin: 1px 0;
+      background: transparent url('https://lh3.googleusercontent.com/d/1wB2Mw_98508usGd7q3AD0AhkhoVUJ8wz') no-repeat center center;
+      background-size: contain; cursor: pointer; flex-shrink: 0;
+    }
+    .set-check-box:checked {
+      background-image: url('https://lh3.googleusercontent.com/d/1fr0LtQxaaKm1zCnQoJFO--1-YqZkRDeP');
+    }
+    .set-tabs-bar {
+      display: none; grid-template-columns: 1fr 1fr; border: 1px solid #b5b5b5; margin-bottom: 4px; overflow: hidden;
+    }
+    .set-tabs-bar.show { display: grid; }
+    .set-tab-btn {
+      height: 22px; border: none; background: #f3f3f3; color: #888;
+      font-size: 11px; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .set-tab-btn.active { background: #000000; color: #ffffff; }
+    .custom-label-input {
+      height: 25px; width: 100%; min-width: 0; border: 1px solid #c8c8c8; background: #fff;
+      color: #111; font-size: 11.5px; font-weight: 700; padding: 0 5px; outline: none; font-family: inherit;
+    }
+    .custom-label-input::placeholder { color: #a3a3a3; font-weight: 400; }
+
     @media (max-width: 600px) {
       .m-row-2 {
         grid-template-columns: 1fr;
@@ -521,14 +548,18 @@
               </div>
             </div>
 
-            <div class="m-row-2">
+            <div class="m-row-3-art">
           <div class="m-field">
             <label for="dArticleNo">Article #:</label>
             <input type="text" id="dArticleNo" class="m-input" placeholder="Article #">
           </div>
           <div class="m-field">
-            <label for="dSpecModelCode">Spec model code:</label>
+            <label for="dSpecModelCode">Spec model:</label>
             <input type="text" id="dSpecModelCode" class="m-input" placeholder="f.eks. SM-01">
+          </div>
+          <div class="m-field set-check-field">
+            <label for="dIsSet">Set</label>
+            <input type="checkbox" id="dIsSet" class="set-check-box" onchange="handleSetToggle()">
           </div>
         </div>
         
@@ -545,6 +576,10 @@
           </div>
         </div>
 
+        <div class="set-tabs-bar" id="setTabsBar">
+          <button type="button" class="set-tab-btn active" id="setTabA" onclick="switchMeasureTab('A')">Article A</button>
+          <button type="button" class="set-tab-btn" id="setTabB" onclick="switchMeasureTab('B')">Article B</button>
+        </div>
         <div class="measures-grid" id="measuresGrid"></div>
 
         <div class="m-field">
@@ -623,13 +658,24 @@
       { key: "armpit_to_armpit",  label: "Armpit to armpit" },
       { key: "under_bust",        label: "Under bust" },
       { key: "waist",             label: "Waist circumference" },
-      { key: "hip",               label: "Hip circumference" },
-      { key: "hips_to_bottom",    label: "Hips to bottom" },
       { key: "rise",              label: "Rise" },
       { key: "inseam",            label: "Inseam" },
-      { key: "length",            label: "Lenght" },
-      { key: "sleeve_length",     label: "Sleeve lenght" }
+      { key: "length",            label: "Length" },
+      { key: "sleeve_length",     label: "Sleeve length" },
+      { key: "custom_1",          label: "", isCustom: true },
+      { key: "custom_2",          label: "", isCustom: true }
     ];
+
+    function createEmptyMeasureState() {
+      const obj = {};
+      MEASURE_FIELDS.forEach(f => {
+        obj[f.key] = { chk: false, val: "", label: f.isCustom ? "" : f.label };
+      });
+      return obj;
+    }
+
+    let currentMeasureTab = "A";
+    let measureSets = { A: createEmptyMeasureState(), B: createEmptyMeasureState() };
 
     const categoriesData = [
       { name: "Dresses & skirts", subs: ["Strapless dress", "Mini dress", "Tank dress", "Part sleeve dress", "Full sleeve dress", "Mini skirt", "Maxi skirt"] },
@@ -670,10 +716,7 @@
     };
 
     function getDraftModalSnapshot() {
-      const measures = MEASURE_FIELDS.map(f => ({
-        chk: document.getElementById(`chk_${f.key}`).checked,
-        val: document.getElementById(`val_${f.key}`).value
-      }));
+      saveCurrentMeasureTabToState();
       return JSON.stringify({
         title: document.getElementById("dTitle").value,
         brand: document.getElementById("dBrand").value,
@@ -681,12 +724,13 @@
         weight: document.getElementById("dWeight").value,
         articleNo: document.getElementById("dArticleNo").value,
         specModelCode: document.getElementById("dSpecModelCode").value,
+        isSet: document.getElementById("dIsSet").checked,
         description: document.getElementById("dDescription").value,
         materials: document.getElementById("dMaterials").value,
         matCutOut: document.getElementById("matCutOutBottom").checked,
         matNoLabel: document.getElementById("matNoLabel").checked,
         visualCheck: document.getElementById("measureVisualCheck").checked,
-        measures,
+        measureSets,
         cat: modalState.cat,
         sub: modalState.sub,
         imageBase64: modalState.imageBase64,
@@ -694,7 +738,6 @@
         flags: { ...modalState.flags }
       });
     }
-
     function hasDraftModalChanges() {
       return getDraftModalSnapshot() !== draftSnapshot;
     }
@@ -842,6 +885,29 @@
       });
     }
 
+    function renderMeasureCellHtml(f) {
+      if (f.isCustom) {
+        return `
+          <div class="measure-cell">
+            <label class="measure-check" style="width:100%; min-width:0;">
+              <input type="checkbox" id="chk_${f.key}">
+              <input type="text" class="custom-label-input" id="lbl_${f.key}" placeholder="Ex. Heel height">
+            </label>
+            <input type="text" class="measure-input" id="val_${f.key}" placeholder="~XX cm">
+          </div>
+        `;
+      }
+      return `
+        <div class="measure-cell">
+          <label class="measure-check">
+            <input type="checkbox" id="chk_${f.key}">
+            <span>${f.label}</span>
+          </label>
+          <input type="text" class="measure-input" id="val_${f.key}" placeholder="~XX cm">
+        </div>
+      `;
+    }
+
     function buildMeasuresGrid() {
       const grid = document.getElementById("measuresGrid");
       const pairs = [];
@@ -849,21 +915,8 @@
         const left = MEASURE_FIELDS[i];
         const right = MEASURE_FIELDS[i + 1];
         pairs.push(`
-          <div class="measure-cell">
-            <label class="measure-check">
-              <input type="checkbox" id="chk_${left.key}">
-              <span>${left.label}</span>
-            </label>
-            <input type="text" class="measure-input" id="val_${left.key}" placeholder="~XX cm">
-          </div>
-          ${right ? `
-          <div class="measure-cell">
-            <label class="measure-check">
-              <input type="checkbox" id="chk_${right.key}">
-              <span>${right.label}</span>
-            </label>
-            <input type="text" class="measure-input" id="val_${right.key}" placeholder="~XX cm">
-          </div>` : `<div></div>`}
+          ${renderMeasureCellHtml(left)}
+          ${right ? renderMeasureCellHtml(right) : `<div></div>`}
         `);
       }
       pairs.push(`
@@ -876,6 +929,54 @@
       `);
       grid.innerHTML = pairs.join("");
       bindMeasureInputHelpers();
+    }
+
+    function saveCurrentMeasureTabToState() {
+      const bucket = measureSets[currentMeasureTab];
+      MEASURE_FIELDS.forEach(f => {
+        const chkEl = document.getElementById(`chk_${f.key}`);
+        const valEl = document.getElementById(`val_${f.key}`);
+        const lblEl = f.isCustom ? document.getElementById(`lbl_${f.key}`) : null;
+        if (!chkEl || !valEl) return;
+        bucket[f.key] = {
+          chk: chkEl.checked,
+          val: valEl.value,
+          label: f.isCustom ? (lblEl ? lblEl.value : "") : f.label
+        };
+      });
+    }
+
+    function loadMeasureTabFromState(tab) {
+      currentMeasureTab = tab;
+      const bucket = measureSets[tab];
+      MEASURE_FIELDS.forEach(f => {
+        const entry = bucket[f.key] || { chk: false, val: "", label: "" };
+        const chkEl = document.getElementById(`chk_${f.key}`);
+        const valEl = document.getElementById(`val_${f.key}`);
+        if (chkEl) chkEl.checked = Boolean(entry.chk);
+        if (valEl) valEl.value = entry.val || "";
+        if (f.isCustom) {
+          const lblEl = document.getElementById(`lbl_${f.key}`);
+          if (lblEl) lblEl.value = entry.label || "";
+        }
+      });
+      document.getElementById("setTabA").classList.toggle("active", tab === "A");
+      document.getElementById("setTabB").classList.toggle("active", tab === "B");
+    }
+
+    function switchMeasureTab(tab) {
+      if (tab === currentMeasureTab) return;
+      saveCurrentMeasureTabToState();
+      loadMeasureTabFromState(tab);
+    }
+
+    function handleSetToggle() {
+      const isSet = document.getElementById("dIsSet").checked;
+      document.getElementById("setTabsBar").classList.toggle("show", isSet);
+      if (!isSet && currentMeasureTab !== "A") {
+        saveCurrentMeasureTabToState();
+        loadMeasureTabFromState("A");
+      }
     }
 
     function togglePickerDropdown(type, e) {
@@ -934,41 +1035,80 @@
       subBtn.classList.toggle("is-placeholder", !modalState.sub);
     }
 
-    function collectMeasurementsText() {
+    function collectBucketLines(bucket) {
       const lines = [];
       MEASURE_FIELDS.forEach(f => {
-        const checked = document.getElementById(`chk_${f.key}`).checked;
-        const rawVal = document.getElementById(`val_${f.key}`).value.trim();
-        const formatted = formatMeasureBlurValue(rawVal);
-        if (checked || formatted) {
-          lines.push(`${f.label}: ${formatted || "~XX cm"}`);
+        const entry = bucket[f.key] || { chk: false, val: "", label: "" };
+        const formatted = formatMeasureBlurValue(entry.val);
+        const label = f.isCustom ? String(entry.label || "").trim() : f.label;
+        if (!label) return;
+        if (entry.chk || formatted) {
+          lines.push(`${label}: ${formatted || "~XX cm"}`);
         }
       });
-      if (document.getElementById("measureVisualCheck").checked) {
-        lines.push("", "See the last image for visual measurement explanation.");
-      }
-      return lines.join("\n");
+      return lines;
     }
 
-    function populateMeasurementsFromText(raw) {
-      String(raw || "").split(/\r?\n/).forEach(line => {
+    function collectMeasurementsText() {
+      saveCurrentMeasureTabToState();
+      const isSet = document.getElementById("dIsSet").checked;
+      const linesA = collectBucketLines(measureSets.A);
+      const linesB = isSet ? collectBucketLines(measureSets.B) : [];
+      const blocks = [];
+      if (linesA.length) blocks.push(linesA.join("\n"));
+      if (isSet && linesB.length) blocks.push(linesB.join("\n"));
+      if (document.getElementById("measureVisualCheck").checked) {
+        blocks.push("See the last image for visual measurement explanation.");
+      }
+      return blocks.join("\n\n");
+    }
+
+    function populateBucketFromBlock(blockText, bucket) {
+      let customIdx = 0;
+      const customKeys = MEASURE_FIELDS.filter(f => f.isCustom).map(f => f.key);
+      String(blockText || "").split(/\r?\n/).forEach(line => {
         const trimmed = line.trim();
         if (!trimmed) return;
-        if (trimmed.toLowerCase() === "see the last image for visual measurement explanation.") {
-          document.getElementById("measureVisualCheck").checked = true;
-          return;
-        }
         const colonIdx = trimmed.indexOf(":");
         if (colonIdx === -1) return;
-        const labelPart = trimmed.slice(0, colonIdx).trim().toLowerCase();
+        const rawLabel = trimmed.slice(0, colonIdx).trim();
+        const labelPart = rawLabel.toLowerCase();
         const valPart = trimmed.slice(colonIdx + 1).trim();
-        const match = MEASURE_FIELDS.find(f => f.label.toLowerCase() === labelPart);
+        const cleanVal = isMeasureValueFilled(valPart) ? valPart : "";
+
+        const match = MEASURE_FIELDS.find(f => !f.isCustom && (
+          f.label.toLowerCase() === labelPart ||
+          (f.key === "length" && labelPart === "lenght") ||
+          (f.key === "sleeve_length" && labelPart === "sleeve lenght")
+        ));
         if (match) {
-          const cleanVal = isMeasureValueFilled(valPart) ? valPart : "";
-          document.getElementById(`chk_${match.key}`).checked = true;
-          document.getElementById(`val_${match.key}`).value = cleanVal;
+          bucket[match.key] = { chk: true, val: cleanVal, label: match.label };
+        } else if (customIdx < customKeys.length) {
+          const ck = customKeys[customIdx++];
+          bucket[ck] = { chk: true, val: cleanVal, label: rawLabel };
         }
       });
+    }
+
+    function populateMeasurementsFromText(raw, isSetFlag) {
+      measureSets = { A: createEmptyMeasureState(), B: createEmptyMeasureState() };
+      const blocks = [];
+      String(raw || "").split(/\r?\n\s*\r?\n/).forEach(blk => {
+        const cleanedLines = [];
+        blk.split(/\r?\n/).forEach(line => {
+          const t = line.trim();
+          if (!t) return;
+          if (t.toLowerCase() === "see the last image for visual measurement explanation.") {
+            document.getElementById("measureVisualCheck").checked = true;
+          } else {
+            cleanedLines.push(line);
+          }
+        });
+        if (cleanedLines.length) blocks.push(cleanedLines.join("\n"));
+      });
+      if (blocks[0]) populateBucketFromBlock(blocks[0], measureSets.A);
+      if (isSetFlag && blocks[1]) populateBucketFromBlock(blocks[1], measureSets.B);
+      loadMeasureTabFromState("A");
     }
 
     function collectMaterialsText() {
@@ -1168,10 +1308,10 @@
     function resetModalFields() {
       document.getElementById("draftForm").reset();
       document.getElementById("editDraftId").value = "";
-      MEASURE_FIELDS.forEach(f => {
-        document.getElementById(`chk_${f.key}`).checked = false;
-        document.getElementById(`val_${f.key}`).value = "";
-      });
+      document.getElementById("dIsSet").checked = false;
+      document.getElementById("setTabsBar").classList.remove("show");
+      measureSets = { A: createEmptyMeasureState(), B: createEmptyMeasureState() };
+      loadMeasureTabFromState("A");
       document.getElementById("measureVisualCheck").checked = false;
       document.getElementById("matCutOutBottom").checked = false;
       document.getElementById("matNoLabel").checked = false;
@@ -1270,11 +1410,15 @@
       const sizeDone = document.getElementById("dSize").value.trim() !== "";
       const weightDone = document.getElementById("dWeight").value.trim() !== "";
 
-      const checkedMeasures = MEASURE_FIELDS.filter(f => document.getElementById(`chk_${f.key}`).checked);
-      const measurementsDone = checkedMeasures.length > 0 && checkedMeasures.every(f => {
-        const val = document.getElementById(`val_${f.key}`).value;
-        return isMeasureValueFilled(val);
-      });
+      saveCurrentMeasureTabToState();
+      const isSet = document.getElementById("dIsSet").checked;
+      const checkBucket = (b) => MEASURE_FIELDS.filter(f => b[f.key] && b[f.key].chk);
+      const checkedA = checkBucket(measureSets.A);
+      const checkedB = isSet ? checkBucket(measureSets.B) : [];
+      const allChecked = checkedA.concat(checkedB);
+      const measurementsDone = allChecked.length > 0 &&
+        checkedA.every(f => isMeasureValueFilled(measureSets.A[f.key].val)) &&
+        checkedB.every(f => isMeasureValueFilled(measureSets.B[f.key].val));
 
       const materialsText = document.getElementById("dMaterials").value.trim();
       const matCutOut = document.getElementById("matCutOutBottom").checked;
@@ -1335,7 +1479,10 @@
       document.getElementById("dSpecModelCode").value = item.spec_model_code || "";
       document.getElementById("dDescription").value = item.description || "";
 
-      populateMeasurementsFromText(item.measurements || "");
+      const isSetFlag = isTrue(item.set);
+      document.getElementById("dIsSet").checked = isSetFlag;
+      document.getElementById("setTabsBar").classList.toggle("show", isSetFlag);
+      populateMeasurementsFromText(item.measurements || "", isSetFlag);
       populateMaterialsFromText(item.materials || "");
 
       modalState = {
@@ -1373,6 +1520,7 @@
         article_number: document.getElementById("dArticleNo").value.trim(),
         spec_model_code: document.getElementById("dSpecModelCode").value.trim(),
         spec_model: Boolean(document.getElementById("dSpecModelCode").value.trim()),
+        set: document.getElementById("dIsSet").checked,
         description: document.getElementById("dDescription").value,
         measurements: collectMeasurementsText(),
         materials: collectMaterialsText(),

@@ -205,6 +205,17 @@
       filter: grayscale(100%) opacity(35%); transition: filter 0.2s;
     }
     .platform-icon-btn.active img { filter: grayscale(0%) opacity(100%); }
+    .platform-edit-grid {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 0;
+      margin-top: 3px; width: 100%; background: #fff;
+    }
+    .edit-mark-btn {
+      background: transparent; border: none; cursor: pointer; padding: 1px 0; margin: 0;
+      display: flex; align-items: center; justify-content: center; width: 100%;
+    }
+    .edit-mark-btn img {
+      width: 14px; height: 14px; object-fit: contain; display: block;
+    }
 
     /* MODAL BASE */
     .modal {
@@ -1396,8 +1407,8 @@
       <a class="nav-btn" href="sold.html"><span class="lbl-desk">Sold &rarr;</span><span class="lbl-mob">Sold &rarr;</span></a>
       <a class="nav-btn" href="purchased.html"><span class="lbl-desk">Purchased &#8674;</span><span class="lbl-mob">Purchased &#8674;</span></a>
 
-      <button type="button" class="header-icon-btn" onclick="openStatsPlaceholder()" title="Statistics">
-        <img src="https://lh3.googleusercontent.com/d/1LKSeczvUvzdPz6L6t5xpoDTjD9a9LVzG" alt="Stats">
+      <button type="button" class="header-icon-btn" id="resetEditMarksBtn" onclick="handleResetEditMarks()" title="Ingen edit-markeringer">
+        <img id="resetEditMarksImg" src="https://lh3.googleusercontent.com/d/1tjj4ok0Ntm_-pEKJes-07PzgYxVwMqkQ" alt="Reset edit marks">
       </button>
 
       <div class="platform-dropdown-wrap" id="platformDropdownWrap">
@@ -1656,9 +1667,10 @@
     const gImg = (id) => `https://lh3.googleusercontent.com/d/${id}`;
     let activeItems = [];
 
-    function openStatsPlaceholder() {
-      alert("Stats-funktionen er under opbygning.");
-    }
+    const CHECKMARK_FALSE_ID = "13Eqq5oakzTcGRsJ6JvHSneJ9Ra1NArtc";
+    const CHECKMARK_TRUE_ID = "1kZaS2lS2dyOV4SKqr04eTK9byagUnsEv";
+    const BTN_RESET_EDIT_MARKS_ID = "1LYpcV83DgG-yk6SpazTS1tVnJ91a83nL";
+    const BTN_NO_EDIT_MARKS_ID = "1tjj4ok0Ntm_-pEKJes-07PzgYxVwMqkQ";
 
     const EDIT_ICON_ID = "1dCdtQhFWGTtfWWeTPFyWqUHhQB7Vr6-G";
     const SOLD_ICON_ID = "1u35zr6GCLPrAS0JC5BKOx25HDom51nOp";
@@ -1683,12 +1695,12 @@
     ];
 
     const platformMeta = [
-      { key: 'vinted_up', name: 'Vinted', id: '16yKdvKY2nHLWWuft6qhUCWksBGk2ZFGf' },
-      { key: 'tradera_up', name: 'Tradera', id: '1wLSaFfHWdJ_8uUJOfqi524O81fqB2VFF' },
-      { key: 'tise_up', name: 'Tise', id: '1hSFoj1GaP3-k4ocG1yyQt5dmRlViM1zn' },
-      { key: 'bought_up', name: 'Bought', id: '1Zbk0xPIvBc38n2dNCoDcR5gfAwSNgV_K' },
-      { key: 'dba_up', name: 'DBA', id: '1CUW5EaPIV74asWRjn0l2c_l6gV5Jtd9c' },
-      { key: 'facebook_up', name: 'Marketplace', id: '1e9K_cxpLabJD3YjXTzmBMQ1yd8i14k2v' }
+      { key: 'vinted_up',      editKey: 'vinted_edit',      name: 'Vinted',      id: '16yKdvKY2nHLWWuft6qhUCWksBGk2ZFGf' },
+      { key: 'tradera_up',     editKey: 'tradera_edit',     name: 'Tradera',     id: '1wLSaFfHWdJ_8uUJOfqi524O81fqB2VFF' },
+      { key: 'tise_up',        editKey: 'tise_edit',        name: 'Tise',        id: '1hSFoj1GaP3-k4ocG1yyQt5dmRlViM1zn' },
+      { key: 'bought_up',      editKey: 'bought_edit',      name: 'Bought',      id: '1Zbk0xPIvBc38n2dNCoDcR5gfAwSNgV_K' },
+      { key: 'dba_up',         editKey: 'dba_edit',         name: 'DBA',         id: '1CUW5EaPIV74asWRjn0l2c_l6gV5Jtd9c' },
+      { key: 'marketplace_up', editKey: 'marketplace_edit', name: 'Marketplace', id: '1e9K_cxpLabJD3YjXTzmBMQ1yd8i14k2v' }
     ];
 
     const DESKTOP_PLATFORMS = [
@@ -1756,14 +1768,14 @@
       up: {
         cat: categoriesData[0].name,
         sub: categoriesData[0].subs[0],
-        platforms: { vinted_up: false, tradera_up: false, tise_up: false, bought_up: false, dba_up: false, facebook_up: false },
+        platforms: { vinted_up: false, tradera_up: false, tise_up: false, bought_up: false, dba_up: false, marketplace_up: false },
         imageBase64: "",
         imageCleared: false
       },
       editAct: {
         cat: categoriesData[0].name,
         sub: "",
-        platforms: { vinted_up: false, tradera_up: false, tise_up: false, bought_up: false, dba_up: false, facebook_up: false },
+        platforms: { vinted_up: false, tradera_up: false, tise_up: false, bought_up: false, dba_up: false, marketplace_up: false },
         imageBase64: "",
         imageCleared: false
       }
@@ -2014,7 +2026,7 @@
       itemModalState.up = {
         cat: categoriesData[0].name,
         sub: categoriesData[0].subs[0],
-        platforms: { vinted_up: false, tradera_up: false, tise_up: false, bought_up: false, dba_up: false, facebook_up: false },
+        platforms: { vinted_up: false, tradera_up: false, tise_up: false, bought_up: false, dba_up: false, marketplace_up: false },
         imageBase64: "",
         imageCleared: false
       };
@@ -2049,7 +2061,7 @@
           tise_up: Boolean(st.platforms.tise_up),
           bought_up: Boolean(st.platforms.bought_up),
           dba_up: Boolean(st.platforms.dba_up),
-          facebook_up: Boolean(st.platforms.facebook_up)
+          marketplace_up: Boolean(st.platforms.marketplace_up)
         },
         image: st.imageBase64 || ""
       };
@@ -2089,7 +2101,7 @@
           tise_up: Boolean(item.tise_up === true || String(item.tise_up).toUpperCase() === "TRUE"),
           bought_up: Boolean(item.bought_up === true || String(item.bought_up).toUpperCase() === "TRUE"),
           dba_up: Boolean(item.dba_up === true || String(item.dba_up).toUpperCase() === "TRUE"),
-          facebook_up: Boolean(item.facebook_up === true || String(item.facebook_up).toUpperCase() === "TRUE")
+          marketplace_up: Boolean(item.marketplace_up === true || String(item.marketplace_up).toUpperCase() === "TRUE")
         },
         imageBase64: "",
         imageCleared: false
@@ -2126,7 +2138,7 @@
         tise_up: Boolean(st.platforms.tise_up),
         bought_up: Boolean(st.platforms.bought_up),
         dba_up: Boolean(st.platforms.dba_up),
-        facebook_up: Boolean(st.platforms.facebook_up)
+        marketplace_up: Boolean(st.platforms.marketplace_up)
       };
 
       const payload = {
@@ -2364,6 +2376,7 @@
     }
 
     function renderGrid(items) {
+      syncResetEditMarksButton();
       const container = document.getElementById('itemsContainer');
       if (!items || items.length === 0) {
         container.innerHTML = '<p>Ingen aktive varer fundet.</p>';
@@ -2400,10 +2413,63 @@
                   </button>
                 `).join('')}
               </div>
+              <div class="platform-edit-grid">
+                ${platformMeta.map(p => {
+                  const isEdited = item[p.editKey] === true || String(item[p.editKey]).trim().toUpperCase() === 'TRUE';
+                  return `
+                    <button type="button" class="edit-mark-btn" title="${p.name} edited: ${isEdited ? 'TRUE' : 'FALSE'}" onclick="toggleEditMark(${item.active_id}, '${p.editKey}', ${!isEdited})">
+                      <img src="${gImg(isEdited ? CHECKMARK_TRUE_ID : CHECKMARK_FALSE_ID)}" alt="${p.name} edited">
+                    </button>
+                  `;
+                }).join('')}
+              </div>
             </div>
           </div>
         `;
       }).join('');
+    }
+
+    function hasAnyEditMarkTrue() {
+      return activeItems.some(item =>
+        platformMeta.some(p => item[p.editKey] === true || String(item[p.editKey]).trim().toUpperCase() === 'TRUE')
+      );
+    }
+
+    function syncResetEditMarksButton() {
+      const btn = document.getElementById('resetEditMarksBtn');
+      const img = document.getElementById('resetEditMarksImg');
+      if (!btn || !img) return;
+      const anyTrue = hasAnyEditMarkTrue();
+      img.src = gImg(anyTrue ? BTN_RESET_EDIT_MARKS_ID : BTN_NO_EDIT_MARKS_ID);
+      btn.title = anyTrue ? 'Reset alle edit-markeringer (sæt alle til FALSE)' : 'Ingen edit-markeringer';
+    }
+
+    async function toggleEditMark(id, editField, value) {
+      const item = activeItems.find(i => i.active_id === id);
+      if (item) item[editField] = value;
+      syncResetEditMarksButton();
+      filterGrid();
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify({ action: 'updateActiveState', active_id: id, field: editField, value: value })
+      });
+    }
+
+    async function handleResetEditMarks() {
+      if (!hasAnyEditMarkTrue()) return;
+      const ok = confirm("Er du sikker på, at du vil nulstille ALLE edit-markeringer til FALSE?");
+      if (!ok) return;
+
+      activeItems.forEach(item => {
+        platformMeta.forEach(p => { item[p.editKey] = false; });
+      });
+      syncResetEditMarksButton();
+      filterGrid();
+
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify({ action: 'resetAllEditMarks' })
+      });
     }
 
     async function togglePlatform(id, field, value) {
