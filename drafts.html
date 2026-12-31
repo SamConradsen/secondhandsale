@@ -1259,9 +1259,10 @@
         const hasSpec = isTrue(item.spec_model) || Boolean(specCode);
         return `
           <div class="item-card">
-            <div class="image-container">
+            <div class="image-container" style="position:relative;">
               ${hasSpec ? `<button type="button" class="spec-model-btn" title="Vis spec model (${escapeHtml(specCode)})" onclick="event.stopPropagation(); openSpecModelPreview('${escapeHtml(specCode)}')"><img src="${gImg(SPEC_MODEL_ICON_ID)}" alt="Spec model"></button>` : ""}
               ${imgSrc ? `<img class="main-photo" src="${imgSrc}" alt="${escapeHtml(item.title)}" onclick="openLightbox('${imgSrc}')">` : '<div style="color:#777; text-align:center; padding-top:100px;">Intet billede</div>'}
+              ${item.is_sold_pending ? `<img src="${gImg('11DyHfvF440lSy183YvemZRqcj1BwiNhQ')}" alt="Sold" style="position:absolute; inset:0; width:100%; height:100%; object-fit:contain; pointer-events:none; z-index:2;">` : ""}
               ${aid ? `<div class="active-id-badge">#${escapeHtml(aid)}</div>` : ""}
               <div class="draft-status-bar">
                 ${STATUS_META.map(st => {
