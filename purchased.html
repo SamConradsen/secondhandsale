@@ -2182,7 +2182,11 @@
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzWrM7iN9Xwq1TFVDUmq-X8pms3F3kw1suDttXAFovz7yDSKzdCNgf3RtcEa0cJOsy4jg/exec";
-    const gImg = (id) => `https://lh3.googleusercontent.com/d/${id}`;
+    const PLACEHOLDER_IMAGE_ID = "1hK8EgOCi0xHhu3ZXu9U-ieLJ6Xq8AukT";
+    const gImg = (id) => {
+      const resolvedId = id === "PLACEHOLDER_ID" ? PLACEHOLDER_IMAGE_ID : id;
+      return `https://lh3.googleusercontent.com/d/${resolvedId}`;
+    };
 
     const EDIT_BUTTON_ID = "1dCdtQhFWGTtfWWeTPFyWqUHhQB7Vr6-G";
     const ARROW_ICON_ID = "17LslwTEk7Kjujz-tX0-CsMDKoJvU_K1H";
@@ -3142,18 +3146,13 @@
     function handleItemImageSelected(input) {
       if (!input.files || !input.files[0]) return;
       const file = input.files[0];
-      compressImageFile(file, 1200, 0.82).then((dataUrl) => {
+      compressImageFile(file, 900, 0.92).then((dataUrl) => {
         orderItemsList[currentItemIdx].imageBase64 = dataUrl;
         orderItemsList[currentItemIdx].previewUrl = dataUrl;
         loadItemIntoFields();
-      }).catch(() => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          orderItemsList[currentItemIdx].imageBase64 = reader.result;
-          orderItemsList[currentItemIdx].previewUrl = reader.result;
-          loadItemIntoFields();
-        };
-        reader.readAsDataURL(file);
+      }).catch((err) => {
+        alert('Billedet kunne ikke komprimeres. Vælg venligst et andet billede.');
+        console.error(err);
       });
     }
 

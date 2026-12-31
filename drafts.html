@@ -619,7 +619,11 @@
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzWrM7iN9Xwq1TFVDUmq-X8pms3F3kw1suDttXAFovz7yDSKzdCNgf3RtcEa0cJOsy4jg/exec";
-    const gImg = (id) => `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w1000&v=${Date.now()}`;
+    const PLACEHOLDER_IMAGE_ID = "1hK8EgOCi0xHhu3ZXu9U-ieLJ6Xq8AukT";
+    const gImg = (id) => {
+      const resolvedId = id === "PLACEHOLDER_ID" ? PLACEHOLDER_IMAGE_ID : id;
+      return `https://drive.google.com/thumbnail?id=${encodeURIComponent(resolvedId)}&sz=w1000&v=${Date.now()}`;
+    };
     const PLATFORM_SEPARATORS = {
       Vinted: "—————————--✧--—————————",
       Tradera: "—————————--•°•--—————————",
@@ -1530,7 +1534,7 @@
       const existingItem = draftItems.find(i => String(i.draft_id) === String(draftId));
       const activeId = existingItem ? String(existingItem.active_id || "").trim() : "";
       return modalState.isEdit
-        ? { action: "updateDraft", draft_id: draftId, active_id: activeId, form: formValues, image: modalState.imageBase64 || "", clearImage: Boolean(modalState.imageCleared && !modalState.imageBase64) }
+        ? { action: "updateDraft", draft_id: draftId, active_id: activeId, form: formValues, image: modalState.imageBase64 || "" }
         : { action: "uploadDraft", form: formValues, image: modalState.imageBase64 || "" };
     }
 
@@ -1555,6 +1559,10 @@
         let data = {};
         try { data = JSON.parse(rawText); } catch (_) {}
 
+        if (!res.ok || data.status !== "success") {
+          throw new Error(data.message || `Serverfejl (${res.status})`);
+        }
+
         const draftId = document.getElementById("editDraftId").value;
         if (modalState.isEdit && draftId) {
           const idx = draftItems.findIndex(i => String(i.draft_id) === String(draftId));
@@ -1562,7 +1570,7 @@
             draftItems[idx] = {
               ...draftItems[idx],
               ...payload.form,
-              image_id: data.image_id || (payload.clearImage ? "" : draftItems[idx].image_id)
+              image_id: data.image_id || draftItems[idx].image_id || ""
             };
           }
           filterGrid();
@@ -1599,8 +1607,7 @@
             action: "activateDraft",
             draft_id: draftId,
             form: formValues,
-            image: modalState.imageBase64 || "",
-            clearImage: Boolean(modalState.imageCleared && !modalState.imageBase64)
+            image: modalState.imageBase64 || ""
           })
         });
         const data = await res.json();

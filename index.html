@@ -1665,9 +1665,11 @@
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzWrM7iN9Xwq1TFVDUmq-X8pms3F3kw1suDttXAFovz7yDSKzdCNgf3RtcEa0cJOsy4jg/exec";
     const imageVersions = {};
+    const PLACEHOLDER_IMAGE_ID = "1hK8EgOCi0xHhu3ZXu9U-ieLJ6Xq8AukT";
     const gImg = (id) => {
-      const v = imageVersions[id];
-      return v ? `https://lh3.googleusercontent.com/d/${id}?v=${v}` : `https://lh3.googleusercontent.com/d/${id}`;
+      const resolvedId = id === "PLACEHOLDER_ID" ? PLACEHOLDER_IMAGE_ID : id;
+      const v = imageVersions[resolvedId];
+      return v ? `https://lh3.googleusercontent.com/d/${resolvedId}?v=${v}` : `https://lh3.googleusercontent.com/d/${resolvedId}`;
     };
     let activeItems = [];
 
@@ -1935,7 +1937,7 @@
       const file = inputEl.files && inputEl.files[0];
       const st = itemModalState[prefix];
       if (!file) return;
-      const b64 = await fileToBase64(file);
+      const b64 = await compressImageFileToDataUrl(file, 900, 0.82);
       st.imageBase64 = b64;
       st.imageCleared = false;
       setItemModalImageView(prefix, b64, true);
@@ -2758,15 +2760,25 @@
       btn.disabled = true;
       btn.innerText = 'Gemmer...';
 
-      await fetch(SCRIPT_URL, {
-        method: 'POST',
-        body: JSON.stringify({ action: 'processSale', order: orderPayload })
-      });
-
-      btn.disabled = false;
-      btn.innerText = 'Gem ordre';
-      closeModal('saleModal');
-      await loadItems(true);
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          body: JSON.stringify({ action: 'processSale', order: orderPayload })
+        });
+        const rawText = await res.text();
+        let data = {};
+        try { data = JSON.parse(rawText); } catch (_) {}
+        if (!res.ok || data.ok === false) {
+          throw new Error(data.error || `HTTP ${res.status}`);
+        }
+        closeModal('saleModal');
+        await loadItems(true);
+      } catch (err) {
+        alert("Fejl ved registrering af salg: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'Gem ordre';
+      }
     }
 
     function fileToBase64(file) {
@@ -2774,6 +2786,34 @@
         if (!file) { resolve(""); return; }
         const reader = new FileReader();
         reader.onload = () => resolve(reader.result);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function compressImageFileToDataUrl(file, maxWidth = 900, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("Kunne ikke læse filen."));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("Kunne ikke afkode billedet."));
+          img.onload = () => {
+            const scale = img.width > maxWidth ? (maxWidth / img.width) : 1;
+            const targetW = Math.max(1, Math.round(img.width * scale));
+            const targetH = Math.max(1, Math.round(img.height * scale));
+            const canvas = document.createElement("canvas");
+            canvas.width = targetW;
+            canvas.height = targetH;
+            const ctx = canvas.getContext("2d", { alpha: false });
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, targetW, targetH);
+            ctx.drawImage(img, 0, 0, targetW, targetH);
+            let out = canvas.toDataURL("image/jpeg", quality);
+            if (out.length > 2500000) out = canvas.toDataURL("image/jpeg", 0.55);
+            resolve(out);
+          };
+          img.src = reader.result;
+        };
         reader.readAsDataURL(file);
       });
     }
