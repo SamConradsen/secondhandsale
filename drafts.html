@@ -136,15 +136,40 @@
       padding: 2px 5px; line-height: 1; pointer-events: none;
     }
     .spec-model-btn {
-      position: absolute; top: 4px; right: 4px; z-index: 16;
-      width: 26px; height: 26px; padding: 0; border: none;
-      background: transparent; cursor: pointer;
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        z-index: 16;
+        width: 26px;
+        height: 26px;
+        padding: 0;
+        border: none;
+        background: transparent;
+        cursor: pointer;
     }
     .spec-model-btn img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .drafts-bottom-tabs {
-      position: fixed; left: 0; right: 0; bottom: 0; height: 38px;
-      background: #000; border-top: 1px solid #333; z-index: 900;
-      display: flex; align-items: stretch;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 38px;
+        background: #000; 
+        border-top: 1px solid #333; 
+        z-index: 900;
+        display: flex; align-items: stretch;
+    }
+    .spec-model-code {
+          position: absolute;
+          top: 5px;
+          left: 32px;
+          z-index: 16;
+          color: #fff;
+          font-size: 9px;
+          font-weight: 600;
+          line-height: 1;
+          text-shadow: 0 1px 3px #000, 0 0 3px #000;
+          pointer-events: none;
     }
     .drafts-tab-btn {
       flex: 1; border: none; background: #141416; color: #aaa;
@@ -1260,7 +1285,12 @@
         return `
           <div class="item-card">
             <div class="image-container" style="position:relative;">
-              ${hasSpec ? `<button type="button" class="spec-model-btn" title="Vis spec model (${escapeHtml(specCode)})" onclick="event.stopPropagation(); openSpecModelPreview('${escapeHtml(specCode)}')"><img src="${gImg(SPEC_MODEL_ICON_ID)}" alt="Spec model"></button>` : ""}
+              ${hasSpec ? `
+  <button type="button" class="spec-model-btn" title="Vis spec model (${escapeHtml(specCode)})" onclick="event.stopPropagation(); openSpecModelPreview('${escapeHtml(specCode)}')">
+    <img src="${gImg(SPEC_MODEL_ICON_ID)}" alt="Spec model">
+  </button>
+  <span class="spec-model-code">${escapeHtml(specCode)}</span>
+` : ""}
               ${imgSrc ? `<img class="main-photo" src="${imgSrc}" alt="${escapeHtml(item.title)}" onclick="openLightbox('${imgSrc}')">` : '<div style="color:#777; text-align:center; padding-top:100px;">Intet billede</div>'}
               ${item.is_sold_pending ? `<img src="${gImg('11DyHfvF440lSy183YvemZRqcj1BwiNhQ')}" alt="Sold" style="position:absolute; inset:0; width:100%; height:100%; object-fit:contain; pointer-events:none; z-index:2;">` : ""}
               ${aid ? `<div class="active-id-badge">#${escapeHtml(aid)}</div>` : ""}
