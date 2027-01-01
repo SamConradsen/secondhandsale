@@ -193,22 +193,81 @@
       filter: drop-shadow(0 1px 2px rgba(0,0,0,0.85));
     }
 
-    /* BUND-RÆKKE: Vinted, Tradera, Tise og Edit */
+    /* PLATFORM-KNAPPER: KOPIÉR ØVERST OG LINK NEDENUNDER */
     .info-box {
-      background: #ffffff; padding: 6px 8px;
-      display: flex; align-items: center; justify-content: center;
+      background: #ffffff;
+      padding: 5px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
+
     .copy-platform-row {
-      width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; align-items: center;
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 4px;
+      align-items: start;
     }
+
+    .copy-platform-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      min-width: 0;
+    }
+
     .copy-plat-btn,
-    .btn-edit-draft {
-      position: static; background: transparent; border: none; cursor: pointer; padding: 0;
-      display: flex; align-items: center; justify-content: center; height: 26px; width: 100%;
+    .link-plat-btn {
+      position: static;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 25px;
     }
+
     .copy-plat-btn img,
+    .link-plat-btn img {
+      width: 100%;
+      height: 100%;
+      max-width: 24px;
+      max-height: 24px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .link-plat-btn img {
+      max-width: 19px;
+      max-height: 19px;
+    }
+
+    .btn-edit-draft {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      z-index: 20;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+    }
+
     .btn-edit-draft img {
-      width: 100%; height: 100%; max-width: 24px; max-height: 24px; object-fit: contain; display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
 
     .toast {
@@ -237,9 +296,102 @@
       display: flex;
       justify-content: flex-end;
       align-items: center;
+      gap: 7px;
       min-height: 20px;
       margin-bottom: -4px;
     }
+
+    .btn-link-draft-top {
+      width: 20px;
+      height: 20px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-link-draft-top.show {
+      display: inline-flex;
+    }
+
+    .btn-link-draft-top img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .links-modal-card {
+      background: #fff;
+      color: #111;
+      width: 390px;
+      max-width: 95vw;
+      padding: 14px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.85);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .links-modal-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .draft-link-row {
+      display: grid;
+      grid-template-columns: 25px minmax(0, 1fr);
+      gap: 8px;
+      align-items: center;
+    }
+
+    .draft-platform-icon {
+      width: 25px;
+      height: 25px;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .draft-link-input-wrap {
+      position: relative;
+      min-width: 0;
+      width: 100%;
+    }
+
+    .draft-link-input {
+      width: 100%;
+      min-width: 0;
+      height: 29px;
+      box-sizing: border-box;
+      border: 1px solid #d4d4d4;
+      background: #fff;
+      color: #111;
+      font-size: 12px;
+      padding: 0 7px 0 32px;
+    }
+
+    .draft-link-icon {
+      position: absolute;
+      left: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 17px;
+      height: 17px;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .links-modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
     .btn-delete-draft-top {
       width: 20px;
       height: 20px;
@@ -376,7 +528,30 @@
 
     .material-checks-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 4px; }
 
-    .m-row-3-art { display: grid; grid-template-columns: 1fr 1fr 34px; gap: 7px; align-items: end; }
+    .m-row-3-art {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 34px 34px;
+      gap: 7px;
+      align-items: end;
+    }
+    .btn-link-draft-row {
+      width: 34px;
+      height: 25px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      align-self: end;
+    }
+    .btn-link-draft-row img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+      display: block;
+    }
     .set-check-field { align-items: center; }
     .set-check-field label { text-align: center; }
     .set-check-box {
@@ -574,19 +749,22 @@
             </div>
 
             <div class="m-row-3-art">
-          <div class="m-field">
-            <label for="dArticleNo">Article #:</label>
-            <input type="text" id="dArticleNo" class="m-input" placeholder="Article #">
-          </div>
-          <div class="m-field">
-            <label for="dSpecModelCode">Spec model:</label>
-            <input type="text" id="dSpecModelCode" class="m-input" placeholder="f.eks. SM-01">
-          </div>
-          <div class="m-field set-check-field">
-            <label for="dIsSet">Set</label>
-            <input type="checkbox" id="dIsSet" class="set-check-box" onchange="handleSetToggle()">
-          </div>
-        </div>
+              <div class="m-field">
+                <label for="dArticleNo">Article #:</label>
+                <input type="text" id="dArticleNo" class="m-input" placeholder="Article #">
+              </div>
+              <div class="m-field">
+                <label for="dSpecModelCode">Spec model:</label>
+                <input type="text" id="dSpecModelCode" class="m-input" placeholder="f.eks. SM-01">
+              </div>
+              <div class="m-field set-check-field">
+                <label for="dIsSet">Set</label>
+                <input type="checkbox" id="dIsSet" class="set-check-box" onchange="handleSetToggle()">
+              </div>
+              <button type="button" class="btn-link-draft-row" id="buttonLink" title="Platform links" onclick="openDraftLinksModal()">
+                <img src="https://lh3.googleusercontent.com/d/1qgcV_SnzLZlVBK5C1Iz065ZFToqydhZi" alt="Platform links">
+              </button>
+            </div>
         
           </div>
         </div>
@@ -631,6 +809,64 @@
     </div>
   </div>
 
+  <div class="modal" id="draftLinksModal" onclick="handleDraftLinksBackdropClick(event)">
+    <div class="links-modal-card">
+      <div class="links-modal-title">Platform links</div>
+
+      <div class="draft-link-row">
+        <img class="draft-platform-icon" src="https://lh3.googleusercontent.com/d/1GpSK_dcB-J9FZGTVWjVYQxb1FLva6VjP" alt="Vinted">
+        <div class="draft-link-input-wrap">
+          <img class="draft-link-icon" src="https://lh3.googleusercontent.com/d/1E1rmHNMcuqbIDY7W6UH1wwi1Wzm7LjSi" alt="">
+          <input type="url" class="draft-link-input" id="dVintedLink" placeholder="Vinted link">
+        </div>
+      </div>
+
+      <div class="draft-link-row">
+        <img class="draft-platform-icon" src="https://lh3.googleusercontent.com/d/1STbCVKc80y5v7uOPmjQRXMFUsCFfD8nv" alt="Tradera">
+        <div class="draft-link-input-wrap">
+          <img class="draft-link-icon" src="https://lh3.googleusercontent.com/d/1E1rmHNMcuqbIDY7W6UH1wwi1Wzm7LjSi" alt="">
+          <input type="url" class="draft-link-input" id="dTraderaLink" placeholder="Tradera link">
+        </div>
+      </div>
+
+      <div class="draft-link-row">
+        <img class="draft-platform-icon" src="https://lh3.googleusercontent.com/d/1R4VZil5Iogb3ozryertDR1MgAQLUg4tB" alt="Tise">
+        <div class="draft-link-input-wrap">
+          <img class="draft-link-icon" src="https://lh3.googleusercontent.com/d/1E1rmHNMcuqbIDY7W6UH1wwi1Wzm7LjSi" alt="">
+          <input type="url" class="draft-link-input" id="dTiseLink" placeholder="Tise link">
+        </div>
+      </div>
+
+      <div class="draft-link-row">
+        <img class="draft-platform-icon" src="https://lh3.googleusercontent.com/d/1V1R0gzq3HlV6jt1JeZMeZXAj8IEga1mm" alt="Bought">
+        <div class="draft-link-input-wrap">
+          <img class="draft-link-icon" src="https://lh3.googleusercontent.com/d/1E1rmHNMcuqbIDY7W6UH1wwi1Wzm7LjSi" alt="">
+          <input type="url" class="draft-link-input" id="dBoughtLink" placeholder="Bought link">
+        </div>
+      </div>
+
+      <div class="draft-link-row">
+        <img class="draft-platform-icon" src="https://lh3.googleusercontent.com/d/1HQOwjOP9_2mvESGMETN1D2g2X2-j08Kt" alt="DBA">
+        <div class="draft-link-input-wrap">
+          <img class="draft-link-icon" src="https://lh3.googleusercontent.com/d/1E1rmHNMcuqbIDY7W6UH1wwi1Wzm7LjSi" alt="">
+          <input type="url" class="draft-link-input" id="dDbaLink" placeholder="DBA link">
+        </div>
+      </div>
+
+      <div class="draft-link-row">
+        <img class="draft-platform-icon" src="https://lh3.googleusercontent.com/d/1r3BUXt9ojLrRMSV38Rtj0WlzPZaHIkEo" alt="Marketplace">
+        <div class="draft-link-input-wrap">
+          <img class="draft-link-icon" src="https://lh3.googleusercontent.com/d/1E1rmHNMcuqbIDY7W6UH1wwi1Wzm7LjSi" alt="">
+          <input type="url" class="draft-link-input" id="dMarketplaceLink" placeholder="Marketplace link">
+        </div>
+      </div>
+
+      <div class="links-modal-actions">
+        <button type="button" class="btn-cancel-m" onclick="closeDraftLinksModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
   <div class="lightbox-overlay" id="imageLightbox" onclick="closeLightbox()">
     <button type="button" class="lightbox-close" onclick="closeLightbox()">&times;</button>
     <img id="lightboxImg" src="" alt="Forstørret billede" onclick="event.stopPropagation()">
@@ -652,20 +888,30 @@
     const PLATFORM_SEPARATORS = {
       Vinted: "—————————--✧--—————————",
       Tradera: "—————————--•°•--—————————",
-      Tise: "—————————--✧--—————————"
+      Tise: "—————————--✧--—————————",
+      Bought: "—————————--✧--—————————",
+      DBA: "—————————--✧--—————————",
+      Marketplace: "—————————--✧--—————————"
     };
 
     const PLATFORM_FOOTERS = {
       Vinted: "#️⃣🔎 Click #SamConradsen to set your own filters and sort through my profile for specific sizes, categories, brands, colors, price range, etc.",
       Tradera: "",
-      Tise: "🔎 Click #SamConradsen and you can filter through my profile for specific sizes, categories, etc."
+      Tise: "🔎 Click #SamConradsen and you can filter through my profile for specific sizes, categories, etc.",
+      Bought: "",
+      DBA: "",
+      Marketplace: ""
     };
 
     const ICONS = {
-      edit: "1sx0ZkMCQYtQo3ZnlUnVGVqvIDqcV8Oap",
+      edit: "1aVh1qoGrrpVCrmvou9fsN-fIxZoaKBbA",
       vinted: "1GpSK_dcB-J9FZGTVWjVYQxb1FLva6VjP",
       tradera: "1STbCVKc80y5v7uOPmjQRXMFUsCFfD8nv",
       tise: "1R4VZil5Iogb3ozryertDR1MgAQLUg4tB",
+      bought: "1V1R0gzq3HlV6jt1JeZMeZXAj8IEga1mm",
+      dba: "1HQOwjOP9_2mvESGMETN1D2g2X2-j08Kt",
+      marketplace: "1r3BUXt9ojLrRMSV38Rtj0WlzPZaHIkEo",
+      link: "1E1rmHNMcuqbIDY7W6UH1wwi1Wzm7LjSi",
       resetShown: "1NEwqVl_c2dqJbNyTrl9dEX7a0sIUqxjq",
       allComplete: "1o851baF_oUwME7FCZqKi6ZSZoJ0drh0m",
       discard: "1VCyHdDS9c-gKEW2EOdQw-N9jtWh-aS1y"
@@ -1292,6 +1538,9 @@
   <span class="spec-model-code">${escapeHtml(specCode)}</span>
 ` : ""}
               ${imgSrc ? `<img class="main-photo" src="${imgSrc}" alt="${escapeHtml(item.title)}" onclick="openLightbox('${imgSrc}')">` : '<div style="color:#777; text-align:center; padding-top:100px;">Intet billede</div>'}
+              <button type="button" class="btn-edit-draft" title="Rediger draft" onclick="openEditDraftModal(${item.draft_id})">
+                <img src="${gImg(ICONS.edit)}" alt="Rediger">
+              </button>
               ${item.is_sold_pending ? `<img src="${gImg('11DyHfvF440lSy183YvemZRqcj1BwiNhQ')}" alt="Sold" style="position:absolute; inset:0; width:100%; height:100%; object-fit:contain; pointer-events:none; z-index:2;">` : ""}
               ${aid ? `<div class="active-id-badge">#${escapeHtml(aid)}</div>` : ""}
               <div class="draft-status-bar">
@@ -1307,23 +1556,103 @@
             </div>
             <div class="info-box">
               <div class="copy-platform-row">
-                <button type="button" class="copy-plat-btn" title="Kopier til Vinted" onclick="copyDraftForPlatform(${item.draft_id}, 'Vinted')">
-                  <img src="${gImg(ICONS.vinted)}" alt="Vinted">
-                </button>
-                <button type="button" class="copy-plat-btn" title="Kopier til Tradera" onclick="copyDraftForPlatform(${item.draft_id}, 'Tradera')">
-                  <img src="${gImg(ICONS.tradera)}" alt="Tradera">
-                </button>
-                <button type="button" class="copy-plat-btn" title="Kopier til Tise" onclick="copyDraftForPlatform(${item.draft_id}, 'Tise')">
-                  <img src="${gImg(ICONS.tise)}" alt="Tise">
-                </button>
-                <button type="button" class="btn-edit-draft" title="Rediger draft" onclick="openEditDraftModal(${item.draft_id})">
-                  <img src="${gImg(ICONS.edit)}" alt="Rediger">
-                </button>
+                <div class="copy-platform-cell">
+                  <button type="button" class="copy-plat-btn" title="Kopier til Vinted" onclick="copyDraftForPlatform(${item.draft_id}, 'Vinted')">
+                    <img src="${gImg(ICONS.vinted)}" alt="Vinted">
+                  </button>
+                  <button type="button" class="link-plat-btn" title="Åbn Vinted-annonce" onclick="openDraftLink(${item.draft_id}, 'vinted_link')">
+                    <img src="https://lh3.googleusercontent.com/d/1qgcV_SnzLZlVBK5C1Iz065ZFToqydhZi" alt="Vinted-link">
+                  </button>
+                </div>
+                <div class="copy-platform-cell">
+                  <button type="button" class="copy-plat-btn" title="Kopier til Tradera" onclick="copyDraftForPlatform(${item.draft_id}, 'Tradera')">
+                    <img src="${gImg(ICONS.tradera)}" alt="Tradera">
+                  </button>
+                  <button type="button" class="link-plat-btn" title="Åbn Tradera-annonce" onclick="openDraftLink(${item.draft_id}, 'tradera_link')">
+                    <img src="https://lh3.googleusercontent.com/d/1qgcV_SnzLZlVBK5C1Iz065ZFToqydhZi" alt="Tradera-link">
+                  </button>
+                </div>
+                <div class="copy-platform-cell">
+                  <button type="button" class="copy-plat-btn" title="Kopier til Tise" onclick="copyDraftForPlatform(${item.draft_id}, 'Tise')">
+                    <img src="${gImg(ICONS.tise)}" alt="Tise">
+                  </button>
+                  <button type="button" class="link-plat-btn" title="Åbn Tise-annonce" onclick="openDraftLink(${item.draft_id}, 'tise_link')">
+                    <img src="https://lh3.googleusercontent.com/d/1qgcV_SnzLZlVBK5C1Iz065ZFToqydhZi" alt="Tise-link">
+                  </button>
+                </div>
+                <div class="copy-platform-cell">
+                  <button type="button" class="copy-plat-btn" title="Kopier til Bought" onclick="copyDraftForPlatform(${item.draft_id}, 'Bought')">
+                    <img src="${gImg(ICONS.bought)}" alt="Bought">
+                  </button>
+                  <button type="button" class="link-plat-btn" title="Åbn Bought-annonce" onclick="openDraftLink(${item.draft_id}, 'bought_link')">
+                    <img src="https://lh3.googleusercontent.com/d/1qgcV_SnzLZlVBK5C1Iz065ZFToqydhZi" alt="Bought-link">
+                  </button>
+                </div>
+                <div class="copy-platform-cell">
+                  <button type="button" class="copy-plat-btn" title="Kopier til DBA" onclick="copyDraftForPlatform(${item.draft_id}, 'DBA')">
+                    <img src="${gImg(ICONS.dba)}" alt="DBA">
+                  </button>
+                  <button type="button" class="link-plat-btn" title="Åbn DBA-annonce" onclick="openDraftLink(${item.draft_id}, 'dba_link')">
+                    <img src="https://lh3.googleusercontent.com/d/1qgcV_SnzLZlVBK5C1Iz065ZFToqydhZi" alt="DBA-link">
+                  </button>
+                </div>
+                <div class="copy-platform-cell">
+                  <button type="button" class="copy-plat-btn" title="Kopier til Marketplace" onclick="copyDraftForPlatform(${item.draft_id}, 'Marketplace')">
+                    <img src="${gImg(ICONS.marketplace)}" alt="Marketplace">
+                  </button>
+                  <button type="button" class="link-plat-btn" title="Åbn Marketplace-annonce" onclick="openDraftLink(${item.draft_id}, 'marketplace_link')">
+                    <img src="https://lh3.googleusercontent.com/d/1qgcV_SnzLZlVBK5C1Iz065ZFToqydhZi" alt="Marketplace-link">
+                  </button>
+                </div>
               </div>
             </div>
           </div>
         `;
       }).join("");
+    }
+
+    function openDraftLinksModal() {
+      const draftId = document.getElementById("editDraftId").value;
+      if (!draftId) return;
+
+      document.getElementById("draftLinksModal").classList.add("show");
+    }
+
+    function closeDraftLinksModal() {
+      document.getElementById("draftLinksModal").classList.remove("show");
+    }
+
+    function handleDraftLinksBackdropClick(event) {
+      if (event.target.id === "draftLinksModal") {
+        closeDraftLinksModal();
+      }
+    }
+
+    function openDraftLink(draftId, linkField) {
+      const item = draftItems.find(i => String(i.draft_id) === String(draftId));
+      if (!item) return;
+
+      const url = String(item[linkField] || "").trim();
+
+      if (!url) {
+        showToast("Intet link gemt");
+        return;
+      }
+
+      let validUrl;
+      try {
+        validUrl = new URL(url);
+      } catch (err) {
+        showToast("Linket er ikke en gyldig URL");
+        return;
+      }
+
+      if (validUrl.protocol !== "http:" && validUrl.protocol !== "https:") {
+        showToast("Linket skal være en webadresse");
+        return;
+      }
+
+      window.open(validUrl.href, "_blank", "noopener,noreferrer");
     }
 
     async function toggleDraftFlag(draftId, field, value) {
@@ -1492,6 +1821,7 @@
         flags: { images_done: false, description_done: false }
       };
       document.getElementById("deleteDraftTopBtn").classList.remove("show");
+      document.getElementById("buttonLink").classList.remove("show");
       updatePickerButtons();
       setDraftImagePreview("", false);
       syncModalCheckmarkImages();
@@ -1533,6 +1863,13 @@
         }
       };
       document.getElementById("deleteDraftTopBtn").classList.add("show");
+      document.getElementById("buttonLink").classList.add("show");
+      document.getElementById("dVintedLink").value = item.vinted_link || "";
+      document.getElementById("dTraderaLink").value = item.tradera_link || "";
+      document.getElementById("dTiseLink").value = item.tise_link || "";
+      document.getElementById("dBoughtLink").value = item.bought_link || "";
+      document.getElementById("dDbaLink").value = item.dba_link || "";
+      document.getElementById("dMarketplaceLink").value = item.marketplace_link || "";
       updatePickerButtons();
       const url = item.image_id ? gImg(item.image_id) : "";
       setDraftImagePreview(url, Boolean(url));
@@ -1559,6 +1896,12 @@
         description: document.getElementById("dDescription").value,
         measurements: collectMeasurementsText(),
         materials: collectMaterialsText(),
+        vinted_link: document.getElementById("dVintedLink").value.trim(),
+        tradera_link: document.getElementById("dTraderaLink").value.trim(),
+        tise_link: document.getElementById("dTiseLink").value.trim(),
+        bought_link: document.getElementById("dBoughtLink").value.trim(),
+        dba_link: document.getElementById("dDbaLink").value.trim(),
+        marketplace_link: document.getElementById("dMarketplaceLink").value.trim(),
         ...autoFlags
       };
       const draftId = document.getElementById("editDraftId").value;
